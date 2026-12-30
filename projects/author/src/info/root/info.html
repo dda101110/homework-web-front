@@ -1,0 +1,33 @@
+<div class="info-menu">
+	<h1 class="info-title">Информация</h1>
+	<div class="links">
+		<div (click)="showCalendar()" class="link">
+			<svg-calendar class="link__icon" [color]="090909"></svg-calendar>
+			<div class="link__text">Календарь</div>
+		</div>
+		<div [routerLink]="['/news']" class="link">
+			<svg-feed class="link__icon" [color]="090909"></svg-feed>
+			<div class="link__text">Новости</div>
+		</div>
+		<div [routerLink]="['/faq']" class="link">
+			<svg-faq class="link__icon" [color]="090909"></svg-faq>
+			<div class="link__text">Вопрос-ответ</div>
+		</div>
+		<div [routerLink]="['/handbook']" class="link">
+			<svg-info class="link__icon" [color]="090909"></svg-info>
+			<div class="link__text">Справочник</div>
+		</div>
+		<div [routerLink]="['/finance']" class="link">
+			<svg-cash class="link__icon" [color]="090909"></svg-cash>
+			<div class="link__text">Финансы</div>
+		</div>
+		<div [routerLink]="['/feedback']" class="link">
+			<svg-feedback class="link__icon" [color]="090909"></svg-feedback>
+			<div class="link__text">Отзывы</div>
+		</div>
+		<div [routerLink]="['/profile']" class="link">
+			<svg-profile class="link__icon" [color]="090909"></svg-profile>
+			<div class="link__text">Профиль</div>
+		</div>
+	</div>
+</div>

@@ -1,0 +1,35 @@
+@import "./../../shared/framework.less";
+@import "./../../shared/common.less";
+
+.container {
+	min-width: 320px;
+
+	@media @desktop {
+		width: 412px;
+	}
+
+	.error-messages {
+		.validation-error-base();
+
+		margin-top: 5px;
+	}
+
+	input {
+		margin-bottom: 18px;
+		height: 45px;
+	}
+
+	::ng-deep .button {
+		margin-top: 20px;
+		padding-left: 25px;
+		padding-right: 25px;
+	}
+
+	.phone-popup-bonus-container {
+		margin-bottom: 10px;
+
+		.bonus-value {
+			color: #83BE6E;
+		}
+	}
+}

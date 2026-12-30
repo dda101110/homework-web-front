@@ -1,0 +1,34 @@
+@if( isVisible ) {
+	<div class="nav-links" [ngClass]="{'header-links':isDesktop}">
+		<a class="nav-link" [routerLink]="['./']" [routerLinkActive]="['selected']" [routerLinkActiveOptions]="{exact: true}">
+			@if( !isDesktop ) {
+				<svg-orders-list class="nav-link-icon" [color]="090909"></svg-orders-list>
+			}
+			<div class="nav-link-text">Все заказы</div>
+		</a>
+		<a class="nav-link" [routerLink]="['/offers']" [routerLinkActive]="['selected']">
+			@if( !isDesktop ) {
+				<svg-services-and-promotions class="nav-link-icon" [color]="090909"></svg-services-and-promotions>
+			}
+			<div class="nav-link-text">Услуги и акции</div>
+		</a>
+		<a class="nav-link new-order" [routerLink]="['/create']">
+			@if( !isDesktop ) {
+				<svg-new-order class="nav-link-icon" [color]="090909"></svg-new-order>
+			}
+			<div class="text">Новый заказ</div>
+		</a>
+		<a class="nav-link" [routerLink]="['/partnership']" [routerLinkActive]="['selected']">
+			@if( !isDesktop ) {
+				<svg-earn-money class="nav-link-icon" [color]="090909"></svg-earn-money>
+			}
+			<div class="nav-link-text">Заработай</div>
+		</a>
+		<a class="nav-link" [routerLink]="['/faq']" [routerLinkActive]="['selected']">
+			@if( !isDesktop ) {
+				<svg-information class="nav-link-icon" [color]="090909"></svg-information>
+			}
+			<div class="nav-link-text">Инфо</div>
+		</a>
+	</div>
+}

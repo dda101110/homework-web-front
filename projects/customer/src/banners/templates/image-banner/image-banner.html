@@ -1,0 +1,11 @@
+<div [ngSwitch]="Model.bannerTemplate" class="banner-container {{RootCss}}" #bonusContainer>
+	<div class="banner-info">
+		<div class="text-container">
+			<p class="title">{{Model.title}}</p>
+			<p class="description">{{Model.description}}</p>
+		</div>
+		<img alt="" class="image" src="{{Model.imageUrl}}" />
+	</div>
+	<custom-button *ngSwitchCase="0" class="banner-button" [withCrossBefore]="Model.withCross" fillContainer="true" centerTextAlignment="true" sizeClass="big" text="{{Model.controlText}}" buttonColorStyle="{{Model.buttonColor}}" (click)="onClick()"></custom-button>
+	<a *ngSwitchCase="1" class="link" href="{{Model.controlLink}}" (click)="onClick()">{{Model.controlText}}</a>
+</div>

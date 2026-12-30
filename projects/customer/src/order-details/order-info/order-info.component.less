@@ -1,0 +1,532 @@
+@import "./../../shared/framework.less";
+
+.ios-info {
+	margin-top: 88px !important;
+}
+
+.v-order-info {
+	margin-top: 16px;
+
+	.primary-content {
+		&__header {
+			font-family: Montserrat;
+			font-size: 18px;
+			font-weight: 700;
+		}
+	}
+
+	.ios {
+		margin-top: 0 !important;
+	}
+
+	.info-item {
+		margin-top: 16px;
+
+		&__title {
+			font-size: 12px;
+			color: #6F767E;
+		}
+
+		&__value {
+			font-size: 13px;
+			font-weight: 600;
+			line-height: 20px;
+			line-break: auto;
+
+			.change-item-link {
+				font-size: 13px;
+				color: #2F95FF;
+				text-decoration: none;
+				font-weight: 600;
+				cursor: pointer;
+				line-height: 16px;
+				white-space: nowrap;
+			}
+
+			&.status-value {
+				display: inline-block;
+
+				&::before {
+					content: '';
+					height: 8px;
+					width: 8px;
+					display: inline-block;
+					border-radius: 50%;
+					margin-right: 8px;
+				}
+
+				&--UnderConsideration {
+					&::before {
+						background-color: #fc0;
+					}
+				}
+
+				&--WaitingForPayment {
+					&::before {
+						background-color: #eb1c23;
+					}
+				}
+
+				&--InProgress {
+					&::before {
+						background-color: #72c441;
+					}
+				}
+
+				&--Completed,
+				&--ClinetRefused,
+				&--AuthorNotFound,
+				&--Refund,
+				&--NotNeeded {
+					&::before {
+						background-color: #78bf4d;
+					}
+				}
+
+				&--InAdjustment,
+				&--Claim {
+					&::before {
+						background-color: #ff6846;
+					}
+				}
+			}
+
+			.files-to-author {
+				display: flex;
+				flex-flow: row wrap;
+
+				&__item {
+					font-size: 13px;
+					border: 2px solid;
+					margin-top: 4px;
+					border-radius: 16px;
+					cursor: pointer;
+					overflow: hidden;
+				}
+
+				&__file {
+					padding: 6px 12px;
+					border-color: #EBEBEB;
+					margin-right: 4px;
+					font-weight: 400;
+				}
+
+				.files-attach {
+					color: #2F95FF;
+					font-weight: 600;
+					padding: 8px 16px;
+					border-color: #BDDEFF;
+					display: flex;
+					flex-flow: row nowrap;
+
+					&__plus {
+						font-size: 20px;
+						margin-right: 10px;
+						line-height: 20px;
+						margin-top: 1px;
+					}
+				}
+
+				.order-info-file-form {
+					margin-top: 4px;
+					width: 100%;
+				}
+
+				&__errors {
+					color: red;
+					font-size: 12px;
+					white-space: pre-line;
+				}
+			}
+		}
+	}
+
+	.collapse-controls {
+		margin-top: 16px;
+		border-bottom: 1px solid #EBEBEB;
+		padding-bottom: 16px;
+
+		&__item {
+			color: #2F95FF;
+			font-weight: 600;
+			font-size: 13px;
+			cursor: pointer;
+			position: relative;
+			display: inline-block;
+
+			&::after {
+				content: '';
+				background-image: url('@{imagesRoot}components/collapse-arrow.svg');
+				width: 10px;
+				height: 12px;
+				position: absolute;
+				right: -17px;
+				top: 5px;
+			}
+		}
+
+		&__expand::after {
+			transform: rotate(180deg);
+		}
+	}
+
+	.payment-content {
+		.promocode {
+			margin-top: 9px;
+			color: #2F95FF;
+			font-size: 13px;
+			font-weight: 600;
+
+			&__change {
+				margin-top: 16px;
+				cursor: pointer;
+			}
+
+			&__title {
+				cursor: pointer;
+				display: inline-block;
+			}
+		}
+
+		.payment-item {
+			margin-top: 16px;
+			font-size: 15px;
+			display: flex;
+			flex-flow: row nowrap;
+			justify-content: space-between;
+
+			&-title {
+				display: flex;
+				flex-flow: column nowrap;
+
+				&__subtext {
+					color: #6F767E;
+					font-size: 10px;
+				}
+			}
+
+			&-value {
+				font-weight: 600;
+				white-space: nowrap;
+
+				&--red {
+					color: #F00;
+				}
+			}
+
+			&--bold {
+				font-size: 18px;
+
+				.payment-item-title {
+					font-weight: 700;
+				}
+
+				.payment-item-value {
+					font-weight: 700;
+				}
+			}
+		}
+
+		.bonus-item {
+			display: flex;
+			justify-content: space-between;
+			font-weight: 400;
+			font-size: 15px;
+
+			.left-side {
+				display: flex;
+				align-items: center;
+
+				.remove-bonus {
+					margin-right: 14px;
+					position: relative;
+					height: 17px;
+					width: 17px;
+					display: inline-block;
+					cursor: pointer;
+
+					&::before, &::after {
+						content: "";
+						background: #090909;
+						width: 2px;
+						height: 17px;
+						transform: rotate(-45deg);
+						display: inline-block;
+						position: absolute;
+						left: 7px;
+						cursor: pointer;
+					}
+
+					&::after {
+						transform: rotate(45deg);
+					}
+				}
+			}
+
+			.bonus-amount {
+				font-weight: 600;
+				font-size: 15px;
+				line-height: 24px;
+				color: #F00;
+			}
+		}
+
+		.account-amount-to-use {
+			display: flex;
+			justify-content: space-between;
+			font-weight: 400;
+			font-size: 15px;
+
+			.left-side {
+				display: flex;
+				align-items: center;
+			}
+
+			.remove-amount {
+				margin-right: 14px;
+				position: relative;
+				height: 17px;
+				width: 17px;
+				display: inline-block;
+				cursor: pointer;
+
+				&::before, &::after {
+					content: "";
+					background: #090909;
+					width: 2px;
+					height: 17px;
+					transform: rotate(-45deg);
+					display: inline-block;
+					position: absolute;
+					left: 7px;
+					cursor: pointer;
+				}
+
+				&::after {
+					transform: rotate(45deg);
+				}
+			}
+
+			.account-amount {
+				font-weight: 600;
+				font-size: 15px;
+				line-height: 24px;
+				color: #F00;
+			}
+		}
+	}
+
+	.buttons-container {
+		margin-top: 16px;
+
+		custom-button {
+			width: 100%;
+			margin-bottom: 16px;
+			display: inline-block;
+			height: 48px;
+		}
+
+		.buttons {
+			display: flex;
+
+			.pay-all {
+				font-size: 15px;
+				font-weight: 600;
+				color: #2F95FF;
+				background: #E3F2FF;
+				border-radius: 16px;
+				margin-left: 4px;
+				cursor: pointer;
+				align-content: center;
+				text-align: center;
+				height: 48px;
+				line-height: 18px;
+				max-width: 108px;
+				margin-bottom: 16px;
+
+				&.disabled {
+					color: #fff;
+					background-color: #6f767e;
+				}
+			}
+		}
+
+		.checkbox {
+			display: flex;
+			padding: 10px;
+			font-size: 13px;
+
+			a {
+				color: red;
+				font-size: 13px;
+			}
+		}
+	}
+
+	.chat-with-manager {
+		::ng-deep .text-after {
+			margin-left: 8px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			min-width: 17px;
+			height: 16px;
+			padding: 4px;
+			background: #FFC7B8;
+			color: #F00;
+			border-radius: 100%;
+		}
+	}
+
+	.results-container {
+		border: 1px solid #F4F4F4;
+		border-radius: 12px;
+		margin-top: 16px;
+
+		&__header {
+			background-color: #F4F4F4;
+			line-height: 36px;
+			font-size: 13px;
+			border-radius: 12px 12px 0 0;
+			font-weight: bold;
+			padding-left: 16px;
+		}
+
+		&__files {
+			margin: 16px;
+
+			.file-item {
+				display: flex;
+				flex-direction: row;
+				margin-top: 16px;
+				width: 100%;
+				position: relative;
+
+
+				&__main {
+					display: flex;
+					flex-flow: row nowrap;
+					margin-right: 40px;
+					overflow: hidden;
+
+					&__icon {
+						background-image: url('@{imagesRoot}components/document-icon.svg');
+						background-repeat: no-repeat;
+						width: 32px;
+						height: 42px;
+						flex-shrink: 0;
+					}
+
+					&__name {
+						margin-left: 16px;
+						font-size: 13px;
+					}
+
+					&__report {
+						color: #2F95FF;
+						text-decoration: underline;
+						font-size: 10px;
+						text-align: center;
+						cursor: pointer;
+					}
+				}
+
+				&__download {
+					background-image: url('@{imagesRoot}components/download-arrow.svg');
+					background-repeat: no-repeat;
+					width: 24px;
+					height: 24px;
+					right: 0;
+					cursor: pointer;
+					position: absolute;
+				}
+			}
+		}
+	}
+
+	.updating {
+		.change-item-link {
+			cursor: wait;
+		}
+	}
+
+	.info-blue {
+		padding: 8px 16px;
+		border-radius: 12px;
+		background-color: #E3F2FF;
+		font-size: 15px;
+		font-weight: 400;
+		display: flex;
+		margin-bottom: 8px;
+		align-items: center;
+
+		&.bonus {
+			cursor: pointer;
+		}
+
+		.icon {
+			height: 24px;
+			width: 24px;
+			background-repeat: no-repeat;
+			background-size: cover;
+			margin-right: 8px;
+
+			&.amount {
+				background-image: url('@{imagesRoot}/finance-icon.svg');
+			}
+
+			&.bonus {
+				background-image: url('@{imagesRoot}/bonus-icon.svg');
+			}
+		}
+
+		custom-button {
+			margin-left: auto;
+		}
+	}
+
+	@media @desktop {
+		margin: 0;
+		padding: 0;
+	}
+
+	warning-message {
+		::ng-deep div.warning-message {
+			margin-top: 16px;
+		}
+	}
+
+	.comission-item {
+		text-decoration: underline;
+
+		@media @desktop {
+			cursor: pointer;
+			text-decoration: none;
+		}
+	}
+}
+
+.right-columns-column{
+	position: relative;
+}
+
+.faq-link {
+	font-size: 12px;
+	font-weight: 400;
+	line-height: 16px;
+	opacity: 0.5;
+	text-decoration: none;
+	position: absolute;
+	bottom: -25px;
+	color: #090909;
+	right: 0;
+	background-image: url('@{imagesRoot}/heart.png');
+	background-repeat: no-repeat;
+	background-size: contain;
+	background-position: right center;
+	padding-right: 20px;
+
+	&:hover {
+		opacity: 1;
+	}
+}

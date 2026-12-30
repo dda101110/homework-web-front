@@ -1,0 +1,392 @@
+@import "./../../shared/framework.less";
+@import "./../../shared/common.less";
+@imagesRoot: './../../assets/Images/';
+
+.section {
+	background-color: white;
+	border-radius: 24px;
+	padding: 24px;
+	margin-bottom: 15px;
+
+	.title {
+		font-size: 22px;
+		font-weight: bold;
+	}
+
+	&.hidden {
+		display: none;
+	}
+
+	.title-message {
+		font-size: 22px;
+		font-weight: bold;
+		line-height: 28px;
+	}
+
+	input {
+		height: 45px;
+
+		&[disabled] {
+			opacity: 0.5;
+		}
+	}
+
+	&.settings-section {
+		.title {
+			margin-bottom: 2px;
+		}
+
+		.settings {
+			display: flex;
+			flex-wrap: wrap;
+
+			.cell {
+				min-width: 50%;
+
+				@media @desktop {
+					max-width: 50%;
+				}
+
+				box-sizing: border-box;
+				display: flex;
+				margin-top: 16px;
+				font-size: 13px;
+			}
+		}
+	}
+
+	.border-button {
+		border: 2px solid #EDEDED;
+		height: 40px;
+		padding-left: 20px;
+		padding-right: 20px;
+		line-height: 40px;
+		display: inline-block;
+		border-radius: 8px;
+		cursor: pointer;
+	}
+
+	custom-button {
+		margin-top: 16px;
+		display: block;
+	}
+
+	&.finance-section {
+		table {
+			border-collapse: separate;
+			border: 2px solid #F4F4F4;
+			letter-spacing: 1px;
+			font-family: sans-serif;
+			font-size: 0.8rem;
+			width: 100%;
+			border-radius: 16px;
+			overflow: hidden;
+			margin-top: 34px;
+
+			thead {
+				font-weight: 600;
+				font-size: 12px;
+				color: #6F767E;
+				height: 48px;
+				line-height: 48px;
+
+				th {
+					&.date {
+						text-align: left;
+						padding-left: 13px;
+						width: 85px;
+
+						@media @desktop {
+							padding-left: 22px;
+							width: 111px;
+						}
+					}
+
+					&.operation {
+						text-align: left;
+					}
+
+					&.amount {
+						text-align: right;
+						padding-right: 13px;
+						min-width: 76px;
+
+						@media @desktop {
+							padding-right: 22px;
+							min-width: none;
+						}
+					}
+				}
+			}
+
+			tbody {
+				tr {
+					height: 48px;
+					line-height: 48px;
+
+					td {
+						padding-top: 10px;
+						padding-bottom: 10px;
+
+						@media @desktop {
+							padding-top: 0;
+							padding-bottom: 0;
+						}
+
+						&.date {
+							font-weight: 400;
+							font-size: 13px;
+							line-height: 20px;
+							color: #6F767E;
+							text-align: left;
+							padding-left: 13px;
+							width: 85px;
+
+							@media @desktop {
+								padding-left: 22px;
+								width: 111px;
+							}
+						}
+
+						&.operation {
+							font-family: Inter;
+							font-style: normal;
+							font-weight: 400;
+							font-size: 15px;
+							line-height: 24px;
+							color: #090909;
+							text-align: left;
+						}
+
+						&.amount {
+							text-align: right;
+							font-size: 15px;
+							padding-right: 13px;
+
+							@media @desktop {
+								padding-right: 22px;
+							}
+						}
+					}
+				}
+
+				tr:nth-child(odd) td {
+					background-color: #F4F4F4;
+				}
+			}
+		}
+
+		.button-container {
+			display: flex;
+			justify-content: center;
+
+			.border-button {
+				margin: auto;
+				margin-top: 30px;
+				font-size: 13px;
+				font-weight: bold;
+			}
+		}
+
+		.no-finance-rows {
+			width: 100%;
+			text-align: center;
+			height: 80px;
+			line-height: 80px;
+			font-size: 13px;
+		}
+
+		.finance-amount {
+			display: flex;
+			padding: 16px;
+			margin: 24px 0;
+			background-color: #E3F2FF;
+			border-radius: 16px;
+			justify-content: space-between;
+
+			.info {
+				display: flex;
+
+				.finance-icon {
+					background-image: url('@{imagesRoot}/components/finance.svg');
+					width: 40px;
+					height: 40px;
+					border-radius: 50%;
+					background-color: white;
+					background-repeat: no-repeat;
+					background-position: center;
+					margin-right: 8px;
+				}
+	
+				.value {
+					line-height: 24px;
+					font-weight: 700;
+					font-size: 18px;
+				}
+	
+				.text {
+					color: #6F767E;
+					line-height: 16px;
+					font-size: 12px;
+					font-weight: 400;
+				}
+			}
+
+			.payout-button {
+				custom-button {
+					margin-top: 0;
+				}
+			}
+		}
+	}
+
+	&.info-section {
+		margin-top: 15px;
+
+		@media @desktop {
+			margin-top: 0;
+		}
+
+		.avatar-container {
+			display: flex;
+
+			.icon {
+				width: 80px;
+				min-width: 80px;
+				height: 80px;
+				border-radius: 100%;
+				background-color: lightgrey;
+				margin-right: 15px;
+				position: relative;
+
+				.download-input {
+					width: 100%;
+					height: 100%;
+					border-radius: 100%;
+					opacity: 0;
+					cursor: pointer;
+					position: absolute;
+
+					&::file-selector-button {
+						cursor: pointer;
+					}
+				}
+			}
+
+			.avatar-img {
+				width: 100%;
+				height: 100%;
+				border-radius: 100%;
+				pointer-events: none;
+			}
+
+			.name {
+				font-size: 16px;
+				font-weight: 600;
+			}
+
+			.border-button {
+				margin-top: 13px;
+				font-size: 13px;
+				color: #090909;
+				font-weight: bold;
+				background-repeat: no-repeat;
+				background-position: 13px center;
+				padding-left: 45px;
+
+				@media @mobile {
+					display: flex;
+					width: 110px;
+				}
+
+				&:hover {
+					opacity: 0.7;
+				}
+
+				&.change{
+					background-image: url('@{imagesRoot}/components/key.svg');
+				}
+
+				&.logout{
+					background-image: url('@{imagesRoot}/components/logout.svg');
+					margin-left: 8px;
+					text-decoration: none;
+
+					@media @mobile {
+						margin-left: 0;
+					}
+				}
+			}
+
+
+
+		}
+
+		.line {
+			background-color: #F4F4F4;
+			width: 100%;
+			height: 1px;
+			margin-top: 17px;
+			margin-bottom: 18px;
+		}
+
+		.info-form {
+			margin-top: 8px;
+
+			.info-block {
+				display: flex;
+				flex-wrap: wrap;
+
+				.cell {
+					min-width: 50%;
+					width: 100%;
+
+					@media @desktop {
+						max-width: 50%;
+					}
+
+					box-sizing: border-box;
+					display: inline-block;
+					margin-top: 12px;
+
+					&:nth-child(1),
+					&:nth-child(2) {
+						margin-top: 0;
+					}
+
+					@media @desktop {
+						&:nth-child(2n+1) {
+							padding-right: 8px;
+						}
+
+						&:nth-child(2n) {
+							padding-left: 8px;
+						}
+					}
+
+					.label {
+						font-weight: 600;
+						font-size: 13px;
+						margin-bottom: 4px;
+
+						&-required {
+							color: red;
+						}
+					}
+
+					.change-email-label {
+						font-size: 12px;
+						color: darkgray;
+						margin-bottom: -10px;
+					}
+				}
+			}
+		}
+
+		.error-messages {
+			.validation-error-base();
+
+			margin-top: 15px;
+		}
+	}
+}

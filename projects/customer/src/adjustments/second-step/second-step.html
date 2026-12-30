@@ -1,0 +1,14 @@
+<form [formGroup]="secondStepForm" class="adjustments-second-form">
+		<div class="adjustments-second-form__title">
+				Задайте свой вопрос менеджеру
+		</div>
+		<warning-message colorClass="green" message="Напишите в чем суть вашего вопроса, после этого вы сможете продолжить обсуждение в чате"></warning-message>
+
+		<textarea #text styleClass="order-info-uploader" class="text-input-style text-area-style" formControlName="question" id="feedback" (input)="onTextInput()" placeholder="Сформулируйте, пожалуйста, свой вопрос максимально конкретно и по пунктам." required></textarea>
+
+		<div class="adjustments-second-form-navigation">
+				<input type="submit" (submit)="submit($event)" [ngClass]="{'active': isActive}" class="adjustments-second-form-navigation__button adjustments-second-form-navigation__button--forward" value="Продолжить"/>
+				<div (click)="back()" class="adjustments-second-form-navigation__button adjustments-second-form-navigation__button--back"><svg-arrow colorClass="white"></svg-arrow>Назад</div>
+		</div>
+</form>
+

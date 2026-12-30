@@ -1,0 +1,42 @@
+@import "./../../shared/device.less";
+
+page-template.template ::ng-deep {
+	padding-bottom: 83px;
+	display: block;
+
+	@media @desktop{
+		padding-bottom: 0;
+	}
+	
+
+	.content-wrapper ::ng-deep {
+		.mobile-container ::ng-deep {
+			padding-left: 0;
+			padding-right: 0;
+		}
+	}
+}
+
+.ask-question-container {
+	display: block;
+
+	@media @desktop {
+		display: none;
+	}
+
+	height: 83px;
+	background-color: white;
+	position: fixed;
+	left: 0;
+	bottom: 51px;
+	width: 100%;
+	z-index: 100;
+	border-bottom: 1px solid #E9E9E9;
+	box-shadow: 0 -6px 16px #00000014;
+
+	custom-button {
+		position: absolute;
+		inset: 18px 16px 0;
+		margin: auto;
+	}
+}

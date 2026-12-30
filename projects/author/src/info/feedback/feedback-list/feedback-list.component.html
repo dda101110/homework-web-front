@@ -1,0 +1,27 @@
+@if( list.length == 0 ) {
+	<div class="feedback title">У вас ещё нет отзывов</div>
+}
+@for( feedback of list; track feedback ) {
+	<div class="feedback">
+		<div class="title">
+			<div>
+				<div class="id">
+					№ {{feedback.id}}
+				</div>
+				<div class="date">
+					от {{getDate( feedback.sendDate )}}
+				</div>
+			</div>
+			<rating [rating]="feedback.rating"></rating>
+		</div>
+		<div class="type">
+			{{feedback.type}}
+		</div>
+		<div class="text">
+			{{feedback.text}}
+		</div>
+	</div>
+}
+@if( list?.length > 0 && count != list.length ) {
+	<custom-button class="load-more-button" type="submit" sizeClass="big" fillContainer="true" (submit)="onSubmit($event)" buttonColorStyle="#FFFFFF" text="Загрузить еще" centerTextAlignment="true"></custom-button>
+}

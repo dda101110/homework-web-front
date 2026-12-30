@@ -1,0 +1,16 @@
+@if( showHigh || showLoyal ) {
+	<div class="order-labels">
+		@if( showHigh ) {
+			<div class="high-price">
+				<svg-high-price></svg-high-price>
+				<span>Высокий гонорар</span>
+			</div>
+		}
+		@if( showLoyal ) {
+			<div class="loyal-customer">
+				<svg-loyal-customer></svg-loyal-customer>
+				<span>Лояльный заказчик</span>
+			</div>
+		}
+	</div>
+}

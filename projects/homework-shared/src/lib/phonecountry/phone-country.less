@@ -1,0 +1,131 @@
+@imagesRoot: '../assets/images/';
+
+.result-content-field {
+	position: relative;
+
+	.formInput,
+	p-inputmask ::ng-deep .formInput {
+		padding-left: 45px;
+	}
+
+	.dropdown-button {
+		width: 72px;
+		letter-spacing: 0.025rem;
+		box-sizing: border-box;
+		padding: 8px 10px 8px 25px;
+		border-radius: 0px;
+		position: relative;
+		cursor: pointer;
+		transition: background .3s ease;
+		width: 0px;
+		height: 32px
+	}
+
+	.dropdown-button:hover {
+		background: #e1e8f7;
+		transition: background .3s ease
+	}
+
+	.dropdown {
+		display: inline-block;
+		font-family: arial;
+		position: relative;
+		font-size: 16px;
+		position: absolute;
+		top: 5px;
+		left: 5px;
+		z-index: 4;
+		bottom: 0;
+		margin: auto;
+
+		ul {
+			&.active {
+				visibility: visible;
+				transition: all .3s ease;
+				transform: scaleY(1);
+				color: #333
+			}
+
+			visibility: hidden;
+			overflow: hidden;
+			color: #fff;
+			transform-origin: top;
+			padding: 0;
+			list-style: none;
+			transform: scaleY(0);
+			box-shadow: 0px 2px 6px 0 rgba(0,0,0,0.2);
+			position: absolute;
+			left: 0;
+			margin-top: 2px;
+			top: 100%;
+			min-width: 90%;
+			transition: all .1s ease;
+			z-index: 2
+		}
+
+		li {
+			background: #fff;
+			padding: 8px 10px 8px 30px;
+			box-sizing: border-box;
+			cursor: pointer;
+			transition: background .2s ease;
+			position: relative;
+			width: 200px;
+
+			&.check {
+				background: #f6f6f6;
+			}
+
+			&:hover {
+				background: #f6f6f6;
+				transition: background .2s ease
+			}
+		}
+	}
+
+	.flag {
+		position: absolute;
+		left: 9px;
+		top: 10px;
+		height: 11px;
+		content: '';
+		width: 16px
+	}
+
+	:before {
+		position: absolute;
+		left: 9px;
+		top: 10px;
+		height: 12px;
+		content: '';
+		width: 16px;
+	}
+
+	.dropdown-selection :before {
+		top: 14px;
+	}
+
+	.ru-flag:before {
+		background-image: url('@{imagesRoot}flags/ru.svg');
+	}
+
+	.another-flag:before {
+		background-image: url('@{imagesRoot}flags/another.svg');
+		background-size: contain;
+		width: 20px;
+		height: 20px;
+		background-repeat: no-repeat;
+	}
+
+	.ua-flag:before {
+		background-image: url('@{imagesRoot}flags/ua.svg');
+	}
+
+	.br-flag:before {
+		background-image: url('@{imagesRoot}flags/by.svg');
+	}
+
+	.cn-flag:before {
+		background-image: url('@{imagesRoot}flags/cn.svg');
+	}
+}

@@ -1,0 +1,56 @@
+﻿<div class="section" #buttons>
+	<div class="button-container">
+		@if( model ) {
+			<div class="buttons">
+				@if( errorMessage ) {
+					<disappearing-message class="buttons-entry" type="fail" [(message)]="errorMessage"></disappearing-message>
+				}
+				@if( model.unapprovedBid ) {
+					<warning-message class="buttons-entry purple" message="Если вы не подтвердите взятие заказа в течение <b>{{this.minutes| number:'2.0'}}:{{this.seconds| number:'2.0'}}</b>, заказ вернется в аукцион"></warning-message>
+				}
+				@if( model.unapprovedBid ) {
+					<custom-button class="buttons-entry" type="submit" (submit)="approveBidByOneClick($event)" fillContainer="true" centerTextAlignment="true" sizeClass="big" buttonColorStyle="#8850FF" text="Подтвердить взятие за {{formatPrice(model.unapprovedBid.bidAmount)}} ₽"></custom-button>
+				}
+				@if( model.bidEditor ) {
+					<bid-editor class="buttons-entry" (onChange)="bidChanged()" [model]="model.bidEditor" [orderId]="model.id"></bid-editor>
+				}
+				@if( model.fee > 0 ) {
+					<div class="fee buttons-entry"><span class="label">Гонорар</span> <span class="value">{{formatPrice(model.fee)}} ₽</span></div>
+				}
+				<button (click)="openChat()" class="buttons-entry">
+					Сообщения
+					@if( model.newMessagesCount>0 ) {
+						<span class="new-message-count">{{model.newMessagesCount}}</span>
+					}
+				</button>
+				@if( model.confirm50DateInfo ) {
+					<warning-message class="buttons-entry green" [message]="model.confirm50DateInfo"></warning-message>
+				}
+				@if( model.confirmJobModel && model.confirmJobModel.confirmJobState != ConfirmType.ShouldConfirm50Warning ) {
+					<custom-button class="buttons-entry" type="submit" (submit)="confirmJob($event)" fillContainer="true" centerTextAlignment="true" sizeClass="big" buttonColorStyle="#83BE6E" text="{{model.confirmJobModel.confirmJobState == ConfirmType.Start ? 'Подтвердить начало работы':'Подтвердить 50% работы'}}"></custom-button>
+				}
+				@if( model.confirmJobModel && model.confirmJobModel.confirmJobState == ConfirmType.ShouldConfirm50Warning ) {
+					<custom-button class="buttons-entry" type="submit" (submit)="confirmJob($event)" fillContainer="true" centerTextAlignment="true" sizeClass="big" colorClass="red" text="{{model.confirmJobModel.confirmJobState == ConfirmType.Start ? 'Подтвердить начало работы':'Подтвердить 50% работы'}}"></custom-button>
+				}
+				@if( model.confirmJobModel ) {
+					<div class="confirm-job-message buttons-entry">{{model.confirmJobModel.cofirmMessage}}</div>
+				}
+				@if( model.preAssignId ) {
+					<custom-button class="buttons-entry" type="submit" (submit)="confirmPreAssign($event,true)" fillContainer="true" centerTextAlignment="true" sizeClass="big" buttonColorStyle="#83BE6E" text="Принять условия"></custom-button>
+				}
+				@if( model.preAssignId ) {
+					<custom-button class="white-button buttons-entry" type="submit" (submit)="confirmPreAssign($event,false)" fillContainer="true" centerTextAlignment="true" sizeClass="big" buttonColorStyle="#FFFFFF" text="Отказаться от выполнения"></custom-button>
+				}
+				@if( model.isOriginalityImprovementAvailable ) {
+					<warning-message class="buttons-entry" colorClass="green" message="Доступно автоматическое повышение АП ВУЗ"></warning-message>
+				}
+				@if( !model.bidEditor && !model.isPreAssigned ) {
+					<custom-button class="send-files buttons-entry" (click)="openFilePopup()" fillContainer="true" centerTextAlignment="true" sizeClass="big" buttonColorStyle="#2F95FF" text="Отправить файл"></custom-button>
+				}
+			</div>
+		}
+	</div>
+</div>
+<div class="empty" [style.height.px]="pageBottomMargin"></div>
+<template #chatMessagePopupContainer id="chat-messagepopup-container">
+</template>

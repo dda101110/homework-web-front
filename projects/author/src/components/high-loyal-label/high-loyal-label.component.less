@@ -1,0 +1,54 @@
+@import "./../../shared/device.less";
+
+.order-labels {
+	@media @desktop {
+		display: flex;
+		margin-left: 8px;
+	}
+
+	align-items: center;
+	justify-content: center;
+	padding-bottom: 16px;
+
+	span {
+		font-size: 13px;
+		font-weight: 600;
+	}
+
+	div {
+		padding: 2px 8px 2px 2px;
+		border-radius: 8px;
+		display: flex;
+		align-items: center;
+		width: fit-content;
+
+		@media @desktop {
+			margin-left: 8px;
+		}
+	}
+
+	.high-price {
+		background-color: #FEF6E3;
+		margin-bottom: 8px;
+
+		@media @desktop {
+			margin-bottom: 0;
+		}
+
+		svg-high-price {
+			width: 20px;
+			height: 20px;
+			margin-right: 8px;
+		}
+	}
+
+	.loyal-customer {
+		background-color: #F0E7FF;
+
+		svg-loyal-customer {
+			width: 20px;
+			height: 20px;
+			margin-right: 8px;
+		}
+	}
+}

@@ -1,0 +1,50 @@
+@import "./../../../shared/device.less";
+
+.section {
+	padding: 16px;
+	margin-top: 15px;
+
+	@media @desktop {
+		margin-top: 0;
+	}
+
+	.results-container {
+		.files {
+			margin: 8px;
+
+			.file-item {
+				display: flex;
+				flex-direction: row;
+				margin-top: 16px;
+				width: 100%;
+				position: relative;
+
+				&:nth-child(1){
+					margin-top: 0;
+				}
+
+				.main {
+					display: flex;
+					flex-flow: row nowrap;
+					margin-right: 40px;
+					overflow: hidden;
+
+					.icon {
+						background-image: url('./../../../assets/Images/document.svg');
+						background-repeat: no-repeat;
+						width: 46px;
+						height: 60px;
+						flex-shrink: 0;
+						cursor: pointer;
+					}
+
+					.name {
+						margin-left: 16px;
+						font-size: 13px;
+						line-height: 20px;
+					}
+				}
+			}
+		}
+	}
+}

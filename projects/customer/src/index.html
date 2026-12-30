@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<link rel="preconnect" href="customerAccountHost">
+	<meta charset="utf-8">
+	<title>Личный кабинет клиента</title>
+	<meta http-equiv="Content-Security-Policy"
+		  content="style-src 'self' fonts.googleapis.com 'unsafe-inline';
+			script-src 'nonce-cspKeyTemplate' 'strict-dynamic' mc.yandex.ru cdn.onesignal.com code.jquery.com static.cloudflareinsights.com analytics.google.com 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' 'self';
+			img-src 'self' data: www.google.ru mc.yandex.ru analytics.google.com;
+			font-src fonts.gstatic.com;
+			base-uri 'self';
+		  ">
+	<base href="/">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+	<meta name="robots" content="noindex, nofollow">
+	<script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous" defer></script>
+	<!-- Google tag (gtag.js) -->
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag() { dataLayer.push( arguments ); }
+		gtag( 'js', new Date() );
+		gtag( 'config', 'G-714663Q67X' );
+	</script>
+	<script>
+		localStorage.webPushAppId = 'webPushAppIdValue';
+		localStorage.webPushSafariId = 'webPushSafariIdValue';
+	</script>
+	<link href="https://fonts.googleapis.com/css?family=Inter:400,500,600,700,800" rel="stylesheet" type="text/css">
+	<link href="https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700,800" rel="stylesheet" type="text/css">
+	<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet" type="text/css">
+	<!-- Cloudflare Web Analytics -->
+	<!--<script src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "24be3169c9134c70aba54dd6ec62b123"}' defer></script>-->
+	<!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+	<app-root ngCspNonce="cspKeyTemplate"></app-root>
+	<link rel="icon" type="image/x-icon" href="favicon.ico">
+</body>
+</html>

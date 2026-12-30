@@ -1,0 +1,13 @@
+<div class="content-wrapper">
+	<div [hidden]="!isDesktop" class="desktop-left-column" [ngClass]="{'single-column':rightColumnBlocksForDesktop.length === 0}">
+		<div #leftColumnContainer></div>
+	</div>
+	<div [hidden]="!isDesktop || rightColumnBlocksForDesktop.length === 0" class="right-columns">
+		<div #rightColumnContainer></div>
+		<telegram-bot-invitation></telegram-bot-invitation>
+	</div>
+	<div [hidden]="isDesktop" class="mobile-container">
+		<ng-template #mobileContainer></ng-template>
+		<telegram-bot-invitation></telegram-bot-invitation>
+	</div>
+</div>

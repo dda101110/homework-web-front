@@ -1,0 +1,106 @@
+@import "./../../../shared/validation-error.less";
+@import "./../../../shared/scroll.less";
+@import "./../../../shared/device.less";
+
+.title {
+	font-size: 18px;
+	color: #090909;
+	font-weight: bold;
+	font-family: Montserrat;
+}
+
+.checkbox {
+	box-sizing: border-box;
+	display: flex;
+	margin-top: 14px;
+	font-size: 16px;
+	line-height: 24px;
+
+	&.first{
+		margin-top: 0;
+	}
+
+	::ng-deep input {
+		margin: 0;
+	}
+
+	checkbox-slider {
+		margin-right: 2px;
+	}
+}
+
+.container {
+	border-radius: 12px;
+	border: 2px solid #F4F4F4;
+	padding: 16px;
+	margin-bottom: 19px;
+
+	&.tree {
+		padding-bottom: 0;
+	}
+
+	warning-message{
+		display: block;
+		margin-top: 20px;
+	}
+
+	.type-container {
+		background: #F4F4F4;
+		border-radius: 16px;
+		padding: 8px;
+		margin-top: 15px;
+	}
+
+	.tree-container {
+		margin-top: 15px;
+		max-height: 500px;
+		height: 500px;
+		overflow-y: scroll;
+		.styled-scroll();
+
+		::ng-deep {
+			.subject-direction > .node-container {
+				font-size: 15px;
+				font-weight: bold;
+			}
+
+			.subject-direction > .child-nodes-container {
+				.child-nodes {
+					margin-left: 20px;
+
+					@media @desktop{
+						margin-left: 56px;
+					}
+				}
+			}
+
+			.subject-group > .child-nodes-container {
+				.child-nodes {
+					margin-left: 50px;
+
+					@media @desktop{
+						margin-left: 56px;
+					}
+				}
+			}
+
+			.subject-direction {
+				.subject-group {
+					margin-bottom: 25px;
+
+
+					.subject {
+						margin-left: 10px;
+					}
+				}
+			}
+		}
+	}
+}
+
+.error-messages {
+	.validation-error-base();
+
+	margin-top: 10px;
+	margin-bottom: 10px;
+}

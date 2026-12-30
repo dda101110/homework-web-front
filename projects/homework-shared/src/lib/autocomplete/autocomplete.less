@@ -1,0 +1,90 @@
+@-webkit-keyframes scroll {
+	0% {
+		-webkit-transform: translate(0, 0);
+		transform: translate(0, 0);
+	}
+
+	100% {
+		-webkit-transform: translate(-100%, 0);
+		transform: translate(-100%, 0)
+	}
+}
+
+@-moz-keyframes scroll {
+	0% {
+		-moz-transform: translate(0, 0);
+		transform: translate(0, 0);
+	}
+
+	100% {
+		-moz-transform: translate(-100%, 0);
+		transform: translate(-100%, 0)
+	}
+}
+
+@keyframes scroll {
+	0% {
+		transform: translate(0, 0);
+	}
+
+	100% {
+		transform: translate(-100%, 0)
+	}
+}
+
+.autocomplete {
+	position: relative;
+	color: #54667a;
+	font-size: 12px;
+	cursor: default;
+
+	&__open {
+		cursor: pointer;
+	}
+
+	.list {
+		position: absolute;
+		top: 2px;
+		left: 0;
+		width: 100%;
+		background: white;
+		box-shadow: 0 10px 10px 10px rgba(0, 0, 0, 0.05);
+		z-index: 9999;
+		background-color: #f6f7f8;
+		border: 1px solid #d6dae2;
+		padding-top: 10px;
+		padding-bottom: 10px;
+		border-bottom-right-radius: 3px;
+		border-bottom-left-radius: 3px;
+		overflow-y: auto;
+		max-height: 300px;
+		padding-left: 0;
+
+		li {
+			height: 30px;
+			line-height: 30px;
+			padding-left: 20px;
+			cursor: pointer;
+			overflow: hidden;
+
+			&.highlight {
+				font-weight: bold;
+				display: block;
+			}
+
+			&:hover {
+				background: white;
+
+				.text {
+					color: black;
+				}
+			}
+
+			.text {
+				white-space: nowrap;
+				height: 30px;
+				display: inline-block;
+			}
+		}
+	}
+}

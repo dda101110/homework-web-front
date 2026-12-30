@@ -1,0 +1,17 @@
+<div class="fileuploader {{styleClass}}">
+	@if( title ) {
+		<p class="title">{{title}} @if( subTitle ) {
+			<span class="sub-title">{{subTitle}}</span>
+		}</p>
+	}
+	<file-uploader-state #uploaderstate></file-uploader-state>
+	<div class="uploader-container" [hidden]="hideButton">
+		<div class="upload">
+			<input id="{{inputId}}" [attr.disabled]="disabled ? '' : null" class="file-input" type="file"  #attachments (change)="onFileChange($event)" multiple="[multiple]" />
+			<div class="label-container">
+				<svg-upload class="upload-icon"></svg-upload>
+				<span class="label">Прикрепите файлы</span>
+			</div>
+		</div>
+	</div>
+</div>

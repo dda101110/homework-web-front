@@ -1,0 +1,54 @@
+<div class="w-dashboard">
+	@if( !isDesktop ) {
+		<div class="dashboard-title">Последние события</div>
+	}
+	<div class="filters-container">
+		<div class="filter">
+			<checkbox-slider class="filter-option" (click)="onlyNewFilter()" binary="true" value="true" checked="true"></checkbox-slider>
+			<div class="filter-label">Только новые</div>
+		</div>
+		<div class="filter">
+			<checkbox-slider class="filter-option" (click)="onlyOrdersFilter()" binary="true"></checkbox-slider>
+			<div class="filter-label">Только по моим заказам</div>
+		</div>
+	</div>
+	<warning-block></warning-block>
+	@for( item of notifications; track item; let i = $index ) {
+		<div class="container" [@inOutAnimation]="'in'">
+			<div class="item" [ngClass]="{'green':item.type == groupEnum.News}">
+				<div class="item-content">
+					<div class="item-text">
+						<dashboard-content [eventContent]="item.content" [numericParams]="item.numericParams" [type]="item.typeEnum"></dashboard-content>
+					</div>
+					<div class="item-title">
+						<div class="notification-icon">
+							@switch( item.type ) {
+								@case( groupEnum.Orders ) {
+									<svg-order-dashboard></svg-order-dashboard>
+								}
+								@case( groupEnum.News ) {
+									<svg-info></svg-info>
+								}
+								@case( groupEnum.Other ) {
+									<svg-message></svg-message>
+								}
+							}
+						</div>
+						<div class="notification-date">{{item.date}} в {{getGroupName(item.type)}}</div>
+					</div>
+				</div>
+				<checkbox class="is-read" [checked]="item.isRead" [checkedPartially]="false" [binary]="true" (onChange)="setIsRead(i)" [disabled]="item.isRead"></checkbox>
+			</div>
+		</div>
+	}
+	@if( moreAvailable ) {
+		<div class="more-button" (click)="loadMore()">
+			@if( loading ) {
+				<div class="more-button__preloader">
+					<svg-preloader></svg-preloader>
+				</div>
+			}
+			<div class="more-button__text">Загрузить еще</div>
+		</div>
+	}
+</div>

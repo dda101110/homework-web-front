@@ -1,0 +1,43 @@
+<div class="order-card" [@inOutAnimation]="'in'">
+	<div class="common-info">
+		<order-main-info [model]="Model.mainInfo" [orderId]="Model.id"></order-main-info>
+
+		@if( Model.reminderText ) {
+			<div class="notification">
+				<svg-reminder></svg-reminder>
+				<div>
+					{{Model.reminderText}}
+				</div>
+			</div>
+		}
+	</div>
+	<div class="button-container">
+		<div class="buttons">
+			@if( Model.fee > 0 ) {
+				<div class="fee buttons-entry"><span class="label">Гонорар</span> <span class="value">{{formatPrice(Model.fee)}} ₽</span></div>
+			}
+			<button class="buttons-entry" (click)="openChat(Model.id)">
+				Сообщения
+				@if( Model.newMessagesCount>0 ) {
+					<span class="new-message-count">{{Model.newMessagesCount}}</span>
+				}
+			</button>
+			@if( Model.confirmJobModel && Model.confirmJobModel.confirmJobState != ConfirmType.ShouldConfirm50Warning ) {
+				<custom-button class="buttons-entry" type="submit" (submit)="confirmJob($event)" fillContainer="true" centerTextAlignment="true" sizeClass="big" buttonColorStyle="#83BE6E" text="{{Model.confirmJobModel.confirmJobState == ConfirmType.Start ? 'Подтвердить начало работы':'Подтвердить 50% работы'}}"></custom-button>
+			}
+			@if( Model.confirmJobModel && Model.confirmJobModel.confirmJobState == ConfirmType.ShouldConfirm50Warning ) {
+				<custom-button class="buttons-entry" type="submit" (submit)="confirmJob($event)" fillContainer="true" centerTextAlignment="true" sizeClass="big" colorClass="red" text="{{Model.confirmJobModel.confirmJobState == ConfirmType.Start ? 'Подтвердить начало работы':'Подтвердить 50% работы'}}"></custom-button>
+			}
+			@if( Model.confirmJobModel ) {
+				<div class="buttons-entry confirm-job-message">{{Model.confirmJobModel.cofirmMessage}}</div>
+			}
+			@if( Model.preAssignId ) {
+				<custom-button class="buttons-entry" type="submit" (submit)="confirmPreAssign($event,true)" fillContainer="true" centerTextAlignment="true" sizeClass="big" buttonColorStyle="#83BE6E" text="Принять условия"></custom-button>
+			}
+			@if( Model.preAssignId ) {
+				<custom-button class="buttons-entry white-button" type="submit" (submit)="confirmPreAssign($event,false)" fillContainer="true" centerTextAlignment="true" sizeClass="big" buttonColorStyle="#FFFFFF" text="Отказаться от выполнения"></custom-button>
+			}
+		</div>
+	</div>
+	<template #paymentPopupContainer></template>
+</div>

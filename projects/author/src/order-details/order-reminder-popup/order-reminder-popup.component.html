@@ -1,0 +1,30 @@
+<popup [(visible)]="displayPopup" appendTo="body" [showHeader]="false">
+
+	<form [formGroup]="form">
+
+		<div class="title">Создать напоминание</div>
+
+		<div class="date-container">
+			<div>
+				<div class="label">Дата:</div>
+				<p-calendar [minDate]="minDate" formControlName="date" styleClass="" dateFormat="dd.mm.yy" placeholder="ДД.ММ.ГГГГ" utc="true"></p-calendar>
+			</div>
+
+			<div>
+				<div class="label">Время:</div>
+				<p-inputMask [required]="true" inputmode="numeric"
+							 formControlName="time"
+							 mask="Hh:Mm" placeholder="ЧЧ:ММ" (onBlur)="onChange( $event )"></p-inputMask>
+			</div>
+		</div>
+
+		<div class="label">Напоминание:</div>
+		<textarea class="text-input-style text-area-style" formControlName="text" placeholder="Ваше напоминание"></textarea>
+
+		<disappearing-message type="fail" [(message)]="errorMessage"></disappearing-message>
+
+		<custom-button type="submit" (submit)="onSubmit($event)" [form]="form" colorClass="red" sizeClass="normal" text="Создать" fillContainer="true" centerTextAlignment="true" [disabled]="!form.valid"></custom-button>
+
+		<custom-button class="white-button" type="submit" (submit)="onCancel($event)" fillContainer="true" centerTextAlignment="true" sizeClass="normal" buttonColorStyle="#FFFFFF" text="Отменить"></custom-button>
+	</form>	
+</popup>

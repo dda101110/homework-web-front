@@ -1,0 +1,158 @@
+.w-month {
+	background-color: #F4F4F4;
+	display: flex;
+	flex-flow: column nowrap;
+	border-radius: 16px;
+	min-width: fit-content;
+
+	.common {
+		background-color: #83BE6E;
+	}
+
+	.complex {
+		background-color: #8850FF;
+	}
+
+	.part {
+		background-color: #2F95FF;
+	}
+
+	.adjustments {
+		background-color: #FF5436;
+	}
+
+	.outdated {
+		background-color: red;
+	}
+
+	.header {
+		display: flex;
+		flex-flow: row nowrap;
+		padding: 8px 16px;
+		justify-content: space-between;
+		cursor: pointer;
+
+		.month-info {
+			display: flex;
+			flex-flow: row nowrap;
+
+			.month-title {
+				font-family: Montserrat;
+				font-weight: 700;
+				font-size: 16px;
+				line-height: 20px;
+			}
+
+			.month-events {
+				display: flex;
+				flex-flow: row nowrap;
+
+				.event-type {
+					font-size: 13px;
+					font-weight: 600;
+					color: white;
+					padding: 2px 8px;
+					margin-left: 10px;
+					border-radius: 16px;
+				}
+			}
+		}
+
+		.collapser {
+			border: solid #090909;
+			border-width: 0 2px 2px 0;
+			display: inline-block;
+			padding: 3px;
+			width: 1px;
+			height: 1px;
+			margin-top: 4px;
+			transform: rotate(45deg);
+
+			&.active {
+				transform: rotate(225deg);
+			}
+		}
+	}
+
+	.table {
+		.cell {
+			flex: 0 0 14%;
+			text-align: center;
+			max-width: 48px;
+			max-height: 48px;
+			min-width: 48px;
+			min-height: 48px;
+			cursor: pointer;
+		}
+
+		.names {
+			display: flex;
+			flex-flow: row nowrap;
+			justify-content: left;
+			width: 336px;
+			margin: auto;
+
+			.cell {
+				color: #6F767E;
+				font-weight: 400;
+				font-size: 12px;
+				line-height: 48px;
+			}
+		}
+
+		.dates {
+			display: flex;
+			flex-flow: row wrap;
+			justify-content: left;
+			width: 336px;
+			margin: auto;
+
+			.cell {
+				font-weight: 400;
+				font-size: 16px;
+				line-height: 24px;
+				border-radius: 12px;
+
+				&.next-days, &.prev-days {
+					color: #CDCFD1;
+				}
+
+				&.selected-date {
+					border: 2px solid #83BE6E;
+					background-color: #ECF5E9;
+					max-width: 44px;
+					max-height: 44px;
+					min-width: 44px;
+					min-height: 44px;
+				}
+
+				&.outdated {
+					border: 2px solid #F00;
+					background-color: #FFE7E6;
+					max-width: 44px;
+					max-height: 44px;
+					min-width: 44px;
+					min-height: 44px;
+				}
+
+				&.today {
+					border: 2px solid #B9BEC4;
+					max-width: 44px;
+					max-height: 44px;
+					min-width: 44px;
+					min-height: 44px;
+				}
+
+				.day-events {
+					.event-item {
+						width: 6px;
+						height: 6px;
+						border-radius: 50%;
+						display: inline-block;
+						margin: 0 1px;
+					}
+				}
+			}
+		}
+	}
+}

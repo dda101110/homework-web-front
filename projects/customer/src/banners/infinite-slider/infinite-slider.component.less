@@ -1,0 +1,63 @@
+@import "./../../shared/framework.less";
+
+.container {
+	position: relative;
+	overflow: hidden;
+
+	.slider-container {
+		display: flex;
+		padding: 0 8px;
+
+		::ng-deep .banner {
+			margin-bottom: 0;
+		}
+
+		banner {
+			min-width: 200px;
+			max-width: 200px;
+
+			@media @desktop {
+				min-width: 327px;
+				max-width: 327px;
+			}
+
+			&:not(:last-child) {
+				margin-right: 8px;
+			}
+
+			::ng-deep .banner {
+				height: 100%;
+				box-sizing: border-box;
+			}
+		}
+	}
+
+	.prev-button,
+	.next-button {
+		width: 30px;
+		height: 30px;
+		background-color: white;
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		margin: auto;
+		cursor: pointer;
+		border-radius: 100%;
+		opacity: 0.9;
+	}
+
+	.prev-button {
+		left: 21px;
+		background-image: url('@{imagesRoot}components/arrow-right.svg');
+		background-repeat: no-repeat;
+		background-position: center;
+		transform: rotate(180deg);
+	}
+
+	.next-button {
+		right: 21px;
+		background-image: url('@{imagesRoot}components/arrow-right.svg');
+		background-repeat: no-repeat;
+		background-position: center;
+	}
+}

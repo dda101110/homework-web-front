@@ -1,0 +1,36 @@
+<popup [header]="headerTitle" [(visible)]="displayPopup" appendTo="body">
+
+	@if( type == 1 ) {
+		<form [formGroup]="inviteEmailForm" class="v-invite-form">
+			<div class="v-invite-form__row v-invite-form__title">
+				Email
+			</div>
+			<div class="v-invite-form__row">
+				<input type="text" formControlName="email" required />
+			</div>
+			@if( errorMessage != null ) {
+				<div class="v-invite-form__row">
+					<div class="error-message">Укажите корректный Email</div>
+				</div>
+			}
+			<custom-button type="submit" (submit)="submitEmail($event)" class="v-invite-form__row submit-button" colorClass="red" text="Сохранить"></custom-button>
+		</form>
+	}
+
+	@if( type == 2 ) {
+		<form [formGroup]="inviteSmsForm" class="v-invite-form">
+			<div class="v-invite-form__row v-invite-form__title">
+				SMS
+			</div>
+			<div class="v-invite-form__row">
+				<p-phone-country #phone formControlName="phone" inputId="phone" [parentForm]="inviteSmsForm"></p-phone-country>
+			</div>
+			@if( errorMessage != null ) {
+				<div class="v-invite-form__row">
+					<div class="error-message">Укажите корректный номер</div>
+				</div>
+			}
+			<custom-button type="submit" (submit)="submitSms($event)" class="v-invite-form__row submit-button" colorClass="red" text="Отправить"></custom-button>
+		</form>
+	}
+</popup>

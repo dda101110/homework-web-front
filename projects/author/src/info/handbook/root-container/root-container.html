@@ -1,0 +1,18 @@
+<div class="page-title">
+	Справочная информация
+</div>
+
+<filters>
+	<filter [active]="true" id="recommendations">Рекомендации</filter>
+	<filter id="cooperation-terms">Условия сотрудничества</filter>
+	<filter id="expertise">Проведение экспертиз</filter>
+	<filter id="offer">Оферта</filter>
+	<filter id="contacts">Контакты</filter>
+</filters>
+
+<page-template #pageTemplate
+	class="template"
+	[leftColumnBlocksForDesktop]="leftColumnBlocksForDesktop"
+	[rightColumnBlocksForDesktop]="rightColumnBlocksForDesktop"
+	[blocksForMobile]="blocksForMobile">
+</page-template>

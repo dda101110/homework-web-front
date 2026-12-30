@@ -1,0 +1,53 @@
+.info-menu {
+	.info-title {
+		font-family: Montserrat;
+		font-size: 32px;
+		font-weight: 700;
+		line-height: 40px;
+		margin-bottom: 24px;
+	}
+
+	.links {
+		.link {
+			display: flex;
+			flex-flow: row nowrap;
+			position: relative;
+			margin-top: 16px;
+			background-color: white;
+			padding: 12px 16px;
+			border-radius: 12px;
+			border: 2px solid #EBEBEB;
+			cursor: pointer;
+
+			&:hover {
+				border-color: #B9BEC4;
+			}
+
+			&__icon {
+				width: 24px;
+				height: 24px;
+			}
+
+			&__text {
+				margin-left: 16px;
+				font-size: 15px;
+				font-weight: 600;
+				line-height: 24px;
+			}
+
+			&::after {
+				content: "";
+				border: solid #6F767E;
+				border-width: 0 2px 2px 0;
+				display: inline-block;
+				padding: 3px;
+				transform: rotate(-45deg);
+				position: absolute;
+				top: 20px;
+				right: 18px;
+				width: 1px;
+				height: 1px;
+			}
+		}
+	}
+}

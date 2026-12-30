@@ -1,0 +1,23 @@
+<popup [header]="'Календарь'" [(visible)]="displayPopup" [appendTo]="'mobileCalendarPopupContainer'">
+	<div class="popup-container">
+		@if( months ) {
+			<div class="calendar">
+				@if( months[0].counts && months[0].counts.length > 0 && months[0].counts[0].count > 0 ) {
+					<month-comp [monthModel]="months[0]" [isActive]="true"></month-comp>
+				}
+				<month-comp class="month-padding" [monthModel]="months[1]" [isActive]="true"></month-comp>
+				<month-comp class="month-padding" [monthModel]="months[2]" [isActive]="true"></month-comp>
+			</div>
+		}
+		@if( dayOpened ) {
+			<div class="day-popup">
+				<div class="overlay">
+					<div class="day-container" (clickOutside)="closeDay()" [@slideInOut]>
+						<div class="close" (click)="closeDay()"></div>
+						<day-selector></day-selector>
+					</div>
+				</div>
+			</div>
+		}
+	</div>
+</popup>

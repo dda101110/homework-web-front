@@ -1,0 +1,49 @@
+@import "./../../shared/framework.less";
+
+.adjustments-sixth {
+	&__title {
+		font-family: Montserrat;
+		font-weight: 700;
+		font-size: 22px;
+		line-height: 28px;
+		margin-top: 16px;
+		text-align: center;
+	}
+
+	&__pic {
+		background-image: url('@{imagesRoot}adjustments/handy-line-meditating-cloud.gif');
+		background-size: cover;
+		width: 256px;
+		height: 192px;
+		margin: auto;
+		background-position: center;
+	}
+
+	&-navigation {
+		margin-top: 16px;
+		display: flex;
+		flex-direction: row;
+
+		&__button {
+			width: 100%;
+			text-align: center;
+			padding: 15px 0;
+			background: #2F95FF;
+			border-radius: 12px;
+			cursor: pointer;
+			font-weight: 600;
+			font-size: 15px;
+			line-height: 18px;
+			color: white;
+
+			&:first-of-type {
+				margin-right: 16px;
+			}
+		}
+	}
+
+	warning-message {
+		margin-top: 16px;
+		display: block;
+	}
+}

@@ -1,0 +1,58 @@
+<popup [header]="'Календарь'" [(visible)]="displayPopup" [appendTo]="'calendarPopupContainer'" [minWidth]="800" [maxWidth]="800">
+	<div class="popup-container">
+		<div class="calendar-container">
+			@if( months ) {
+				<div class="calendar">
+					@if( months[0].counts && months[0].counts.length > 0 && months[0].counts[0].count > 0 ) {
+						<month-comp [monthModel]="months[0]"></month-comp>
+					}
+					<month-comp class="month-padding" [monthModel]="months[1]"></month-comp>
+					<month-comp class="month-padding" [monthModel]="months[2]"></month-comp>
+				</div>
+			}
+			<day-selector></day-selector>
+		</div>
+		<div class="descriptions">
+			<div class="item">
+				<div class="icon today"></div>
+				<div class="text">Сегодня</div>
+			</div>
+			<div class="item">
+				<div class="icon outdated"></div>
+				<div class="text">Просроченный</div>
+			</div>
+			<div class="item">
+				<div class="icon selected"></div>
+				<div class="text">Выбран</div>
+			</div>
+			<div class="item">
+				<div class="dot common"></div>
+				<div class="text">Обычный заказ</div>
+			</div>
+			<div class="item" (mouseenter)="toggleDescription(true)" (mouseleave)="toggleDescription(false)">
+				<div class="dot complex"></div>
+				<div class="text">Сложный заказ</div>
+
+				@if( showComplexDescription ) {
+					<div class="item-description">
+						<div class="description-text">К сложным типам относятся:</div>
+						<ul class="list">
+							<li>Дипломные работы</li>
+							<li>Магистерские работы</li>
+							<li>Диссертационные работы</li>
+						</ul>
+						<div class="description-text">....</div>
+					</div>
+				}
+			</div>
+			<div class="item">
+				<div class="dot part"></div>
+				<div class="text">Часть/План</div>
+			</div>
+			<div class="item">
+				<div class="dot adjustments"></div>
+				<div class="text">Корректировки</div>
+			</div>
+		</div>
+	</div>
+</popup>

@@ -1,0 +1,264 @@
+@-webkit-keyframes scroll {
+	0% {
+		-webkit-transform: translate(0, 0);
+		transform: translate(0, 0);
+	}
+
+	100% {
+		-webkit-transform: translate(-100%, 0);
+		transform: translate(-100%, 0)
+	}
+}
+
+@-moz-keyframes scroll {
+	0% {
+		-moz-transform: translate(0, 0);
+		transform: translate(0, 0);
+	}
+
+	100% {
+		-moz-transform: translate(-100%, 0);
+		transform: translate(-100%, 0)
+	}
+}
+
+@keyframes scroll {
+	0% {
+		transform: translate(0, 0);
+	}
+
+	100% {
+		transform: translate(-100%, 0)
+	}
+}
+
+.dropdown {
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: flex-start;
+	width: 100%;
+	height: 48px;
+	background: #FFF;
+	border: 2px solid #EBEBEB;
+	border-radius: 12px;
+	color: #090909;
+	position: relative;
+	cursor: pointer;
+
+	&:hover {
+		border: 2px solid #989FA8;
+	}
+
+	&__open {
+		cursor: pointer;
+		width: 100%;
+		height: 100%;
+		padding: 12px;
+	}
+
+	.arrow {
+		cursor: pointer;
+		border: solid #54667a;
+		border-width: 0 1px 1px 0;
+		display: inline-block;
+		padding: 2px;
+		margin-left: 8px;
+
+		&.right {
+			transform: rotate(-45deg);
+			-webkit-transform: rotate(-45deg);
+		}
+
+		&.left {
+			transform: rotate(135deg);
+			-webkit-transform: rotate(135deg);
+		}
+
+		&.down {
+			transform: rotate(45deg);
+			-webkit-transform: rotate(45deg);
+			margin-bottom: 3px;
+		}
+
+		&.up {
+			transform: rotate(-135deg);
+			-webkit-transform: rotate(-135deg);
+		}
+	}
+
+	.list {
+		position: absolute;
+		top: 0;
+		left: 0;
+		z-index: 9999;
+		background-color: #FFF;
+		width: 100%;
+
+
+		&__selected-item {
+			height: 48px;
+			padding-left: 12px;
+			padding-top: 12px;
+			font-weight: 400;
+			font-size: 15px;
+			line-height: 24px;
+			color: #6F767E;
+			box-sizing: border-box;
+		}
+
+		&__items {
+			border-top: 1px solid #EBEBEB;
+			padding-left: 0;
+			
+			li {
+				cursor: pointer;
+				padding: 12px;
+				box-sizing: border-box;
+				height: 48px;
+				font-weight: 400;
+				font-size: 15px;
+				line-height: 24px;
+				color: #090909;
+
+				&:hover {
+					background: #EDF1F5;
+				}
+			}
+		}
+
+		&:not(.hidden) {
+			width: 100%;
+			left: -2px;
+			top: -2px;
+			border: 2px solid #EBEBEB;
+			box-shadow: 0px 8px 12px rgba(0, 0, 0, 0.04);
+			border-radius: 12px;
+		}
+	}
+
+	&.scroller {
+		p {
+			display: inline;
+		}
+
+		p, li {
+			overflow: hidden;
+			text-overflow: ellipsis;
+
+			&:hover {
+				text-overflow: clip;
+
+				span.scroll-on {
+					display: block;
+					-webkit-animation: scroll 10s linear;
+					-moz-animation: scroll 10s linear;
+					animation: scroll 10s linear;
+				}
+			}
+		}
+
+		.dropdown {
+			&__open {
+				cursor: pointer;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
+		}
+
+		.arrow {
+			position: absolute;
+			right: 16.5px;
+
+			&.down {
+				top: 19.95px;
+			}
+
+			&.up {
+				top: 24px;
+			}
+		}
+
+		.list {
+			white-space: nowrap;
+
+			&__selected-item {
+				height: inhert;
+				white-space: nowrap;
+				position: relative;
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
+
+			&__items {
+				overflow-y: auto;
+				max-height: 300px;
+
+				li {
+					height: inhert;
+				}
+			}
+		}
+	}
+
+	&.formStyle.scroller {
+		.list__selected-item {
+			.arrow {
+				right: 2px;
+				top: 23px;
+				margin: 0;
+			}
+		}
+
+		.arrow {
+			right: 17px;
+			top: 16px;
+			margin: 0;
+		}
+	}
+
+	&.formStyle {
+		color: rgb(84, 102, 122);
+
+		.dropdown__open {
+			margin-top: 20px;
+			position: relative;
+			width: 100%;
+			height: 40px;
+			border: 1px solid rgb(229,229,229);
+			padding-left: 15px;
+			padding-right: 15px;
+			font-size: 12px;
+			box-sizing: border-box;
+			line-height: 42px;
+		}
+
+		.list__selected-item {
+			.arrow {
+				margin: 23px 0;
+			}
+		}
+
+		.arrow {
+			margin: 17px 0;
+			float: right;
+		}
+
+		.list {
+			top: 0px;
+			left: 0px;
+			width: 100%;
+		}
+	}
+
+	&.disabled {
+		pointer-events: none;
+		background-color: #ebebe4;
+
+		.dropdown__open {
+			color: #999999;
+		}
+	}
+}

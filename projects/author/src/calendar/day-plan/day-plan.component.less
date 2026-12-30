@@ -1,0 +1,64 @@
+.day-container {
+	.date-container {
+		margin-left: 16px;
+		display: flex;
+		flex-flow: row nowrap;
+
+		.date {
+			font-weight: 600;
+			font-size: 16px;
+		}
+
+		.date-text {
+			color: #090909;
+			font-weight: 600;
+			font-size: 13px;
+			background-color: #FEF6E3;
+			padding: 4px 8px;
+			margin-left: 8px;
+			border-radius: 8px;
+		}
+	}
+
+	.event {
+		font-size: 13px;
+		font-weight: 400;
+		line-height: 20px;
+		padding: 8px 8px 8px 16px;
+		display: flex;
+		flex-flow: row nowrap;
+
+		.icon {
+			margin: 4px 8px 0 0;
+			min-width: 8px;
+			max-width: 8px;
+			height: 8px;
+			border-radius: 50%;
+			display: inline-block;
+
+			&.common {
+				background-color: #83BE6E;
+			}
+
+			&.complex {
+				background-color: #8850FF;
+			}
+
+			&.part {
+				background-color: #2F95FF;
+			}
+
+			&.adjustments {
+				background-color: #FF5436;
+			}
+		}
+
+		.link {
+			color: #2F95FF;
+			font-size: 13px;
+			font-weight: 400;
+			line-height: 20px;
+			cursor: pointer;
+		}
+	}
+}

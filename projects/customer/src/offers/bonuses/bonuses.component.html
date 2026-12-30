@@ -1,0 +1,21 @@
+﻿<filter-content id="bonuses" isDefault="true">
+	@if( slides.length > 0 ) {
+		<div class="section">
+			<div class="section-title">Бонусы и акции:</div>
+			<div id="bonus-slider">
+				@for( banner of slides; track banner ) {
+					<div class="slide">
+						@if( isBanner( banner ) ) {
+							<banner [Model]="banner.Model"></banner>
+						}
+						@if( isBonus( banner ) ) {
+							<bonus-card [Model]="banner.Model" parentId="Offers"></bonus-card>
+						}
+					</div>
+				}
+			</div>
+			<template #workTypePopupContainer id="offers-work-type-popup-container">
+			</template>
+		</div>
+	}
+</filter-content>

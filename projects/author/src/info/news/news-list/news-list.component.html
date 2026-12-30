@@ -1,0 +1,5 @@
+@for( news of newsList; track news ) {
+<news	  [model]="news"></news>
+	}@if( newsList.length > 0 ) {
+	<custom-button class="load-more-button" type="submit" sizeClass="big" fillContainer="true" (submit)="onSubmit($event)" buttonColorStyle="#FFFFFF" text="Загрузить еще" centerTextAlignment="true"></custom-button>
+}

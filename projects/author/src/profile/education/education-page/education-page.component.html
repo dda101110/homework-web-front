@@ -1,0 +1,103 @@
+@if( implemented ) {
+	<div class="education-form educations">
+		<div class="education-block">
+			<div class="row">
+				<div class="title">Заполните анкету об образовании</div>
+				<p>Если у вас  разные направления на разных уровнях (например, бакалавриат — психология, магистратура — маркетинг), то добавьте несколько, начиная с последнего</p>
+				<p><warning-message colorClass="green" message="Вы можете пропустить этот шаг и вернуться к нему позднее, но мы не сможем допустить вас до взятия заказов пока вы не потвердите вашу квалификацию"></warning-message></p>
+			</div>
+		</div>
+	</div>
+}
+@for( education of model.educations; track education ) {
+	<div [ngClass]="{'section':!implemented}" class="educations bordered">
+		<div class="education-form">
+			<div class="education-block">
+				<div class="row">
+					<div class="label">Учебное заведение: </div>
+					<div class="text">{{education.universityFullName}}</div>
+				</div>
+				@if( education.level ) {
+					<div class="inline">
+						@if( education.level ) {
+							<div class="cell left">
+								<div class="label">Уровень образования: </div>
+								<div class="text">{{getLevelStr(education.level)}}</div>
+							</div>
+						}
+						@if( education.courseNumber ) {
+							<div class="cell right">
+								<div class="label">Курс: </div>
+								<div class="text">{{getCourseStr(education.courseNumber)}}</div>
+							</div>
+						}
+					</div>
+				}
+			</div>
+		</div>
+	</div>
+}
+<div [ngClass]="{'section':!implemented}" class="educations">
+	@if( isShowForm ) {
+		<form class="education-form" [formGroup]="form">
+			<div class="education-block">
+				<div class="row">
+					<div class="label">Учебное заведение: <span class="label-required">*</span></div>
+					<div>
+						<input #university id="university" type="text" textInputFormStyle
+							formControlName="universityName" required />
+						<autocomplete inputId="university" (autoComplete)="autoComplete($event)"></autocomplete>
+					</div>
+				</div>
+				<div class="inline">
+					<div class="cell left">
+						<div class="label">Уровень образования: <span class="label-required">*</span></div>
+						<div>
+							<dropdown-comp class="type" (onChange)="changeEducationLevel($event.value)"
+								formControlName="level" [items]="levelOptions" [value]="levelValueString"
+								[styleClass]="'dropdown'" [isFormStyle]="false">
+							</dropdown-comp>
+						</div>
+					</div>
+					@if( levelValue == EducationLevel.Student ) {
+						<div class="cell right">
+							<div class="label">Курс: <span class="label-required">*</span></div>
+							<div>
+								<dropdown-comp class="type" formControlName="courseNumber" [items]="courseNumberOptions"
+									[styleClass]="'dropdown'" [isFormStyle]="false">
+								</dropdown-comp>
+							</div>
+						</div>
+					}
+				</div>
+				@if( errorMessage!=null ) {
+					<div class="error-messages" innerHTML="{{errorMessage}}"></div>
+				}
+			</div>
+		</form>
+	}
+	<div class="education-form">
+		<div class="education-block">
+			<div class="row">
+				<div class="title">Прикрепите фото документов об образовании</div>
+				<fileuploader #files [parentFormGroup]="form" (fileRemoved)="fileRemoved($event)" multiple="true" inputId="education-info-file-uploader"
+					maxFileSize="{{1024 * 1024 * 3}}">
+				</fileuploader>
+			</div>
+			@if( isShowForm ) {
+				<custom-button type="submit" [disabled]="!form.valid" (submit)="save($event)" colorClass="blue" text="Сохранить"></custom-button>
+			}
+			@if( isShowForm ) {
+				<div class="white-button cancel"  (click)="isShowForm = false">
+					<div>Отмена</div>
+				</div>
+			}
+		</div>
+		@if( !isShowForm ) {
+			<div class="white-button" (click)="isShowForm = true">
+				<div class="plus">+</div>
+				<div>Добавить ещё одно образование</div>
+			</div>
+		}
+	</div>
+</div>

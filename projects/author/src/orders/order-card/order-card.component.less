@@ -1,0 +1,50 @@
+@import "./../../shared/device.less";
+@import "./../shared/notification.less";
+@import "./../shared/buttons.less";
+
+.order-card {
+	display: flex;
+	flex-direction: column;
+	padding: 24px;
+	background-color: #FFF;
+	border-radius: 24px;
+	margin-bottom: 16px;
+
+	@media @desktop {
+		flex-direction: row;
+		justify-content: space-between;
+	}
+
+	&:hover {
+		box-shadow: 1px 5px 17px 0 rgb(0 0 0 / 10%);
+	}
+
+	.common-info {
+		display: flex;
+		flex-direction: column;
+
+		@media @desktop {
+			width: 100%;
+			padding-right: 24px;
+		}
+
+		.topic{
+			&:hover{
+				cursor: pointer;
+				text-decoration: underline;
+			}
+		}
+	}
+
+	.button-container {
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		margin-top: 10px;
+
+		@media @desktop {
+			min-width: 238px;
+			width: 238px;
+		}
+	}
+}

@@ -1,0 +1,25 @@
+@import "./../../shared/popup.less";
+@import "./../../shared/validation-error.less";
+
+.popup-full-screen-on-mobile();
+
+div,
+::ng-deep div{
+	font-family: Inter;
+}
+
+.label {
+	font-size: 13px;
+	margin-bottom: 33px;
+}
+
+custom-button {
+	margin-top: 13px;
+	display: block;
+}
+
+::ng-deep body {
+	&.popup-opened {
+		position: relative !important;
+	}
+}

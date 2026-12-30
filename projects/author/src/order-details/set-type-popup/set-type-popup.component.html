@@ -1,0 +1,17 @@
+<popup [(visible)]="displayPopup" appendTo="body" [showHeader]="false">
+
+	<form [formGroup]="form">
+
+		<div class="title">Пожалуйста, укажите тип работы для</div>
+				
+		<dropdown-comp [items]="options"
+					   [value]="model.type.toString()"
+					   [styleClass]="'dropdown'" [isFormStyle]="false" (onChange)="model.type=$event.value"></dropdown-comp>
+
+		<disappearing-message type="fail" [(message)]="errorMessage"></disappearing-message>
+
+		<custom-button type="submit" (submit)="onSubmit($event)" colorClass="blue" sizeClass="normal" text="Подтверждаю" fillContainer="true" centerTextAlignment="true"></custom-button>
+
+		<custom-button class="white-button" type="submit" (submit)="onCancel($event)" fillContainer="true" centerTextAlignment="true" sizeClass="normal" buttonColorStyle="#FFFFFF" text="Отменить"></custom-button>
+	</form>	
+</popup>

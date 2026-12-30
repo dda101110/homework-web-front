@@ -1,0 +1,28 @@
+<main>
+	<h1 class="page-title">Аукцион</h1>
+	<filters>
+		@for( state of tabsInfo; track state ) {
+			<filter (filterClick)="changeTab(state)" title="{{getStateDescription(state.tab)}}" id="{{getId(state.tab)}}" [toggleOnClick]=false [active]="state.tab==currentTab">
+				<span>{{getStateDescription(state.tab)}}</span>
+				<span class="counts">
+					<span class="orders-count">{{state.count}}</span>
+					@if( state.newOrders>0 ) {
+						<span class="new-count">+ {{state.newOrders}}</span>
+					}
+				</span>
+			</filter>
+		}
+	</filters>
+	@if( !isDesktop ) {
+		<div class="mobile-filters" (click)="openFilters(true)">
+			<svg-settings class="filter-icon"></svg-settings>
+			<div class="title">Сортировка и фильтры</div>
+		</div>
+	}
+	@if( moveTopVisible ) {
+		<div class="move-up" (click)="moveTop($event)"></div>
+	}
+	<page-template #pageTemplate [(leftColumnBlocksForDesktop)]="leftColumnBlocksForDesktop" [(rightColumnBlocksForDesktop)]="rightColumnBlocksForDesktop" [(blocksForMobile)]="blocksForMobile"></page-template>
+	<template #mobilePopupContainer id="auctionPopupContainer">
+	</template>
+</main>

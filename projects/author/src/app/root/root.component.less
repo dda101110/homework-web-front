@@ -1,0 +1,46 @@
+@import "./../../shared/device.less";
+
+.page-wrapper {
+	font-family: Inter;
+	min-height: 100vh;
+	background-color: #F4F4F4;
+	display: flex;
+	flex-flow: column nowrap;
+	justify-content: space-between;
+
+	.container {
+		.page-content {
+			max-width: 1140px;
+			margin: 8px auto;
+
+			@media @desktop {
+				margin-top: 16px;
+			}
+		}
+	}
+
+	.footer-container {
+		bottom: 0;
+		position: sticky;
+		display: block;
+		width: 100%;
+		background-color: white;
+		box-shadow: 0 0 16px 12px #00000014;
+	}
+
+	demo-mode-inline {
+		position: fixed;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		z-index: 10;
+
+		@media @desktop {
+			bottom: 21px;
+			left: 26px;
+			right: 26px;
+			border-radius: 12px;
+			box-shadow: 0 12px 16px 0 #00000014;
+		}
+	}
+}

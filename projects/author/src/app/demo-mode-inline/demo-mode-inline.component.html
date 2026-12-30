@@ -1,0 +1,22 @@
+@if( !isHidden ) {
+	<div class="demo-mode-wrapper" [@bounceDiv]="bounceDivState">
+		<div class="demo-mode-inline">
+			<div class="inner-wrapper">
+				<div>
+					<div class="content">
+						<div class="title">{{title}}</div>
+						<div class="text">{{text}}</div>
+						@if( secondText ) {
+							<div class="text">{{secondText}}</div>
+						}
+					</div>
+					<div class="buttons">
+						<button type="submit" class="blue" (click)="routeInline()">{{buttonText}}</button>
+						<button type="submit" class="transparent" (click)="closeInline()">Закрыть</button>
+					</div>
+				</div>
+				<div class="image"></div>
+			</div>
+		</div>
+	</div>
+}

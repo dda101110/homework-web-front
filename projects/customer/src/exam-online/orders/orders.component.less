@@ -1,0 +1,24 @@
+@import "./../../shared/framework.less";
+
+&.hidden {
+	display: none;
+}
+
+.orders {
+	margin-top: 15px;
+
+	@media @desktop {
+		margin-top: 0;
+	}
+
+	.no-orders {
+		width: 100%;
+		text-align: center;
+		font-size: 15px;
+		background: #FFF;
+		border-radius: 24px;
+		box-sizing: border-box;
+		height: 100px;
+		line-height: 100px;
+	}
+}

@@ -1,0 +1,64 @@
+<header class="header">
+	<div class="header-container" [ngClass]="{'sidebar-shown':sidebarShown, 'ios-header':isIosMobileApp}">
+		<div class="main-menu">
+			<a [routerLink]="['']" class="logo">
+				<svg-hwlogo></svg-hwlogo>
+			</a>
+			@if( menuVisible && !isIosMobileApp ) {
+				<div class="nav-panel">
+					@if( menuNavigationVisible && ( isDesktop || menuNavigationVisible ) ) {
+						<div class="nav-links">
+							<a class="nav-link" [routerLink]="['./']" [routerLinkActive]="['selected']"
+							[routerLinkActiveOptions]="{exact: true}">Все заказы</a>
+							<a class="nav-link" [routerLink]="['/offers']" [routerLinkActive]="['selected']">Услуги и
+							акции</a>
+							<a class="nav-link" [routerLink]="['/partnership']" [routerLinkActive]="['selected']">Заработай</a>
+							<a class="nav-link" [routerLink]="['/faq']" [routerLinkActive]="['selected']">Информация</a>
+						</div>
+					}
+				</div>
+			}
+		</div>
+		<div class="widget-menu">
+			@if( menuNavigationVisible ) {
+				<div class="buttons">
+					@if( model.amount != '0' || model.bonusBalance != '0' ) {
+						<div class="finances">
+							@if( model.amount && model.amount != '0' ) {
+								<div class="finance" (click)="showFinancePopup()">
+									<div class="balance">
+										<div class="icon"></div>
+										<span class="amount">{{model.amount}}</span>
+									</div>
+									<span class="text">на счете</span>
+								</div>
+							}
+							@if( model.bonusBalance && model.bonusBalance != '0' ) {
+								<div class="bonuses" (click)="showBonusesPopup()">
+									<div class="balance">
+										<div class="icon"></div>
+										<span class="amount">{{model.bonusBalance}}</span>
+									</div>
+									<span class="text">бонусов</span>
+								</div>
+							}
+						</div>
+					}
+					<custom-button class="new-order" centerTextAlignment="true" colorClass="green" sizeClass="small"
+					text="Новый заказ" (click)="newOrder()"></custom-button>
+					<div class="user-info">
+						<a class="user" [routerLink]="['/profile']">
+							<div class="avatar">
+								<div class="avatar-image"></div>
+							</div>
+						</a>
+					</div>
+				</div>
+			}
+		</div>
+	</div>
+</header>
+<template #bonusesPopupContainer>
+</template>
+<template #financePopupContainer>
+</template>

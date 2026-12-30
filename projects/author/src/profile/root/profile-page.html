@@ -1,0 +1,12 @@
+<div class="page-title">Профиль</div>
+
+<filters>
+	<filter id="personal-data" [toggleOnClick]="false" [active]="true">Личные данные</filter>
+	<filter id="education" [toggleOnClick]="false">Образование</filter>
+	<filter id="auction-settings" [toggleOnClick]="false">Настройки аукциона</filter>
+	<filter id="payout-method" [toggleOnClick]="false">Вывод средств</filter>
+</filters>
+
+<page-template #pageTemplate
+		[leftColumnBlocksForDesktop]="leftColumnBlocksForDesktop" [rightColumnBlocksForDesktop]="rightColumnBlocksForDesktop" [blocksForMobile]="blocksForMobile">
+</page-template>

@@ -1,0 +1,40 @@
+@if( !filter.isHidden( 'finance' ) ) {
+	<div class="partnership-statistics">
+		<div class="partnership-statistics__header">Статистика</div>
+		<div class="partnership-statistics__container">
+			<div class="statistics-item statistics-item--invited">
+				<div class="statistics-item__header">Приглашено</div>
+				<div class="statistics-item__value">{{overview.invited}}</div>
+			</div>
+			<div class="statistics-item statistics-item--amount">
+				<div class="statistics-item__header">На счёте</div>
+				<div class="statistics-item__value">{{overview.rewardAmount}} ₽</div>
+				<custom-button centerTextAlignment="true" colorClass="red" sizeClass="normal full-width" class="statistics-item__button" text="Вывести" (click)="showPayoutPopup()"></custom-button>
+			</div>
+		</div>
+		<div class="partnership-statistics__subheader">Приглашенные пользователи</div>
+		<div class="partnership-statistics-table">
+			<div class="partnership-statistics-table__header">
+				<div class="header-column">Дата приглашения</div>
+				<div class="header-column">E-mail</div>
+			</div>
+			@for( row of statistics; track row; let i = $index ) {
+				<div [ngClass]="{'colored-row': i%2 == 0}" class="partnership-statistics-table__row">
+					<div class="table-column">{{row.date}}</div>
+					<div class="table-column">{{row.email}}</div>
+				</div>
+			}
+		</div>
+		@if( moreAvailable ) {
+			<div class="partnership-statistics-load" (click)="loadMore()">
+				@if( loading ) {
+					<div class="partnership-statistics-load__preloader">
+						<svg-preloader></svg-preloader>
+					</div>
+				}
+				<div class="partnership-statistics-load__text">Загрузить ещё</div>
+			</div>
+		}
+		<template #payoutPopupContainer></template>
+	</div>
+}

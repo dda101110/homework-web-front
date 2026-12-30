@@ -1,0 +1,32 @@
+<div class="starting-info">
+	<div class="text">
+		<span>Посмотрите приветственное видео.</span>
+		<span>Из видео вы узнаете основные моменты работы в Хоумворк. А именно: </span>
+		<ul>
+			<li>Как начать работать и получить свой первый заказ;</li>
+			<li>Как получать выплаты за свою работу;</li>
+			<li>Принципы и условия сотрудничества.</li>
+		</ul>
+	</div>
+	
+	<vg-player>
+		<vg-overlay-play vgFor="o-video"></vg-overlay-play>
+		<vg-buffering vgFor="o-video"></vg-buffering>
+
+		<vg-scrub-bar>
+			<vg-scrub-bar-current-time vgFor="o-video"></vg-scrub-bar-current-time>
+			<vg-scrub-bar-buffering-time vgFor="o-video"></vg-scrub-bar-buffering-time>
+		</vg-scrub-bar>
+		<vg-controls>
+			<vg-play-pause vgFor="o-video"></vg-play-pause>
+			<vg-scrub-bar style="pointer-events: none;"></vg-scrub-bar>
+			<vg-quality-selector vgFor="o-video" [bitrates]="bitrates" (onBitrateChange)="bitrateChange($event)">
+			</vg-quality-selector>
+			<vg-mute vgFor="o-video"></vg-mute>
+			<vg-volume vgFor="o-video"></vg-volume>
+			<vg-fullscreen vgFor="o-video"></vg-fullscreen>
+		</vg-controls>
+		<video id="o-video" [vgMedia]="media" [vgHls]="videoPath" #media>
+		</video>
+	</vg-player>
+</div>

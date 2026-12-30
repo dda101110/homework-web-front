@@ -1,0 +1,109 @@
+@import "./../../../src/shared/device.less";
+@import "./../../../src/shared/validation-error.less";
+
+.onboarding{
+	margin-top: 16px;
+	min-height: 300px;
+
+	@media @desktop {
+		margin-top: 0;
+		margin-left: 0;
+	}
+
+	.title{
+		font-size: 22px;
+		font-weight: 700;
+		line-height: 28px;
+		color: #090909;
+		display: flex;
+		margin-bottom: 16px;
+		border-bottom: 1px solid #F4F4F4;
+		margin-left: -24px;
+		margin-right: -24px;
+		padding-left: 24px;
+		padding-right: 24px;
+
+		.title-text{
+			margin: 8px 0 25px 25px;
+		}
+	}
+
+	.arrow{
+		position: relative;
+		height: 12px;
+		width: 12px;
+		margin-left: 8px;
+	
+		&::before {
+			content: '';
+			display: block;
+			border-bottom: 1px solid white;
+			width: 12px;
+			margin-top: 6px;
+		}
+	
+		&::after {
+			content: '';
+			display: block;
+			border-bottom: 1px solid white;
+			border-right: 1px solid white;
+			width: 8px;
+			height: 8px;
+			transform: rotate(-45deg);
+			margin-top: -5px;
+			margin-left: 2px;
+		}
+	}
+
+	.arrow.title {
+		height: 40px;
+		width: 40px;
+		border: 1px solid #EBEBEB;
+		border-radius: 8px;
+		cursor: pointer;
+		padding: 0;
+		margin-right: 0;
+
+		&::before {
+			margin-left: 14px;
+			margin-bottom: 18px;
+			width: 14px;
+			border-bottom: 2px solid #090909;
+		}
+
+		&::after {
+			margin-left: -14px;
+			margin-top: 16px;
+			transform: rotate(135deg);
+			border-bottom: 2px solid #090909;
+			border-right: 2px solid #090909;
+		}
+	}
+
+	button.blue {
+		background-color: #2F95FF;
+		height: 40px;
+		border-radius: 8px;
+		padding: 8px 16px 8px 24px;
+		font-weight: 600;
+		font-size: 13px;
+		line-height: 16px;
+		border: none;
+		color: #FFF;
+		cursor: pointer;
+		display: flex;
+		align-items: center;
+		box-sizing: border-box;
+	
+		&:hover {
+			background-color: #3186F6;
+		}
+	}
+
+	.error-messages {
+		.validation-error-base();
+	
+		margin-top: 10px;
+		margin-bottom: 10px;
+	}
+}

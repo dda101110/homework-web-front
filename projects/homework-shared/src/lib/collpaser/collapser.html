@@ -1,0 +1,15 @@
+<div class="collapser" [ngClass]="{'hidden': hidden == true}">
+	<div class="header" (click)="toggle()">
+		<div class="title">
+			<ng-content select="[title]"></ng-content>
+		</div>
+		<div class="button-container">
+			<div class="button plus">
+			</div>
+		</div>
+	</div>
+	<div class="content" [ngClass]="{'hidden': hidden == true}" [@authoHeight]="hidden ? 'closed' : 'open'">
+		<ng-content >
+		</ng-content>
+	</div>
+</div>

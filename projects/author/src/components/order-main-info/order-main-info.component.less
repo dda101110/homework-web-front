@@ -1,0 +1,158 @@
+@import "./../../shared/device.less";
+
+.order-info {
+	@media @desktop {
+		display: flex;
+	}
+
+	.order-number {
+		font-size: 15px;
+		line-height: 24px;
+		letter-spacing: 0.01em;
+		margin: 0;
+		margin-bottom: 16px;
+		color: #6F767E;
+	}
+}
+
+
+.title {
+	font-size: 12px;
+	line-height: 16px;
+	color: #6F767E;
+	margin-bottom: 4px;
+	word-break: break-word;
+}
+
+.topic,
+.subject {
+	font-family: Montserrat;
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 28px;
+	text-align: left;
+	word-break: break-word;
+}
+
+.topic {
+	color: #2F95FF;
+
+	&-link {
+		&:hover {
+			cursor: pointer;
+			text-decoration: underline;
+		}
+	}
+}
+
+.requirements {
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 20px;
+	display: flex;
+	margin-top: 7px;
+	flex-wrap: wrap;
+	gap: 3px 18px;
+
+	.requirement {
+		display: flex;
+
+		svg-page {
+			position: relative;
+			min-width: 15px;
+			display: inline-block;
+			height: 20px;
+			margin-right: 7px;
+
+			::ng-deep svg {
+				height: 15px;
+				width: 15px;
+				position: absolute;
+				top: 0;
+				bottom: 0;
+				margin: auto;
+			}
+		}
+
+		svg-originality {
+			position: relative;
+			min-width: 15px;
+			display: inline-block;
+			height: 20px;
+			margin-right: 7px;
+
+			::ng-deep svg {
+				height: 15px;
+				width: 15px;
+				position: absolute;
+				top: 0;
+				bottom: 0;
+				margin: auto;
+			}
+		}
+
+		svg-font-param {
+			position: relative;
+			min-width: 15px;
+			display: inline-block;
+			height: 20px;
+			margin-right: 7px;
+
+			::ng-deep svg {
+				height: 15px;
+				width: 15px;
+				position: absolute;
+				top: 0;
+				bottom: 0;
+				margin: auto;
+			}
+		}
+	}
+}
+
+.task-files {
+	color: #3186F6;
+	font-weight: 600;
+	font-size: 13px;
+	line-height: 20px;
+	padding: 4px 8px;
+	border-radius: 8px;
+	background-color: #E3F2FF;
+	margin-top: 6px;
+	width: fit-content;
+}
+
+.deadlines {
+	display: inline-flex;
+	justify-content: flex-start;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 11px;
+	margin-top: 6px;
+
+	.deadline-message {
+		line-height: 28px;
+		padding: 0 8px;
+		border-radius: 8px;
+		background-color: #F4F4F4;
+		font-size: 13px;
+		display: inline-block;
+
+		.advice {
+			font-weight: 600;
+		}
+
+		&.receive-expected-today,
+		&.attention{
+			background-color: #FEF6E3;
+			color: #F66A00;
+		}
+
+		&.receive-overdue
+		{
+			background-color: #FFE7E6;
+			color: red;
+			border: 2px solid red;
+		}
+	}
+}

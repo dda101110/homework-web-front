@@ -1,0 +1,65 @@
+@import "./../../../shared/common.less";
+@import "./../../../shared/framework.less";
+@import "./../../../shared/bonus-slider.less";
+
+@media @mobile {
+	::ng-deep {
+		.overlay {
+			background: none;
+
+			.ui-dialog {
+				top: 0;
+				margin-top: 0;
+				position: fixed;
+				height: 100%;
+				width: 100%;
+				border-radius: 0;
+				max-width: unset !important;
+
+				.ui-dialog-titlebar-close {
+					right: 24px;
+				}
+			}
+
+			.ui-widget-header {
+				height: 73px;
+			}
+		}
+	}
+}
+
+.description {
+	margin-bottom: 16px;
+
+	.bold {
+		font-weight: bold;
+	}
+}
+
+::ng-deep bonus-card {
+	min-width: 100%;
+	margin-right: 8px;
+}
+
+.carousel {
+	background: #EEE;
+}
+
+.carousel-cell {
+	width: 66%;
+	height: 200px;
+	margin-right: 10px;
+	background: #8C8;
+	border-radius: 5px;
+	counter-increment: carousel-cell;
+}
+
+/* cell number */
+.carousel-cell::before {
+	display: block;
+	text-align: center;
+	content: counter(carousel-cell);
+	line-height: 200px;
+	font-size: 80px;
+	color: white;
+}

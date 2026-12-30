@@ -1,0 +1,8 @@
+<div class="day-selector">
+	<div class="header">
+		<div class="arrow back" (click)="back()"></div>
+		<div class="current-date">{{dayTitle}}</div>
+		<div class="arrow forward" (click)="forward()"></div>
+	</div>
+	<day-plan [events]="events"></day-plan>
+</div>

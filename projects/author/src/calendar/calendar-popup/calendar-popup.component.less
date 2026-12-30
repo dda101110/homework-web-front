@@ -1,0 +1,124 @@
+.popup-container {
+	display: flex;
+	flex-flow: column nowrap;
+
+	.calendar-container {
+		display: flex;
+		flex-flow: row nowrap;
+		justify-content: space-between;
+
+		.calendar {
+			min-width: 381px;
+			margin-right: 16px;
+
+			.month-padding {
+				margin-top: 8px;
+				display: block;
+			}
+		}
+
+		day-selector {
+			min-width: 355px;
+		}
+	}
+
+	.descriptions {
+		display: flex;
+		flex-flow: row nowrap;
+		justify-content: space-between;
+		margin-top: 16px;
+		padding: 8px;
+
+		.item {
+			display: flex;
+			flex-flow: row nowrap;
+			position: relative;
+
+			.icon {
+				font-weight: 400;
+				font-size: 16px;
+				line-height: 26px;
+				text-align: center;
+				width: 26px;
+				height: 26px;
+				border: 2px solid;
+				border-radius: 12px;
+
+				&.today {
+					border-color: #B9BEC4;
+				}
+
+				&.outdated {
+					background-color: #FFE7E6;
+					border-color: red;
+				}
+
+				&.selected {
+					background-color: #ECF5E9;
+					border-color: #83BE6E;
+				}
+			}
+
+			.dot {
+				height: 6px;
+				width: 6px;
+				border-radius: 50%;
+				margin: auto;
+
+				&.common {
+					background-color: #83BE6E;
+				}
+
+				&.complex {
+					background-color: #8850FF;
+				}
+
+				&.part {
+					background-color: #2F95FF;
+				}
+
+				&.adjustments {
+					background-color: #FF5436;
+				}
+			}
+
+			.text {
+				font-weight: 400;
+				font-size: 12px;
+				line-height: 30px;
+				margin-left: 8px;
+			}
+
+			.item-description {
+				color: #090909;
+				font-weight: 400;
+				font-size: 13px;
+				line-height: 20px;
+				position: absolute;
+				left: -30px;
+				top: 35px;
+				background-color: white;
+				box-shadow: 0 12px 30px 0 #0009;
+				padding: 16px;
+				border-radius: 16px;
+				z-index: 8;
+
+				&::before {
+					height: 0;
+					width: 0;
+					border-left: 8px solid transparent;
+					border-right: 8px solid transparent;
+					border-bottom: 8px solid white;
+					content: '';
+					position: absolute;
+					top: -8px;
+					right: 80px;
+				}
+
+				.list {
+					list-style: disc;
+				}
+			}
+		}
+	}
+}

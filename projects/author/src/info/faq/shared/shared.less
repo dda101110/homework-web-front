@@ -1,0 +1,45 @@
+@import "./../../../shared/device.less";
+
+collapser {
+	margin-bottom: 10px;
+	display: block;
+
+	::ng-deep {
+		.collapser {
+			.header {
+				padding-top: 9px;
+				padding-bottom: 9px;
+				min-height: 0 !important;
+
+				.title {
+					font-size: 16px;
+				}
+			}
+
+			.content {
+				line-height: 24px;
+			}
+		}
+	}
+
+	&:last-child {
+		margin-bottom: 0;
+	}
+}
+
+.section {
+	@media @mobile {
+		padding: 15px;
+		border-radius: 0;
+	}
+}
+
+a,
+.download-button {
+	color: #2F95FF;
+
+	&:hover {
+		text-decoration: underline;
+		cursor: pointer;
+	}
+}

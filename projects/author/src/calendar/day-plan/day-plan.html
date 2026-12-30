@@ -1,0 +1,22 @@
+<div class="day-container">
+	@if( date || dateText ) {
+		<div class="date-container">
+			<div class="date">{{date}}</div>
+			<div class="date-text">{{dateText}}</div>
+		</div>
+	}
+	@for( item of events; track item ) {
+		<div class="event">
+			@if( getEventType( item ) !== calendarEventEnum.outdated ) {
+				<div class="icon {{calendarEventEnum[getEventType(item)]}}"></div>
+			}
+			<div class="event-container">
+				<div class="title">{{getTitle(item)}}: {{item.workTypeDescription}}</div>
+				<a class="link" target="_blank" href="orders/{{item.orderId}}">
+					<span>№{{item.orderNumber}}</span>
+					<span>«{{item.orderTitle}}»</span>
+				</a>
+			</div>
+		</div>
+	}
+</div>

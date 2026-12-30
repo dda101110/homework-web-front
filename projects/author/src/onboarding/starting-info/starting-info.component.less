@@ -1,0 +1,28 @@
+@import "./../../../src/shared/device.less";
+
+.starting-info {
+	.text {
+		font-size: 16px;
+		line-height: 24px;
+		color: #090909;
+		margin: 0 16px;
+		display: flex;
+		flex-direction: column;
+
+		ul {
+			margin-top: 0;
+		}
+	}
+
+	vg-player {
+		border: 1px solid #090909;
+		border-radius: 8px;
+		margin-bottom: 16px;
+		width: 710px;
+		height: auto;
+
+		@media @mobile {
+			width: 100%;
+		}
+	}
+}

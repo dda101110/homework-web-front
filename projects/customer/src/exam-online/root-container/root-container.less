@@ -1,0 +1,30 @@
+@import "./../../shared/framework.less";
+
+ul.tabs {
+	margin-top: 10px;
+	margin-bottom: 8px;
+
+	@media @desktop {
+		margin-top: 56px;
+		margin-bottom: 30px;
+	}
+
+	::ng-deep .tabs {
+		&__tab {
+			border: 2px solid transparent;
+			margin-bottom: 8px;
+
+			@media @desktop {
+				margin-bottom: 0;
+			}
+
+			span {
+				text-transform: none;
+			}
+
+			&.active {
+				color: #F00;
+			}
+		}
+	}
+}

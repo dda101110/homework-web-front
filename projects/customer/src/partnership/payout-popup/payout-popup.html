@@ -1,0 +1,76 @@
+<popup [header]="headerTitle" [(visible)]="displayPopup" appendTo="body">
+
+	@if( !hideForm ) {
+		<form [formGroup]="payoutForm" class="v-payout-form">
+			<div class="v-payout-form__row v-payout-form__title">
+				Способ:
+			</div>
+			<div class="v-payout-form__row">
+				<select formControlName="payoutMethod" class="payout-method-selector" (change)="methodChanged()">
+					<!--<option value="5">Баланс телефона</option>-->
+					<option value="3">Банковская карта</option>
+				</select>
+			</div>
+			@if( payoutMethod == 5 ) {
+				<div class="v-payout-form__row payment-method-block">
+					<div class="payment-method-block-row">
+						<div class="payment-method-block-row__title">
+							Номер телефона
+						</div>
+						<div class="payment-method-block-row__field">
+							<p-phone-country #phone formControlName="phone" inputId="phone" [phonesDic]="defaultPhones" [parentForm]="payoutForm"></p-phone-country>
+						</div>
+					</div>
+					<div class="payment-method-block-row">
+						<div class="payment-method-block-row__title">
+							Оператор
+						</div>
+						<div class="payment-method-block-row__field">
+							<select formControlName="phoneOperator" class="payout-method-selector" (change)="methodChanged()">
+								<option value="901">Билайн</option>
+								<option value="1008">Мегафон</option>
+								<option value="1571">МТС</option>
+								<option value="1002">Теле 2</option>
+							</select>
+						</div>
+					</div>
+				</div>
+			}
+			@if( payoutMethod == 3 ) {
+				<div class="v-payout-form__row payment-method-block">
+					<div class="payment-method-block-row">
+						<div class="payment-method-block-row__title">
+							Номер карты (только карты РФ)
+						</div>
+						<div class="payment-method-block-row__field">
+							<p-inputMask formControlName="cardNumber" inputId="cardNumber"
+								mask="9999 9999 9999 9999">
+							</p-inputMask>
+						</div>
+					</div>
+					<div class="payment-method-block-row">
+						<div class="payment-method-block-row__title">
+							Держатель карты ( с лицевой стороны )
+						</div>
+						<div class="payment-method-block-row__field">
+							<input type="text" formControlName="cardHolder" />
+						</div>
+					</div>
+				</div>
+			}
+			@if( errorMessage != null ) {
+				<div class="v-payout-form__row">
+					<div class="error-message">{{errorMessage}}</div>
+				</div>
+			}
+			<custom-button type="submit" (submit)="submit($event)" class="v-payout-form__row submit-button" colorClass="red" text="Вывести"></custom-button>
+		</form>
+	}
+	@if( hideForm ) {
+		<div class="complete-message">
+			<div class="complete-message__text">Вы инициировали вывод средств со счета партнерской программы. Этот процесс может занять до 14 дней.</div>
+			<warning-message colorClass="green" message="Пожалуйста, учтите, что из общей суммы выводимых средств будет удержан процент в виде комиссии платежной системы."></warning-message>
+			<custom-button centerTextAlignment="true" colorClass="red" sizeClass="normal" class="complete-message__button" text="Хорошо" (click)="close()"></custom-button>
+		</div>
+	}
+</popup>

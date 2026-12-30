@@ -1,0 +1,77 @@
+<header class="header">
+	<div class="header-container">
+		<div class="main-menu">
+			<a [routerLink]="['']" [ngStyle]="{'margin-top':'17px'}"><svg-hwlogo></svg-hwlogo></a>
+			@if( isDesktop && menuVisible ) {
+				<nav-links class="nav-panel"></nav-links>
+			}
+		</div>
+		@if( menuVisible ) {
+			<div class="widget-menu">
+				@if( !searchVisible && isDesktop ) {
+					<div class="widget notifications-widget" (click)="showNotifications()" title="События">
+						<svg-notifications class="svg-icon"></svg-notifications>
+						@if( notificationsCount > 0 ) {
+							<div class="notifications-count">{{notificationsCount}}</div>
+						}
+						@if( notificationsShown ) {
+							<notifications-widget (clickOutside)="hideNotifications()"></notifications-widget>
+						}
+					</div>
+				}
+				@if( !searchVisible ) {
+					<div class="widget" (click)="showCalendar()" title="Календарь">
+						<svg-calendar class="svg-icon"></svg-calendar>
+					</div>
+				}
+				@if( searchVisible ) {
+					<div class="widget">
+						<div class="search-container">
+							<input class="search" type="text" placeholder="Номер заказа" (keydown.enter)="onSearchChange()" (blur)="onSearchChange()" [(ngModel)]="searchText" />
+							<svg-search (click)="toggleSearch()"></svg-search>
+						</div>
+					</div>
+				}
+				@if( !searchVisible ) {
+					<div class="widget" title="Поиск">
+						<svg-search class="svg-icon" (click)="toggleSearch()"></svg-search>
+					</div>
+				}
+				@if( isDesktop ) {
+					<div class="orders-widget">
+						<div class="orders-widget__quantity">
+							<span class="orders-widget__quantity--bold">{{headerModel.countInProgress}} {{this.getOrderText(headerModel.countInProgress)}} </span>
+							<span>(max {{headerModel.maxCountInProgress}})</span>
+						</div>
+						<div class="orders-widget__status">в работе</div>
+					</div>
+				}
+				<div class="user-info" (clickOutside)="toggleInfo(false)">
+					<a class="profile-link" (mouseenter)="toggleInfo(true)" (click)="userClick()">
+						@if( headerModel.imgUrl != null ) {
+							<img class="avatar" [src]="headerModel.imgUrl">
+						}
+						@if( headerModel.imgUrl == null ) {
+							<div class="avatar">{{headerModel.firstLetter}}</div>
+						}
+					</a>
+					@if( showUserMenu ) {
+						<sub-menu [type]="'User'" (clickOutside)="toggleInfo(false)" (click)="toggleInfo(false)" (mouseleave)="toggleInfo(false)"></sub-menu>
+					}
+				</div>
+			</div>
+		}
+		@if( !menuVisible && isDesktop ) {
+			<div class="company-info">
+				<svg-mail></svg-mail>
+				<a class="email-link" href="mailto:hr@homework.ru">hr&#64;homework.ru</a>
+				<svg-phone></svg-phone>
+				<a class="phone">8 800 775-27-26</a>
+			</div>
+		}
+	</div>
+	<template #calendarPopupContainer id="calendarPopupContainer">
+	</template>
+	<template #mobilePopupContainer id="mobileCalendarPopupContainer">
+	</template>
+</header>

@@ -1,0 +1,122 @@
+﻿@headerBgColor: #FFF;
+@bodyBgColor: #F4F4F4;
+@placeHolderBg: #F4F4F4;
+@buttonTextColor: #0E1F40;
+
+@darkFont: #090909;
+@lightFont: #6F767E;
+
+@desktop: ~"(min-width: 1170px)";
+@tablet: ~"(min-width: 1024px)";
+@contentContainer: 1170px;
+@imagesRoot: './../../assets/Images/';
+
+.rounded-corners(@radius: 3px) {
+	-moz-border-radius: @radius;
+	-webkit-border-radius: @radius;
+	border-radius: @radius;
+}
+
+.box-shadow ( @args ) {
+	-moz-box-shadow: @args;
+	-webkit-box-shadow: @args;
+	box-shadow: @args;
+}
+
+
+.h1 {
+	font-family: Montserrat;
+	letter-spacing: 0em;
+	font-weight: 700;
+	font-size: 28px;
+	line-height: 34px;
+
+	@media @desktop {
+		font-size: 40px;
+		line-height: 48px;
+	}
+}
+
+.h2 {
+	font-family: Montserrat;
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 30px;
+	letter-spacing: 0em;
+
+	@media @desktop {
+		font-size: 32px;
+		line-height: 40px;
+	}
+}
+
+.h3 {
+	font-family: Montserrat;
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 26px;
+	letter-spacing: 0em;
+
+	@media @desktop {
+		font-size: 28px;
+		line-height: 34px;
+	}
+}
+
+.h4 {
+	font-family: Montserrat;
+	font-size: 18px;
+	font-weight: 700;
+	line-height: 24px;
+	letter-spacing: 0em;
+
+	@media @desktop {
+		font-size: 22px;
+		line-height: 28px;
+	}
+}
+
+.h5 {
+	font-family: Montserrat;
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 20px;
+	letter-spacing: 0.01em;
+
+	@media @desktop {
+		font-size: 18px;
+		line-height: 24px;
+	}
+}
+
+.subheader {
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 24px;
+	letter-spacing: 0em;
+}
+
+a {
+	font-size: 15px;
+	font-weight: 400;
+	line-height: 24px;
+	text-decoration-line: underline;
+	color: #090909;
+}
+
+.button {
+	color: @buttonTextColor;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 18px;
+	letter-spacing: 0em;
+}
+
+.content-block {
+	background-color: @headerBgColor;
+	.rounded-corners(24px);
+	padding: 24px;
+	width: 100%;
+	box-sizing: border-box;
+	margin-bottom: 16px;
+}

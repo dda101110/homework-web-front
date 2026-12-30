@@ -1,0 +1,21 @@
+@import "./../../shared/framework.less";
+
+.order-info-main-wrapper {
+	@media @desktop {
+		margin-top: 64px;
+	}
+
+	page-template ::ng-deep .content-wrapper {
+		.right-columns-column {
+			position: relative;
+		}
+
+		.mobile-container {
+			order-info {
+				display: block;
+				position: relative;
+				margin-bottom: 50px;
+			}
+		}
+	}
+}

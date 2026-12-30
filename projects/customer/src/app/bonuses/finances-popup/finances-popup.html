@@ -1,0 +1,18 @@
+<popup [class]="'finances-popup'" [header]="headerTitle" [(visible)]="displayPopup">
+	<div class="description">Вы можете оплатить часть заказа или вывести деньги на банковскую карту или телефон</div>
+	<div class="finance-amount">
+		<div class="info">
+			<div>
+				<div class="finance-icon"></div>
+			</div>
+			<div>
+				<div class="value">{{amount}} ₽</div>
+				<div class="text">на вашем счёте</div>
+			</div>
+		</div>
+		<div class="payout-button">
+			<custom-button [routerLink]="['/profile']" fragment="finance" centerTextAlignment="true" colorClass="blue" sizeClass="normal full-width" class="button" text="Вывести" (click)="openFinanceTab()"></custom-button>
+		</div>
+	</div>
+	<warning-message colorClass="green" message="При выводе средств будет удержана комиссия в зависимости от способа вывода. При оплате заказа, для списания доступно 100% суммы"></warning-message>
+</popup>

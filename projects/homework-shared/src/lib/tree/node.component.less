@@ -1,0 +1,74 @@
+.node {
+	margin-bottom: 15px;
+
+	.node-container {
+		display: flex;
+		cursor: pointer;
+
+		.arrow-cotainer {
+			display: inline-block;
+			position: relative;
+			width: 24px;
+			height: 24px;
+			margin-right: 7px;
+
+			.arrow {
+				border: solid black;
+				border-width: 0 1px 1px 0;
+				display: inline-block;
+				width: 9px;
+				height: 9px;
+				position: absolute;
+				top: 7px;
+
+				&.right {
+					transform: rotate(-45deg);
+				}
+
+				&.left {
+					transform: rotate(135deg);
+				}
+
+				&.up {
+					transform: rotate(-135deg);
+				}
+
+				&.down {
+					transform: rotate(45deg);
+					top: 3px;
+				}
+			}
+		}
+
+		checkbox {
+			display: inline-block;
+		}
+	}
+
+	.child-nodes-container {
+		overflow: hidden;
+
+		&.open {
+			margin-top: 15px;
+		}
+
+		&.closed {
+			margin-bottom: 0px;
+		}
+
+		.child-nodes {
+			margin-left: 56px;
+			margin-bottom: 15px;
+
+			&:last-child{
+				margin-bottom: 0;
+
+				::ng-deep{
+					.node{
+						margin-bottom: 0;
+					}
+				}
+			}
+		}
+	}
+}

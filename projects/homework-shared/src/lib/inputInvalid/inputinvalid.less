@@ -1,0 +1,81 @@
+.inputInvalidLabel {
+	pointer-events: none;
+
+	.inputInvalidMark {
+		width: 21px;
+		height: 21px;
+		border-radius: 100%;
+		background: rgb(255, 102, 102);
+		position: absolute;
+		right: 13.5px;
+		top: 10px;
+
+		&:before {
+			content: "";
+			width: 2px;
+			height: 8px;
+			background-color: rgb(255, 255, 255);
+			position: absolute;
+			left: 10px;
+			top: 4px;
+		}
+
+		&:after {
+			content: "";
+			width: 2px;
+			height: 2px;
+			background-color: rgb(255, 255, 255);
+			position: absolute;
+			left: 10px;
+			top: 14px;
+			border-radius: 100%;
+		}
+	}
+
+	&.big {
+		.inputInvalidMark {
+			top: 14px;
+		}
+	}
+
+	.error-text {
+		font-weight: 400;
+		font-size: 12px;
+		line-height: 16px;
+		color: #F00;
+		padding-left: 12px;
+	}
+
+	&.disabled-big {
+		color: inherit;
+
+		.inputInvalidMark {
+			width: 30px;
+			height: 30px;
+			background: #a7a9b3;
+			top: 7px;
+			left: -40px;
+
+			&:before {
+				width: 3px;
+				height: 11px;
+				left: 14px;
+				top: 7px;
+				border-radius: 3px;
+			}
+
+			&:after {
+				width: 3px;
+				height: 3px;
+				left: 14px;
+				top: 20px;
+			}
+		}
+	}
+
+	&.hide-error-text {
+		.error-text {
+			display: none;
+		}
+	}
+}

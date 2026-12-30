@@ -1,0 +1,30 @@
+<div class="v-promocode">
+	<div class="v-promocode__header">Пригласи друга и получи 10% от его заказов</div>
+	<div class="v-promocode-code">
+		<div class="v-promocode-code__header">Поделись промокодом</div>
+		<div class="v-promocode-code__container">
+			<div class="promocode-text">{{promocode}}</div>
+			<div class="promocode-copy" (click)="copyPromocode()">
+				<svg-copy-button class="promocode-copy-image"></svg-copy-button>
+			</div>
+		</div>
+	</div>
+	<div class="v-promocode-link">
+		<div class="v-promocode-link__header">или отправь ссылку</div>
+		<div class="v-promocode-link-container">
+			<div class="v-promocode-link-container__text">
+				{{link}}
+			</div>
+			<svg-copy-button (click)="copyLink()" class="v-promocode-link-container__button" greyColor="true"></svg-copy-button>
+		</div>
+		<div class="v-promocode-link__socials">
+			<svg-tglogo class="social-icon" (click)="shareTg()"></svg-tglogo>
+			<svg-whatsapp class="social-icon" (click)="shareWA()"></svg-whatsapp>
+			<svg-vklogo class="social-icon" (click)="shareVk()"></svg-vklogo>
+			<svg-social-ok class="social-icon" (click)="shareOk()"></svg-social-ok>
+			<svg-email class="social-icon" (click)="showInvitePopup(1)"></svg-email>
+			<svg-sms class="social-icon" (click)="showInvitePopup(2)"></svg-sms>
+		</div>
+	</div>
+	<template #invitePopupContainer></template>
+</div>

@@ -1,0 +1,58 @@
+.question-component {
+	.label {
+		font-weight: 600;
+		font-size: 13px;
+		line-height: 20px;
+		color: #090909;
+		margin-bottom: 8px;
+		position: relative;
+
+		&.required {
+			&:after {
+				content: '*';
+				font-weight: 600;
+				font-size: 13px;
+				line-height: 20px;
+				color: #F00;
+				margin-left: 2px;
+			}
+		}
+	}
+
+	.container {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		margin-bottom: 16px;
+
+		.content {
+			min-width: 100%;
+		}
+
+		.note-text {
+			font-weight: 400;
+			font-size: 12px;
+			line-height: 16px;
+			color: #989FA8;
+			margin-top: 8px;
+			margin-left: 12px;
+		}
+	}
+
+	.login-input {
+		background-color: #F3F3F4;
+		border-radius: 3px;
+
+		&.ng-touched {
+			background-color: white;
+		}
+
+		&.ng-invalid {
+			&.ng-dirty {
+				&.ng-touched {
+					border-color: red;
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,136 @@
+<filter-content id="personal-data" isDefault="true">
+	<div class="section-header">
+		<div class="avatar-container">
+			<div class="icon">
+				<input class="download-input"
+					type="file"
+					id="file"
+					(change)="uploadAvatarImage($event.target.files)">
+				@if( profileImagePath!=null ) {
+					<img class="avatar-img"
+						[src]="profileImagePath">
+				}
+			</div>
+			<div class="avatar-text">
+				<div class="link">
+					<input class="download-input"
+						type="file"
+						(change)="uploadAvatarImage($event.target.files)" value="Изменить фото">
+					Изменить фото
+				</div>
+				<div class="promt">Файлы JPG, PNG или GIF весом не более 1 МБ</div>
+			</div>
+		</div>
+
+		@if( imageErrorMessage!=null ) {
+			<div class="error-messages" innerHTML="{{imageErrorMessage}}"></div>
+		}
+	</div>
+	<div class="section">
+		<div class="info-form">
+			<div>
+				<div class="info-block">
+					<div class="cell">
+						<div class="label first">Фамилия:</div>
+						<div class="value">
+							<input type="text" [value]="model.lastName" [disabled]="true" />
+						</div>
+					</div>
+
+					<div class="cell">
+						<div class="label first">Имя:</div>
+						<div class="value">
+							<input type="text" [value]="model.firstName" [disabled]="true" />
+						</div>
+					</div>
+
+					<div class="cell">
+						<div class="label">Отчество:</div>
+						<div class="value">
+							<input type="text" [value]="model.middleName" [disabled]="true" />
+						</div>
+					</div>
+
+					<div class="cell">
+						<div class="label">Дата рождения :</div>
+						<div class="value">
+							<input type="text" [value]="birthDateValue" [disabled]="true" />
+						</div>
+					</div>
+
+					<div class="cell">
+						<div class="label">Город :</div>
+						<div class="value">
+							<input type="text" [value]="model.cityName" [disabled]="true" />
+						</div>
+					</div>
+
+					@if( !model.hasTelegram ) {
+						<div class="cell">
+							<div class="label"></div>
+							<div>
+							</div>
+						</div>
+					}
+				</div>
+				<div class="line"></div>
+				<div class="info-block">
+					<div class="cell">
+						<div class="label">Электронная почта: <span class="label-required">*</span></div>
+						<div class="value">
+							<input type="text" [value]="model.email" [disabled]="true" />
+						</div>
+					</div>
+
+					@if( !model.hasTelegram ) {
+						<div class="cell">
+							<div class="label">Telegram: <span class="label-required">*</span></div>
+							<div class="value">
+								<custom-button multiSubmitFor="create" (click)="openTg($event)" class="telegram-button" centerTextAlignment="true" colorClass="telegram" sizeClass="custom-height full-width" text="Добавить telegram"></custom-button>
+							</div>
+						</div>
+					}
+
+					@for( phone of model.phones; track phone; let i = $index ) {
+						<div class="cell">
+							<div class="label">{{i == 0 ? 'Основной телефон':'Дополнительный телефон'}}: @if( i==0 ) {
+								<span class="label-required">*</span>
+							}</div>
+							<div class="value">
+								<input type="text" [value]="phone" [disabled]="true" />
+							</div>
+						</div>
+					}
+
+					@for( newPhone of newPhones; track newPhone; let i = $index ) {
+						<div class="cell" [class.saved]="newPhone.saved">
+							<div class="label">Новый телефон:</div>
+							@if( !newPhone.saved ) {
+								<div class="phone-container value">
+									<p-phone-country (changed)="phoneChanged($event,i)"></p-phone-country>
+									<div class="button-container">
+										<custom-button type="submit" colorClass="blue" class="save-button" (submit)="saveNewPhone($event,i)" text="Сохранить"></custom-button>
+										<div class="delete-button-container"><div class="delete-button" (click)="deleteNewPhone(i)"></div></div>
+									</div>
+								</div>
+							}
+							@if( newPhone.saved ) {
+								<div class="phone-container value">
+									<input type="text" [value]="newPhone.phoneValue" [disabled]="true" />
+									<div class="button-container">
+										<div class="delete-button-container"><div class="delete-button" (click)="deleteNewPhone(i)"></div></div>
+									</div>
+								</div>
+							}
+						</div>
+					}
+
+				</div>
+			</div>
+		</div>
+		<a class="add-new-phone" (click)="addNewPhone()">
+			<span class="cross"></span> <span>Добавить телефон</span>
+		</a>
+
+	</div>
+</filter-content>

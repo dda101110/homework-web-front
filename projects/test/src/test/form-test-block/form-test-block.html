@@ -1,0 +1,11 @@
+<div class="content-block">
+	<p>Form example: </p>
+	<dynamic-form [questions]="questions"></dynamic-form>
+	<form [formGroup]="fileUploaderForm">
+		<p>Test form with fileuploader</p>
+		<fileuploader title="Файлы с заданием" subTitle="(необязательно)" [parentFormGroup]="fileUploaderForm" multiple="true" maxFileSize="{{1024 * 1024 * 3}}"></fileuploader>
+		<div>
+			<button buttonFormStyle class="type1" type="submit" [disabled]="!fileUploaderForm.valid">Отправить</button>
+		</div>
+	</form>
+</div>

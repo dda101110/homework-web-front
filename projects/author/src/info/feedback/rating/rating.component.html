@@ -1,0 +1,37 @@
+<div class="section rating">
+	<div class="title">Оценки</div>
+	<div class="area">
+		<div class="row">
+			<div>Всего оценок:</div>
+			<div class="amount">{{model?.length}}</div>
+		</div>
+	</div>
+	<div class="area">
+		<div class="row">
+			<div>Отлично</div>
+			<div class="amount">{{ calculateRating(5) }}</div>
+		</div>
+		<div class="row">
+			<div>Хорошо</div>
+			<div class="amount">{{ calculateRating(4) }}</div>
+		</div>
+		<div class="row">
+			<div>Удовлетворительно</div>
+			<div class="amount">{{ calculateRating(3) }}</div>
+		</div>
+		<div class="row">
+			<div>Плохо</div>
+			<div class="amount">{{ calculateRating(2) }}</div>
+		</div>
+		<div class="row">
+			<div>Ужасно</div>
+			<div class="amount">{{ calculateRating(1) }}</div>
+		</div>
+	</div>
+	<div class="area">
+		<div class="row">
+			<div>Средний балл:</div>
+			<div class="amount">{{ calculateAverage().toFixed(2) }}</div>
+		</div>
+	</div>
+</div>

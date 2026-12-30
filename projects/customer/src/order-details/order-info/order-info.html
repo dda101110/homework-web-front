@@ -1,0 +1,364 @@
+<div class="v-order-info content-block" [ngClass]="{'ios-info': isIosMobileApp}">
+	<div class="primary-content" [ngClass]="{'updating': updateInProcess}">
+		@if( !isIosMobileApp ) {
+			<div class="primary-content__header">
+				Заказ № {{orderDetails.number}}
+			</div>
+		}
+		@if( !isIosMobileApp ) {
+			<div class="info-item">
+				<div class="info-item__title">Статус заказа:</div>
+				<div class="info-item__value status-value status-value--{{orderDetails.state}}">{{orderDetails.status}}</div>
+			</div>
+		}
+		<div class="info-item" [ngClass]="{'ios': isIosMobileApp}">
+			<div class="info-item__title">Тип работы:</div>
+			<div class="info-item__value">
+				{{orderDetails.workType}}
+			</div>
+		</div>
+		<div class="info-item">
+			<div class="info-item__title">Тема работы:</div>
+			<div class="info-item__value">
+				{{orderDetails.topic}}
+				@if( orderDetails.state == OrderStateForCustomer.UnderConsideration ) {
+					<a class="change-item-link" (click)="showEditPopup(fieldEnum.Topic)">Изменить</a>
+				}
+			</div>
+		</div>
+	</div>
+
+	@if( isExpanded ) {
+		<div class="container hideable-content" [ngClass]="{'updating': updateInProcess}">
+			<div class="info-item">
+				<div class="info-item__title">Предмет:</div>
+				<div class="info-item__value">
+					{{orderDetails.subject}}
+					@if( orderDetails.state == OrderStateForCustomer.UnderConsideration ) {
+						<a class="change-item-link" (click)="showEditPopup(fieldEnum.Subject)">Изменить</a>
+					}
+				</div>
+			</div>
+			@if( orderDetails.planDate ) {
+				<div class="info-item">
+					<div class="info-item__title">Срок выполнения плана:</div>
+					<div class="info-item__value">
+						{{orderDetails.planDate}}
+					</div>
+				</div>
+			}
+			@if( orderDetails.firstPartDate ) {
+				<div class="info-item">
+					<div class="info-item__title">Срок выполнения части:</div>
+					<div class="info-item__value">
+						{{orderDetails.firstPartDate}}
+					</div>
+				</div>
+			}
+			<div class="info-item">
+				<div class="info-item__title">Срок выполнения работы:</div>
+				<div class="info-item__value">
+					{{orderDetails.receiveDate}}
+					@if( orderDetails.state == OrderStateForCustomer.UnderConsideration ) {
+						<a class="change-item-link" (click)="showEditPopup(fieldEnum.Date)">Изменить</a>
+					}
+				</div>
+			</div>
+			@if( orderDetails.adjustmentDate ) {
+				<div class="info-item">
+					<div class="info-item__title">Cрок выполнения корректировок:</div>
+					<div class="info-item__value">
+						{{orderDetails.adjustmentDate}}
+					</div>
+				</div>
+			}
+			@if( orderDetails.requiredOriginality ) {
+				<div class="info-item">
+					<div class="info-item__title">Оригинальность:</div>
+					<div class="info-item__value">
+						{{getOriginalityString()}}
+					</div>
+				</div>
+			}
+			<div class="info-item">
+				<div class="info-item__title">Описание задачи:</div>
+				<div class="info-item__value">
+					{{orderDetails.requirements}}
+					@if( orderDetails.state == OrderStateForCustomer.UnderConsideration ) {
+						<a class="change-item-link" (click)="showEditPopup(fieldEnum.Requirements)">Изменить</a>
+					}
+				</div>
+			</div>
+			<div class="info-item">
+				<div class="info-item__title">Задание и файлы:</div>
+				<div class="info-item__value">
+					<div class="files-to-author">
+						@for( file of orderDetails.filesToAuthor; track file ) {
+							<div class="files-to-author__item files-to-author__file" (click)="downloadFile(file.id)">
+								{{file.name}}
+							</div>
+						}
+						<form [hidden]="files.uploadedFiles.length < 1" [formGroup]="sendFileForm" class="order-info-file-form">
+							<fileuploader #files [stateType]="2" hideButton="true" styleClass="order-info-uploader" [parentFormGroup]="sendFileForm" multiple="true" inputId="order-info-file-uploader" maxFileSize="{{1024 * 1024 * 3}}"></fileuploader>
+						</form>
+						<label class="files-to-author__item files-attach" for="order-info-file-uploader">
+							<div class="files-attach__plus">+</div>
+							<div>Добавить файл</div>
+						</label>
+					</div>
+					<div class="files-to-author__errors">{{fileErrors}}</div>
+				</div>
+			</div>
+		</div>
+	}
+
+	<div class="collapse-controls">
+		@if( isExpanded ) {
+			<div class="collapse-controls__item collapse-controls__collapse" (click)="toggleExpanded()">Свернуть</div>
+		}
+		@if( !isExpanded ) {
+			<div class="collapse-controls__item collapse-controls__expand" (click)="toggleExpanded()">Развернуть</div>
+		}
+	</div>
+
+	@if( !isIosMobileApp && orderDetails.state == OrderStateForCustomer.InProgress && paymentData.debt > 0 ) {
+		<warning-message colorClass="green" message="Мы приступили к работе, отправим вам уведомление, когда будет готово"></warning-message>
+	}
+
+	<template #editOrderPopupContainer>
+	</template>
+
+	<template #estimateOrderPopupContainer>
+	</template>
+
+	<template #paymentPopupContainer>
+	</template>
+
+	<template #adjustmentsPopupContainer>
+	</template>
+
+	<template #phonePopupContainer>
+	</template>
+
+	<template #bonusPopupContainer>
+	</template>
+
+	<template #financePopupContainer>
+	</template>
+
+	<template #additionalServicesPopupContainer>
+	</template>
+
+	@if( !isIosMobileApp && paymentData.price > 0 && paymentData.debt > 0 ) {
+		<div class="payment-content">
+			@if( paymentData.prepaymentPayed == null || paymentData.prepaymentPayed == 0 ) {
+				<div class="payment-item">
+					<div class="payment-item-title">
+						<div class="payment-item-title__text">Стоимость без скидки</div>
+					</div>
+					<div class="payment-item-value">{{paymentData.price}} ₽</div>
+				</div>
+			}
+			@if( !isIosMobileApp && paymentData.discount != 0 && paymentData.promocode == null && ( paymentData.prepaymentPayed == null || paymentData.prepaymentPayed == 0 ) ) {
+				<div class="payment-item">
+					<div class="payment-item-title">
+						<div class="payment-item-title__text">Скидка по акции</div>
+						@if( paymentData.discountValidTill ) {
+							<div class="payment-item-title__subtext">промокод действителен до {{paymentData.discountValidTill}}</div>
+						}
+					</div>
+					<div class="payment-item-value payment-item-value--red">{{paymentData.discount}} ₽</div>
+				</div>
+			}
+			@if( !isIosMobileApp && paymentData.payOrderModel.processingComission != 0 && ( paymentData.prepaymentPayed == null || paymentData.prepaymentPayed == 0 ) ) {
+				<div (click)="showOrderProcessingPopup()" class="payment-item comission-item">
+					<div class="payment-item-title">
+						<div class="payment-item-title__text">Обработка заказа</div>
+					</div>
+					<div class="payment-item-value">{{paymentData.payOrderModel.processingComission}} ₽</div>
+				</div>
+			}
+			@if( !isIosMobileApp && paymentData.promocode != null && ( paymentData.prepaymentPayed == null || paymentData.prepaymentPayed == 0 ) ) {
+				<div class="payment-item">
+					<div class="payment-item-title">
+						<div class="payment-item-title__text">Скидка по промокоду {{paymentData.promocode.name}}</div>
+						@if( !isEmpty( paymentData.promocode.validTill ) ) {
+							<div class="payment-item-title__subtext">промокод действителен до {{paymentData.promocode.validTill}}</div>
+						}
+					</div>
+					<div class="payment-item-value payment-item-value--red">{{paymentData.promocode.amount}} ₽</div>
+				</div>
+			}
+			@if( !isIosMobileApp && ( paymentData.promocode != null && ( paymentData.prepaymentPayed == null || paymentData.prepaymentPayed == 0 ) ) ) {
+				<div class="promocode">
+					<div class="promocode__change" (click)="showEditPopup(fieldEnum.Promocode)">Изменить промокод</div>
+				</div>
+			}
+			@if( !isIosMobileApp && ( paymentData.debt > 0 && paymentData.prepaymentPayed > 0 ) ) {
+				<div class="payment-item">
+					<div class="payment-item-title">
+						<div class="payment-item-title__text">Внесена предоплата</div>
+					</div>
+					<div class="payment-item-value">{{paymentData.prepaymentPayed}} ₽</div>
+				</div>
+			}
+			@if( !isIosMobileApp && paymentData.prepaymentPayed > 0 ) {
+				<div class="payment-item payment-item--bold">
+					<div class="payment-item-title">
+						<div class="payment-item-title__text">Осталось доплатить</div>
+						<div class="payment-item-title__subtext">Заплатить до {{paymentData.debtTill}}</div>
+					</div>
+					<div class="payment-item-value">{{paymentData.debt}} ₽</div>
+				</div>
+			}
+			@if( paymentData.prepaymentPayed == null || paymentData.prepaymentPayed == 0 ) {
+				<div class="promocode">
+					@if( paymentData.promocode == null ) {
+						<div class="promocode__title" (click)="showEditPopup(fieldEnum.Promocode)">Есть промокод?</div>
+					}
+				</div>
+			}
+			@if( amount != '0' && paymentData.debt > 0 && orderDetails.state == OrderStateForCustomer.WaitingForPayment && useAccountAmount == false ) {
+				<div class="info-blue">
+					<div class="amount icon"></div>
+					<span>На счету {{amount}}₽</span>
+					<custom-button centerTextAlignment="true" colorClass="blue" sizeClass="small" class="amount" text="Списать" (click)="showAmountPopup()"></custom-button>
+				</div>
+			}
+			@if( bonusesModel.length != 0 && paymentData.debt > 0 && canApplyBonusCoupon && useBonusCoupon == false ) {
+				<div class="info-blue">
+					<div class="bonus icon"></div>
+					<span>Доступны бонусы</span>
+					<custom-button centerTextAlignment="true" colorClass="purple" sizeClass="small" class="bonus" text="Выбрать" (click)="showBonusPopup( true )"></custom-button>
+				</div>
+			}
+			@if( useBonusCoupon == true ) {
+				<div class="bonus-item row">
+					<div class="left-side">
+						<span class="remove-bonus" (click)="updateBonusCouponUsage(false)"></span>
+						<span>Купон на {{selectedBonus.bonusCouponAmoutToReserve}} руб.</span>
+					</div>
+					<div class="bonus-amount">− {{selectedBonus.bonusCouponAmoutToReserve}} ₽</div>
+				</div>
+			}
+			@if( useAccountAmount == true ) {
+				<div class="account-amount-to-use row">
+					<div class="left-side">
+						<span class="remove-amount" (click)="updateAccountAmount(false)"></span>
+						<span>Списать со счёта</span>
+					</div>
+					<div class="price">− {{accountAmount}} ₽</div>
+				</div>
+			}
+			@if( paymentData.additionalSalesTotal > 0 ) {
+				<div class="payment-item">
+					<div class="payment-item-title">
+						<div class="payment-item-title__text">Дополнительные услуги</div>
+					</div>
+					<div class="payment-item-value">{{paymentData.additionalSalesTotal}} ₽</div>
+				</div>
+			}
+			@if( !isIosMobileApp && ( paymentData.prepaymentPayed == null || paymentData.prepaymentPayed == 0 ) ) {
+				<div class="payment-item">
+					<div class="payment-item-title">
+						<div class="payment-item-title__text">Итоговая стоимость</div>
+						<div class="payment-item-title__subtext">{{ getPriceDescription() }}</div>
+					</div>
+					<div class="payment-item-value total-price-value">{{debtTotal}} ₽</div>
+				</div>
+			}
+		</div>
+	}
+
+	@if( !isIosMobileApp && orderDetails.state == OrderStateForCustomer.UnderConsideration ) {
+		<warning-message colorClass="green" message="Ваш заказ оценивается, дождитесь звонка менеджера или напишите в чат"></warning-message>
+	}
+	@if( !isIosMobileApp && paymentData.debt <= 0 && orderDetails.state == OrderStateForCustomer.InProgress && paymentData.debt <= 0 ) {
+		<warning-message colorClass="green" message="Заказ полностью оплачен, мы отправим вам уведомление, когда ваша работа будет готова и доступна к скачиванию"></warning-message>
+	}
+
+	<div class="buttons-container">
+		@if( showPrepay ) {
+			<div class="buttons">
+				<custom-button class="to-next-step" (click)="showAdditionalPopup( true )" fillContainer="true" centerTextAlignment="true"  [colorClass]="paymentData.payOrderModel.agreeToAgreement ? 'red' : 'gray'" sizeClass="big" text="Предоплата {{debtPrepay}} ₽"></custom-button>
+				<div class="pay-all" [ngClass]="{ 'disabled': !paymentData.payOrderModel.agreeToAgreement }" (click)="showAdditionalPopup( false )">Оплатить полностью</div>
+			</div>
+		}
+		@if( !isIosMobileApp && orderDetails.showEstimateButton ) {
+			<custom-button centerTextAlignment="true" colorClass="green" sizeClass="custom-height full-width" class="buttons-container__button rate-order" text="Оцените заказ" (click)="estimateOrder()"></custom-button>
+		}
+		@if( showPay ) {
+			<custom-button centerTextAlignment="true" [colorClass]="paymentData.payOrderModel.agreeToAgreement ? 'red' : 'gray'" sizeClass="custom-height full-width" class="buttons-container__button pay" text="Оплатить {{debtTotal}} ₽" (click)="showAdditionalPopup( false )"></custom-button>
+		}
+		@if( ( showPrepay || showPay ) && false ) {
+			<div class="checkbox">
+				@if( paymentData?.payOrderModel ) {
+					<checkbox-slider class="check-box" [(checked)]="paymentData.payOrderModel.agreeToAgreement" (click)="toggleAgree()"></checkbox-slider>
+				}
+				<div>Я подтверждаю, что ознакомлен(а) и согласен(на) с <a  href="/customer/privacy-policy" target="_blank">Политикой конфиденциальности</a> и <a href="/customer/get-offer-hw" target="_blank">Пользовательским соглашением</a>.</div>
+			</div>
+		}
+		@if( !isIosMobileApp && orderDetails.showAdjustments && !orderDetails.showOnlyAdjustmentsQuestion ) {
+			<custom-button centerTextAlignment="true" colorClass="blue" sizeClass="custom-height full-width" class="buttons-container__button awaiting-info" (click)="showAdjustmentsPopup(false)" text="Замечания по заказу?"></custom-button>
+		}
+		@if( !isIosMobileApp && orderDetails.showClaim ) {
+			<custom-button (click)="claim()" centerTextAlignment="true" colorClass="white claim" sizeClass="custom-height full-width" class="buttons-container__button" text="Подать претензию"></custom-button>
+		}
+		@if( !isDesktop ) {
+			<custom-button centerTextAlignment="true" colorClass="white" sizeClass="custom-height full-width" class="buttons-container__button chat-with-manager" (click)="changeTab()" textAfter="{{orderDetails.newMessagesCount > 0 ? orderDetails.newMessagesCount : ''}}" text="Чат с менеджером"></custom-button>
+		}
+		@if( !isIosMobileApp && orderDetails.telegramLink != null ) {
+			<custom-button centerTextAlignment="true" colorClass="telegram messengers" sizeClass="custom-height full-width" class="buttons-container__button" (click)="openTg()" text="Продолжить в Telegram"></custom-button>
+		}
+		@if( !isIosMobileApp && orderDetails.whatsappLink ) {
+			<custom-button centerTextAlignment="true" colorClass="whatsapp messengers" sizeClass="custom-height full-width" class="buttons-container__button" text="Продолжить в Whatsapp"></custom-button>
+		}
+	</div>
+
+	@if( amount != '0' && orderDetails.state == OrderStateForCustomer.UnderConsideration ) {
+		<div class="info-blue amount">
+			<div class="amount icon"></div>
+			<span>Вы сможете списать {{amount}}₽</span>
+		</div>
+	}
+	@if( bonusesModel.length != 0 && !canApplyBonusCoupon && orderDetails.state == OrderStateForCustomer.UnderConsideration ) {
+		<div class="info-blue bonus" (click)="showBonusPopup( false )">
+			<div class="bonus icon"></div>
+			<span>У вас есть бонус на данный заказ</span>
+		</div>
+	}
+
+	@if( !isIosMobileApp && paymentData.debt > 0 && orderDetails.state == OrderStateForCustomer.Completed ) {
+		<warning-message colorClass="red" message="Для того чтобы скачать работу, оплатите заказ полностью"></warning-message>
+	}
+
+	@if( orderDetails.filesToCustomer !== undefined && orderDetails.filesToCustomer.length > 0 ) {
+		<div class="results-container">
+			<div class="results-container__header">Файлы для скачивания</div>
+			<div class="results-container__files">
+				@for( fileWithReport of orderDetails.filesToCustomer; track fileWithReport ) {
+					<div class="file-item">
+						<div class="file-item__main">
+							<div class="file-item__logo">
+								<div class="file-item__main__icon"></div>
+								@if( orderDetails.showEtxtReport && fileWithReport.reportFileId != 0 ) {
+									<div (click)="openEtxtReport(fileWithReport.reportFileId)" class="file-item__main__report">Отчёт</div>
+								}
+							</div>
+							<div class="file-item__main__name">{{fileWithReport.fileToCustomer?.name}}</div>
+						</div>
+						@if( fileWithReport.fileToCustomer.downloadable ) {
+							<div (click)="downloadFile(fileWithReport.fileToCustomer.id)" class="file-item__download"></div>
+						}
+					</div>
+				}
+			</div>
+		</div>
+	}
+</div>
+
+<a class="faq-link" href="./faq#ask">Служба заботы</a>
+
+<popup [header]="'Подтвердите согласие'" [(visible)]="displayAgreementError">
+	<p>Пожалуйста, подтвердите согласие с условиями перед оплатой.</p>
+</popup>

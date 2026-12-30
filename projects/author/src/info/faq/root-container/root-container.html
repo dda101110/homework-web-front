@@ -1,0 +1,26 @@
+<div class="page-title">
+	Вопрос-ответ
+</div>
+
+<filters>
+	@for( section of sections; track section; let i = $index ) {
+		<filter [id]="section.id.toString()" [active]="i==0">
+			{{section.title}}
+		</filter>
+	}
+	<filter id="your-questions">Ваши вопросы</filter>
+</filters>
+
+<page-template #pageTemplate
+	class="template"
+	[leftColumnBlocksForDesktop]="leftColumnBlocksForDesktop"
+	[rightColumnBlocksForDesktop]="rightColumnBlocksForDesktop"
+	[blocksForMobile]="blocksForMobile">
+</page-template>
+
+<div class="ask-question-container">
+	<custom-button colorClass="red" (click)="openAskFormPopup()" sizeClass="big" fillContainer="true" text="Задать вопрос" centerTextAlignment="true"></custom-button>
+</div>
+
+<template #popupContainer>
+</template>

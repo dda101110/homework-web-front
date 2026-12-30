@@ -1,0 +1,40 @@
+<filter-content id="personal-data" isDefault="true">
+	<div class="section busy-section">
+		<div class="title">Занятость</div>
+		<div class="checkbox busy-checkbox">
+			<checkbox-slider class="check-box" [checked]="model.isBusy" (click)="toggleIsBusy()"></checkbox-slider>
+			{{ model.isBusy ? "Сейчас занят" : "Сейчас свободен" }}
+		</div>
+		<div class="work-till">
+			<div class="label">до</div>
+			<div class="calendar">
+				<p-calendar [ngModel]="model.busyTo" (onSelect)="setBusyDate($event)" [minDate]="tomorrowDate" styleClass="" dateFormat="dd.mm.yy" placeholder="ДД.ММ.ГГГГ" utc="true"></p-calendar>
+			</div>
+		</div>
+	</div>
+
+	<div class="section settings-section">
+		<div class="title">Подписки</div>
+
+		<div class="checkbox">
+			<checkbox-slider class="check-box" [(checked)]="model.sendNews" (click)="toggleSendNews()"></checkbox-slider>
+			Получать новости
+		</div>
+		<div class="checkbox">
+			<checkbox-slider class="check-box" [(checked)]="model.sendOrderNotifications" (click)="toggleSendOrderNotifications()"></checkbox-slider>
+			Получать уведомления по заказам
+		</div>
+		<div class="checkbox">
+			<checkbox-slider class="check-box" [(checked)]="model.sendNewOrderNotifications" (click)="toggleSendNewOrderNotifications()"></checkbox-slider>
+			Получать предложения новых заказов
+		</div>
+		<div class="checkbox">
+			<checkbox-slider class="check-box" [(checked)]="model.sendOrderSmsNotifications" (click)="toggleSendOrderSmsNotifications()"></checkbox-slider>
+			Получать уведомления по заказам (SMS)
+		</div>
+		<div class="checkbox">
+			<checkbox-slider class="check-box" [(checked)]="model.telegramBotDisabled" (click)="toggleTelegramBot()"></checkbox-slider>
+			Отключить телеграм бот
+		</div>
+	</div>
+</filter-content>

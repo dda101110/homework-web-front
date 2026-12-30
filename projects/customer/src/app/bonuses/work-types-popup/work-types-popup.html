@@ -1,0 +1,12 @@
+@if( model ) {
+	<popup [class]="'work-types-popup'" [header]="headerTitle" [subTitle]="subTitle" [(visible)]="displayPopup" [appendTo]="appendTo" [secondPopup]="secondPopup" [blockScroll]="false">
+		<div class="description">
+			<span class="bold">
+				Распространяется на следующие типы работ:
+			</span>
+			<span class="workTypes">
+				{{model.availableWorkTypes.join( ", " )}}.
+			</span>
+		</div>
+	</popup>
+}

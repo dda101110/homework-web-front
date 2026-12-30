@@ -1,0 +1,200 @@
+@import "./../../shared/popup.less";
+@import "./../../shared/validation-error.less";
+@import "./../../shared/scroll.less";
+@import "./../../shared/image-path.less";
+.popup-full-screen-on-mobile();
+
+div {
+	font-family: Inter;
+}
+
+.form {
+	@media @mobile {
+		max-height: calc(100vh - 73px);
+		overflow-y: scroll;
+		.styled-scroll();
+	}
+}
+
+.title {
+	font-family: Montserrat;
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 28px;
+	margin-bottom: 25px;
+}
+
+.date-container {
+	display: flex;
+	margin-bottom: 18px;
+	gap: 26px;
+}
+
+.text-area-style {
+	height: 120px;
+	resize: none;
+}
+
+.error-messages {
+	.validation-error-base();
+}
+
+.label {
+	font-size: 13px;
+	font-weight: 600;
+	margin-bottom: 20px;
+}
+
+.buttons {
+	margin-top: 30px;
+}
+
+custom-button {
+	margin-top: 13px;
+	display: block;
+
+	&.send {
+		::ng-deep .button {
+			&::before {
+				content: '';
+				background-image: url('@{imagesRoot}order/send-white.svg');
+				display: inline-block;
+				width: 24px;
+				height: 24px;
+				margin-right: 10px;
+				background-repeat: no-repeat;
+			}
+		}
+	}
+
+	&.white-button {
+		::ng-deep .button {
+			color: black;
+			border: 2px solid #EBEBEB;
+			background-color: white;
+			border-radius: 12px;
+			cursor: pointer;
+
+			&:hover {
+				border: 2px solid #090909;
+			}
+		}
+	}
+}
+
+dropdown-comp {
+	display: block;
+	margin-top: 15px;
+}
+
+warning-message ::ng-deep {
+	.warning-message {
+		margin-top: 15px;
+	}
+}
+
+.file {
+	margin-bottom: 17px;
+	border-radius: 8px;
+	background: #F4F4F4;
+	padding: 17px;
+
+	&-info {
+		display: flex;
+		max-height: 100px;
+		align-items: center;
+		position: relative;
+
+		.file-preloader {
+			width: 24px;
+			height: 24px;
+			animation: spin 2s linear infinite;
+			margin: auto 10px auto 0;
+
+			@keyframes spin {
+				0% {
+					transform: rotate(0deg);
+				}
+
+				100% {
+					transform: rotate(360deg);
+				}
+			}
+		}
+
+		.file-uploaded {
+			width: 24px;
+			height: 24px;
+			margin: auto 0 auto auto;
+		}
+
+		.icon {
+			content: '';
+			background-image: url('@{imagesRoot}order/doc.svg');
+			display: inline-block;
+			width: 46px;
+			min-width: 46px;
+			height: 60px;
+			margin-right: 10px;
+		}
+	}
+
+	&-remove {
+		content: '';
+		background-image: url('@{imagesRoot}delete.svg');
+		display: inline-block;
+		width: 24px;
+		height: 24px;
+		position: absolute;
+		right: 0;
+		top: 0;
+		cursor: pointer;
+	}
+
+	&-name {
+		font-size: 13px;
+		color: black;
+		line-height: 2.5;
+		margin-right: 19px;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		overflow: hidden;
+
+		@media @desktop {
+			font-size: 13px;
+			line-height: 1.8;
+		}
+	}
+
+	&-size {
+		display: none;
+	}
+
+	&.file-with-error {
+		.file-info {
+			background-color: #FFE7E6;
+
+			.file-name, .file-size {
+				color: #F00;
+			}
+		}
+	}
+
+	&-error {
+		font-size: 12px;
+		color: #F00;
+		overflow: hidden;
+		margin-top: 8px;
+	}
+
+	&-errors {
+		font-weight: 400;
+		font-size: 12px;
+		line-height: 16px;
+		padding: 0 12px;
+	}
+}
+
+disappearing-message ::ng-deep {
+	font-family: Inter;
+}

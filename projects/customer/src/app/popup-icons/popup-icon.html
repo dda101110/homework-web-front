@@ -1,0 +1,32 @@
+﻿@if( !isHidden && model != null ) {
+	<div class="popup-icon" [class]="{expanded: isExpanded, collapsed: isCollapsed}">
+		<div class="popup-icon-wrapper">
+			<div class="popup-icon-button close-button" (click)="closeIcon()"></div>
+			<div class="collapsed-image-wrapper" [style]="{'background-color': model.collapsedBgColor, 'color': model.collapsedColor}" (click)="expandeIcon()">
+				<div class="second-frame">
+					<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" class="second-frame-icon">
+						<path stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" d="M17.166 3.34a1.45 1.45 0 0 0-1.336-1.72c-1.817-.105-4.904-.212-7.938.01a1.89 1.89 0 0 0-1.626 1.213c-1.529 4.018-2.258 7.728-2.569 9.693a1.37 1.37 0 0 0 1.274 1.587c1.219.084 3.1.171 5.277.127-.226 1.61-.468 4.085-.71 6.808-.122 1.376 1.495 2.134 2.437 1.124 3.72-3.986 7.137-8.426 9.015-10.963.684-.924.086-2.179-1.064-2.209A90 90 0 0 0 15.998 9c.433-1.738.818-3.732 1.168-5.66Z" />
+					</svg>
+					<div>Акция</div>
+				</div>
+				<img width="80" height="80" ngSrc="{{model.collapsedImageSrc}}" alt="" priority />
+			</div>
+			<div class="expanded-image-wrapper">
+				<div class="popup-icon-button collapse-button" (click)="collapseIcon()"></div>
+				<img class="expanded-image" src="{{model.expandedImageSrc}}" alt="" loading="eager" fetchpriority="high" />
+			</div>
+			<div class="popup-icon-timer">
+				<span>🔥</span>
+				@if( model.timerText ) {
+					<span class="timer-text">{{model.timerText}}</span>
+				}
+				@if( !model.timerText ) {
+					<span class="countdown-timer">{{timer.hours}} : {{timer.minutes}} : {{timer.seconds}}</span>
+				}
+			</div>
+			<div class="popup-icon-title" [innerHTML]="model.title"></div>
+			<div class="popup-icon-text" [innerHTML]="model.text"></div>
+			<a class="popup-icon-link" [href]="model.customerAccountLink">{{model.buttonText}}</a>
+		</div>
+	</div>
+}

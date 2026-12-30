@@ -1,0 +1,41 @@
+@import "./../../shared/popup.less";
+@import "./../../shared/validation-error.less";
+
+.popup-full-screen-on-mobile();
+
+div,
+::ng-deep div{
+	font-family: Inter;
+}
+
+.title {
+	font-family: Montserrat;
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 28px;
+	margin-bottom: 20px;
+}
+
+.label {
+	font-size: 13px;
+	margin-bottom: 33px;
+}
+
+custom-button {
+	margin-top: 13px;
+	display: block;
+
+	&.white-button {
+		::ng-deep .button {
+			color: black;
+			border: 2px solid #EBEBEB;
+			background-color: white;
+			border-radius: 8px;
+			cursor: pointer;
+
+			&:hover {
+				border: 2px solid #090909;
+			}
+		}
+	}
+}

@@ -1,0 +1,5 @@
+<div class="rating">
+	@for( item of [].constructor( 5 ); track item; let i = $index ) {
+		<svg-star [ngClass]="{rated:i < rating}"></svg-star>
+	}
+</div>

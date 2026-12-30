@@ -1,0 +1,55 @@
+<div class="sub-menu">
+	@switch( type ) {
+		@case( subMenuTypeEnum.Info ) {
+			<div class="container">
+				<div class="sub-block">
+					<div [routerLink]="['/news']" class="item">
+						<svg-feed class="item-image"></svg-feed>
+						<div class="item-text">Новости</div>
+					</div>
+					<div [routerLink]="['/faq']" class="item">
+						<svg-faq class="item-image"></svg-faq>
+						<div class="item-text">Вопрос-ответ</div>
+					</div>
+					<div [routerLink]="['/handbook']" class="item">
+						<svg-info class="item-image"></svg-info>
+						<div class="item-text">Справочник</div>
+					</div>
+				</div>
+				<div class="delimeter"></div>
+				<div class="sub-block">
+					<div [routerLink]="['/finance']" class="item">
+						<svg-cash class="item-image"></svg-cash>
+						<div class="item-text">Финансы</div>
+					</div>
+					<div [routerLink]="['/feedback']" class="item">
+						<svg-feedback class="item-image"></svg-feedback>
+						<div class="item-text">Отзывы</div>
+					</div>
+				</div>
+			</div>
+		}
+		@case( subMenuTypeEnum.User ) {
+			<div class="container">
+				<div class="sub-block">
+					<div [routerLink]="['/profile']" class="item">
+						<svg-profile class="item-image"></svg-profile>
+						<div class="item-text">Профиль</div>
+					</div>
+					<div [routerLink]="['/profile']" fragment="payout-method" class="item">
+						<svg-cash class="item-image"></svg-cash>
+						<div class="item-text">Вывод средств</div>
+					</div>
+					<div [routerLink]="['/profile']" fragment="auction-settings" class="item">
+						<svg-settings class="item-image"></svg-settings>
+						<div class="item-text">Настройки аукциона</div>
+					</div>
+					<a href="{{signoutUrl}}" class="item" (click)="click()">
+						<svg-author-logout class="item-image"></svg-author-logout>
+						<div class="item-text">Выйти</div>
+					</a>
+				</div>
+			</div>
+		}
+	}
+</div>

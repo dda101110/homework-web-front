@@ -1,0 +1,108 @@
+@import "./../../shared/device.less";
+
+.demo-mode-wrapper {
+	width: 100%;
+	z-index: 9999;
+	color: white;
+	font-size: 16px;
+
+	@media @desktop {
+		box-shadow: 0 0 8px 0 #0000000A;
+		border-radius: 12px;
+	}
+
+	.demo-mode-inline {
+		background-color: #E3F2FF;
+		background-attachment: fixed;
+		font-family: Inter;
+		transition: all 0.3s;
+		display: flex;
+		justify-content: center;
+
+		@media @desktop {
+			border-radius: 12px;
+		}
+
+		.inner-wrapper {
+			width: 1388px;
+			display: flex;
+			flex-direction: row;
+			justify-content: space-between;
+
+			.content {
+				display: flex;
+				flex-direction: column;
+				color: #090909;
+
+				.text {
+					font-weight: 400;
+					font-size: 16px;
+					line-height: 24px;
+					padding: 8px 24px;
+				}
+
+				.title {
+					font-weight: 700;
+					font-size: 22px;
+					line-height: 28px;
+					padding: 24px 40px 8px 24px;
+				}
+			}
+
+			.buttons {
+				display: flex;
+				padding: 24px;
+
+				button {
+					height: 40px;
+					padding: 15px 24px;
+					font-weight: 600;
+					font-size: 13px;
+					line-height: 16px;
+					border: none;
+					cursor: pointer;
+					display: flex;
+					align-items: center;
+					box-sizing: border-box;
+				}
+
+				button.blue {
+					background-color: #2F95FF;
+					border-radius: 12px;
+					color: #FFF;
+
+					&:hover {
+						background-color: #3186F6;
+					}
+				}
+
+				button.transparent {
+					background-color: transparent;
+					color: #5B626A;
+				}
+			}
+
+			.image {
+				@media @desktop {
+					height: 124px;
+					width: 124px;
+					border: 7px solid #92CAFF;
+					border-radius: 50%;
+					margin: auto;
+
+					&::after {
+						content: "";
+						background: #92CAFF;
+						transform: rotate(45deg);
+						position: relative;
+						display: block;
+						top: 57px;
+						left: -5px;
+						width: 137px;
+						height: 7px;
+					}
+				}
+			}
+		}
+	}
+}

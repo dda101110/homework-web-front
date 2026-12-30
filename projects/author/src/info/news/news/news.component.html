@@ -1,0 +1,82 @@
+<div class="news">
+	@if( isDetailed ) {
+		<a [routerLink]="['/news']" class="all-news">Все новости</a>
+	}
+
+	@if( !isDetailed ) {
+		<div class="date">
+			<svg-calendar class="svg-icon"></svg-calendar>
+			<div>{{getStartDate()}}</div>
+		</div>
+	}
+
+	@if( !isDetailed ) {
+		<div class="title" (click)="openNews(model.id)">
+			{{model.title}}
+		</div>
+	}
+
+	@if( isDetailed ) {
+		<div class="title text-only">
+			{{model.title}}
+		</div>
+	}
+
+	<div class="text" [innerHTML]="model.text | safeHtml">
+	</div>
+
+	@for( imagePath of model.imagePaths; track imagePath ) {
+		<div class="image-container">
+			<img class="image" [src]="imagePath" />
+		</div>
+	}
+
+	@if( model.newsFiles && model.newsFiles.length > 0 ) {
+		<div class="file-title">Прикреплённые файлы:</div>
+	}
+
+	@for( file of model.newsFiles; track file ) {
+		<div class="link" (click)="downloadFile(file.fileId)">{{file.fileName}}</div>
+	}
+
+	<div class="bottom">
+		@if( !isDetailed ) {
+			<div class="messages">
+				<div class="message-count" (click)="openNews(model.id)">
+					<svg-message></svg-message>
+					{{model.commentsCount}}
+				</div>
+			</div>
+		}
+		@if( isDetailed ) {
+			<div class="date">
+				<svg-calendar class="svg-icon"></svg-calendar>
+				<div>{{getStartDate()}}</div>
+			</div>
+		}
+		<div class="reactions">
+			<div class="reaction" (click)="toggleIsLiked()">
+				@if( !model.isLiked ) {
+					<svg-like>
+					</svg-like>
+				}
+				@if( model.isLiked ) {
+					<svg-active-like>
+					</svg-active-like>
+				}
+				{{model.likesCount}}
+			</div>
+			<div class="reaction" (click)="toggleIsDisliked()">
+				@if( !model.isDisliked ) {
+					<svg-dislike>
+					</svg-dislike>
+				}
+				@if( model.isDisliked ) {
+					<svg-active-dislike>
+					</svg-active-dislike>
+				}
+				{{model.disLikesCount}}
+			</div>
+		</div>
+	</div>
+</div>

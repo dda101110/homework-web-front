@@ -1,0 +1,169 @@
+@import "./../../../shared/device.less";
+@import "./../../../shared/image-path.less";
+@import "./../../../shared/scroll.less";
+
+.chat {
+	border-radius: 24px;
+	background-color: white;
+
+	@media @desktop {
+		max-width: 750px;
+	}
+
+	position: fixed;
+	inset: 0;
+	z-index: 101;
+	display: flex;
+	flex-direction: column;
+
+	@media @desktop {
+		position: unset;
+	}
+
+	.chat-header {
+		height: 50px;
+		line-height: 50px;
+
+		@media @desktop {
+			height: 70px;
+			line-height: 70px;
+		}
+
+		border-bottom: 2px solid #F9F9F9;
+		font-weight: 600;
+		font-size: 15px;
+		padding-left: 45px;
+		cursor: pointer;
+
+		.arrow {
+			position: relative;
+			margin-right: 18px;
+
+			&::before {
+				content: '';
+				display: block;
+				border-bottom: 2px solid black;
+				position: absolute;
+				right: 0;
+				width: 14px;
+				bottom: 8px;
+				margin: auto;
+			}
+
+			&::after {
+				content: '';
+				display: block;
+				border-bottom: 2px solid black;
+				border-right: 2px solid black;
+				position: absolute;
+				top: 5px;
+				right: 4px;
+				width: 8px;
+				height: 8px;
+				transform: rotate(135deg);
+				bottom: 0;
+			}
+		}
+	}
+
+	.dialog {
+		padding-left: 25px;
+		padding-right: 25px;
+		height: 100%;
+
+		@media @desktop {
+			height: 495px;
+			max-height: 495px;
+		}
+
+		overflow-y: scroll;
+		padding-bottom: 10px;
+		.styled-scroll();
+
+		.message {
+			margin-top: 8px;
+			padding: 16px;
+			padding-top: 14px;
+			padding-bottom: 14px;
+
+			&.mine {
+				background-color: #ECF5E9;
+				border-radius: 12px 12px 0;
+				margin-left: 60px;
+			}
+
+			&.their {
+				background-color: #E3F2FF;
+				border-radius: 0 12px 12px;
+				margin-right: 60px;
+			}
+
+			.sender {
+				color: #6F767E;
+				font-size: 12px;
+				margin-bottom: 8px;
+			}
+
+			.date {
+				color: #6F767E;
+				font-size: 10px;
+				text-align: right;
+			}
+
+			.text {
+				font-size: 13px;
+				overflow-wrap: break-word;
+			}
+		}
+	}
+
+	.message-container {
+		padding: 8px;
+
+		@media @desktop {
+			padding: 17px 17px 32px;
+		}
+
+		box-sizing: border-box;
+		height: 130px;
+		min-height: 130px;
+
+		@media @desktop {
+			height: 136px;
+		}
+
+		box-shadow: 0 -6px 16px #00000014;
+
+		.text-container {
+			height: 100%;
+			position: relative;
+
+			.message-input {
+				height: 100%;
+				width: 100%;
+				border: 2px solid #989FA9;
+				border-radius: 8px;
+				resize: none;
+				padding: 10px 30px 10px 20px;
+				box-sizing: border-box;
+				overflow: auto;
+				font-family: Inter;
+				font-size: 16px;
+				line-height: 24px;
+				.styled-scroll();
+			}
+
+			.message-send-button {
+				right: 20px;
+				top: 12px;
+				background: url('../@{imagesRoot}send.svg');
+				background-repeat: no-repeat;
+				width: 18px;
+				height: 18px;
+				position: absolute;
+				cursor: pointer;
+				border: none;
+			}
+		}
+	}
+}

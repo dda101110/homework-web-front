@@ -1,0 +1,58 @@
+@import "./../../shared/framework.less";
+@import "./../../shared/common.less";
+
+.container {
+	.alert {
+		width: auto;
+
+		&.success {
+			background: #ECF5E9;
+			color: #4F8039;
+		}
+
+		&.fail {
+			background: #FFE7E6;
+			color: red;
+		}
+
+		border-radius: 8px;
+		font-weight: 400;
+		font-size: 12px;
+		margin-bottom: 16px;
+		padding: 18px 12px;
+		position: relative;
+
+		svg-info {
+			display: block;
+			position: absolute;
+			top: 0;
+			bottom: 0;
+			margin: auto;
+			height: 22px;
+		}
+
+		.alert-text {
+			padding-left: 35px;
+			line-height: 16px;
+			width: auto;
+
+			::ng-deep a {
+				font-size: 12px;
+				color: #2F95FF;
+				line-height: 16px;
+			}
+		}
+	}
+
+	.text {
+		font-size: 13px;
+		color: #090909;
+		line-height: 20px;
+		margin-bottom: 16px;
+	}
+
+	::ng-deep .button {
+		padding-left: 25px;
+		padding-right: 25px;
+	}
+}

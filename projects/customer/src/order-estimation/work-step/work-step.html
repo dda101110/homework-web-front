@@ -1,0 +1,14 @@
+<div class="step">
+	<div class="title">Какую оценку вы получили?</div>
+
+	<custom-button multiSubmitFor="work" type="submit" text="Плохо / не зачет (2)" (submit)="onSubmit( $event, 2)"></custom-button>
+	<custom-button multiSubmitFor="work" type="submit" text="Удовлетворительно (3)" (submit)="onSubmit( $event,3)"></custom-button>
+	<custom-button multiSubmitFor="work" type="submit" text="Хорошо (4)" (submit)="onSubmit( $event, 4)"></custom-button>
+	<custom-button multiSubmitFor="work" type="submit" text="Отлично / зачет (5)" (submit)="onSubmit( $event, 5)"></custom-button>
+	<custom-button multiSubmitFor="work" class="green" type="submit" text="Еще не получил оценку" (submit)="onSubmit( $event,0 )"></custom-button>
+	@if( errorMessage ) {
+		<div class="error-message">
+			{{errorMessage}}
+		</div>
+	}
+</div>

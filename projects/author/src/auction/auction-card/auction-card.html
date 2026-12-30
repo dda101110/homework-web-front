@@ -1,0 +1,26 @@
+@if( !hiddenChanged ) {
+	<div class="auction-card" [@inOutAnimation]="'in'">
+		<div class="card-header">
+			<div class="order-info">
+				<div class="order-number">№ {{Model.mainInfo.number}} {{Model.mainInfo.workTypeName}}</div>
+				<high-loyal-label [model]="Model.mainInfo.orderLabel"></high-loyal-label>
+			</div>
+			<div class="top-buttons" [ngClass]="{'single':Model.tab == auctionTab.NotInterested}">
+				<svg-hide [ngClass]="{'disabled':Model.favorite}" (click)="hide()" class="top-button" title="Не интересно" [color]="Model.tab === auctionTab.NotInterested ? '#090909' : '#CDCFD1'"></svg-hide>
+				@if( Model.tab !== auctionTab.NotInterested ) {
+					<svg-bookmark [ngClass]="{'disabled':Model.tab === auctionTab.NotInterested}" title="В избранное" (click)="toggleFavorite()" [color]="Model.favorite ? '#FF0000' : '#CDCFD1'" class="top-button"></svg-bookmark>
+				}
+			</div>
+		</div>
+		<div class="card-body">
+			<div class="common-info">
+				<order-main-info [model]="Model.mainInfo" [orderId]="Model.orderId" [showOrderNumber]="false" [hasFiles]="Model.hasFiles"></order-main-info>
+			</div>
+			@if( Model.bidEditor ) {
+				<bid-editor (onChange)="bidChanged($event)" [model]="Model.bidEditor" [orderId]="Model.orderId"></bid-editor>
+			}
+		</div>
+		<template #paymentPopupContainer>
+		</template>
+	</div>
+}

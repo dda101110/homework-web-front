@@ -1,0 +1,70 @@
+@import "./../../shared/popup.less";
+
+.sub-menu {
+	background-color: white;
+	border-radius: 12px;
+	position: relative;
+	width: 320px;
+	margin-top: 68px;
+	.popup-shadow();
+
+	&::before {
+		height: 0;
+		width: 0;
+		border-left: 8px solid transparent;
+		border-right: 8px solid transparent;
+		border-bottom: 8px solid white;
+		content: '';
+		position: absolute;
+		top: -8px;
+		right: 24px;
+	}
+
+	.delimeter {
+		height: 1px;
+		background-color: #EBEBEB;
+		display: block;
+		margin: 0 16px;
+	}
+
+	.sub-block {
+		display: flex;
+		flex-flow: column nowrap;
+		padding: 16px 0;
+
+		.item {
+			display: flex;
+			flex-flow: row nowrap;
+			padding: 12px 24px;
+			cursor: pointer;
+			text-decoration: none;
+
+			&-image {
+				width: 24px;
+				height: 24px;
+			}
+
+			&-text {
+				font-size: 15px;
+				font-weight: 600;
+				line-height: 23px;
+				margin-left: 16px;
+				color: #6F767E;
+			}
+
+			&:hover {
+				background-color: #F4F4F4;
+
+				.item-text {
+					color: #090909;
+				}
+
+				.item-image {
+					::ng-deep svg {
+						fill: #090909;
+					}
+				}
+			}
+		}
+	}
+}

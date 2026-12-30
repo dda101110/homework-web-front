@@ -1,0 +1,240 @@
+@import "./../../shared/framework.less";
+@import "./../../shared/common.less";
+//@imagesRoot: './../../../../Content/Images/';
+@imagesRoot: './../../assets/Images/';
+
+ul.tabs {
+	margin-top: 10px;
+	margin-bottom: 8px;
+
+	@media @desktop {
+		margin-top: 10px;
+		margin-bottom: 30px;
+	}
+
+	::ng-deep .tabs {
+		&__tab {
+			border: 2px solid transparent;
+			margin-bottom: 8px;
+
+			@media @desktop {
+				margin-bottom: 0;
+			}
+
+			span {
+				text-transform: none;
+			}
+
+			&.active {
+				color: #F00;
+			}
+		}
+	}
+}
+
+.section {
+	background: #FFF;
+	border-radius: 24px;
+	margin-bottom: 15px;
+	padding: 22px;
+
+	.title {
+		font-size: 22px;
+		font-weight: bold;
+		margin-top: 5px
+	}
+
+	&.hidden {
+		display: none;
+	}
+}
+
+.top-section {
+	.text {
+		font-size: 15px;
+		white-space: pre-line
+	}
+
+	.image {
+		background-image: url('@{imagesRoot}/faq.jpg');
+		background-repeat: no-repeat;
+		width: 100%;
+		height: 320px;
+		display: block;
+		background-size: cover;
+		background-position: center;
+	}
+
+	.title {
+		margin-top: 20px;
+		margin-bottom: 20px;
+		font-size: 24px;
+	}
+}
+
+.steps-section {
+	padding-bottom: 40px;
+	counter-reset: item;
+
+	.title {
+		margin-bottom: 22px;
+	}
+
+	.sub-title {
+		font-size: 16px;
+		font-weight: bold;
+		height: 53px;
+		line-height: 56px;
+		position: relative;
+
+		&::after {
+			display: block;
+			content: '';
+			font-size: 24px;
+			width: 53px;
+			height: 53px;
+			border-radius: 100%;
+			position: absolute;
+			left: -81px;
+			top: 0;
+			background: #F4F4F4;
+			line-height: 53px;
+			text-align: center;
+			border: 2px solid #EBEBEB;
+		}
+	}
+
+	.step {
+		padding-left: 83px;
+		position: relative;
+
+		.step-text {
+			position: relative;
+			padding-bottom: 38px;
+			white-space: pre-line;
+		}
+
+		&:not(:last-child) .step-text::after {
+			display: block;
+			content: '';
+			width: 2px;
+			height: auto;
+			position: absolute;
+			left: -54px;
+			top: 0;
+			background: #F4F4F4;
+			bottom: 0;
+			margin-top: 6px;
+			margin-bottom: 6px;
+			border-left: 2px solid #EBEBEB;
+			box-sizing: border-box;
+		}
+	}
+
+	.step .sub-title::after {
+		counter-increment: item;
+		content: counter(item);
+		font-weight: bold;
+		margin-right: 5px;
+	}
+}
+
+.collapser-section {
+	.title {
+		margin-bottom: 15px;
+	}
+
+	.text-underline {
+		text-decoration: underline;
+	}
+
+	collapser {
+		margin-bottom: 16px;
+		display: block;
+
+		&:last-child {
+			margin-bottom: 0;
+		}
+
+		a {
+			color: #2F95FF;
+
+			&:hover {
+				opacity: 0.6;
+			}
+		}
+
+		::ng-deep .answer ul {
+			list-style-type: disc !important;
+			margin-left: 15px !important;
+		}
+	}
+}
+
+.question-form {
+	.title {
+		margin-bottom: 10px;
+	}
+
+	.info {
+		margin-top: 18px;
+		margin-bottom: 14px;
+	}
+
+	.label {
+		font-size: 13px;
+		font-weight: bold;
+		margin-bottom: 6px;
+
+		&.label-question {
+			margin-top: 10px;
+		}
+	}
+
+	.two-elements {
+		display: flex;
+		flex-direction: column;
+
+		@media @desktop {
+			flex-direction: row;
+		}
+
+		.left-part,
+		.right-part {
+			@media @desktop {
+				width: 50%;
+			}
+		}
+
+		.left-part {
+			@media @desktop {
+				margin-right: 10px;
+			}
+
+			.order-number {
+				height: 48px;
+			}
+		}
+	}
+
+	.text-area-style {
+		height: 96px;
+	}
+
+	custom-button {
+		margin-top: 10px;
+		display: block;
+	}
+
+	.error-messages {
+		.validation-error-base();
+	}
+
+	.message {
+		font-size: 12px;
+		line-height: 16px;
+		color: #83BE6E;
+	}
+}
+
+

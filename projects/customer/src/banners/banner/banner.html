@@ -1,0 +1,13 @@
+<div [ngStyle]="{'background-color': Model.backgroundColor}" [ngClass]="{'mobile-slider': BannerPlace == 'MobileSlider', 'infinite-slider': BannerPlace == 'InfiniteSlider'}" class="banner">
+	@if( Model.bannerTemplate==0||Model.bannerTemplate==1||Model.bannerTemplate==2 ) {
+		<image-banner [Model]="Model" [RootCss]="RootCss"></image-banner>
+	}
+	@if( Model.bannerTemplate==3 ) {
+		<text-only [Model]="Model" [RootCss]="RootCss"></text-only>
+	}
+	@if( Model.bannerTemplate==4||Model.bannerTemplate==5 ) {
+		<timer-banner [Model]="Model" [RootCss]="RootCss"></timer-banner>
+	}
+</div>
+
+

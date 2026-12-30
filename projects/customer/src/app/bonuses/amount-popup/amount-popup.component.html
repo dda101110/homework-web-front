@@ -1,0 +1,26 @@
+<popup header="Ваш счёт" [(visible)]="displayPopup">
+	<div class="amount-popup">
+		<div class="info">У вас на счёте <b>{{amount}} рублей</b></div>
+		<div class="slider-block">
+			<div class="info">
+				<div class="icon"></div>
+				<div class="text">Списать со счёта</div>
+				<div class="input">
+					<input
+						type="number"
+						[value]="value"
+						(input)="onValueChange($event)"
+						[min]="1"
+						[max]="maxAmount"
+					/>
+				</div>
+			</div>
+			<div class="slider">
+				<mat-slider [min]="1" [max]="maxAmount" step="1">
+					<input matSliderThumb [(ngModel)]="value">
+				</mat-slider>
+			</div>
+		</div>
+		<div class="accept"(click)="accept()">Списать</div>
+	</div>
+</popup>

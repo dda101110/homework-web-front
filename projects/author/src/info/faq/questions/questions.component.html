@@ -1,0 +1,14 @@
+@for( section of sections; track section; let i = $index ) {
+	<filter-content id="{{section.id}}" [isDefault]="i==0">
+		<div class="section">
+			@for( faq of section.faqs; track faq ) {
+				<collapser>
+				<div title>{{faq.question}}</div>
+				<div>
+					{{faq.answer}}
+				</div>
+			</collapser>
+		}
+	</div>
+</filter-content>
+}

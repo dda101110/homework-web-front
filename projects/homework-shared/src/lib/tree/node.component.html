@@ -1,0 +1,24 @@
+<div [class]=[node.className] class="node">
+	<div class="node-container">
+		@if( node.children.length > 0 ) {
+			<div class="arrow-cotainer" (click)='toggleChildrens()'>
+				<div class="arrow" [class.right]="!this.node.open" [class.down]="this.node.open"></div>
+			</div>
+		}
+		@if( node.hasCheckbox ) {
+			<checkbox #checkbox [(checked)]="node.checked" [checkedPartially]="node.checkedPartially" [binary]="true" (onChange)="toggleValue($event)" [disabled]="node.disabled">{{node.text}}</checkbox>
+		}
+		@if( !node.hasCheckbox ) {
+			<span (click)='toggleChildrens()'>{{node.text}}</span>
+		}
+	</div>
+	@if( this.node.wasOpen ) {
+		<div class="child-nodes-container" [class.open]='this.node.open' [class.closed]='!this.node.open' [@slideVertical]="this.node.open ? 'show' : null">
+			@for( children of node.children; track children ) {
+				<div class='child-nodes'>
+					<node [node]='children'></node>
+				</div>
+			}
+		</div>
+	}
+</div>

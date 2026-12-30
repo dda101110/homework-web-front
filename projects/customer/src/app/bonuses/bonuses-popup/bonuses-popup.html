@@ -1,0 +1,15 @@
+@if( bonusesModel ) {
+	<popup [class]="'bonuses-popup'" [header]="headerTitle" [(visible)]="displayPopup" (visibleChange)="visibleChange($event)">
+		<div class="description">
+			У вас есть <span class="bold">{{bonusesCountText}},</span>
+			общим номиналом <span class="bold">{{bonusesSum | number:'1.0-0'}} рублей.</span>
+		</div>
+		<div id="{{elementId}}">
+			@for( bonus of bonusesModel; track bonus ) {
+				<bonus-card [Model]="bonus" parentId="BonusPopup" [showAccept]="showAccept"></bonus-card>
+			}
+		</div>
+		<template #workTypePopupContainer id="work-type-popup-container">
+		</template>
+	</popup>
+}

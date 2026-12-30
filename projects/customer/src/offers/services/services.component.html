@@ -1,0 +1,24 @@
+﻿<filter-content id="services" isDefault="true">
+	<div class="section">
+		<div class="section-title">Услуги:</div>
+		<div class="services">
+			@for( service of services; track service; let i = $index ) {
+				<div class="service-container" [class.large]="i <= 3" [class.important]="service.important">
+					<div class="text-container">
+						<p class="title">{{service.title}}</p>
+						<p class="description">{{service.description}}</p>
+					</div>
+					<div class="price-container">
+						<div class="price-info">
+							<div class="price" [innerHTML]="service.price | safeHtml"></div>
+							@if( service.discountDescription ) {
+								<div class="discount-till">{{service.discountDescription}}</div>
+							}
+						</div>
+						<custom-button class="banner-button" fillContainer="true" centerTextAlignment="true" sizeClass="normal" text="Заказать" buttonColorStyle="#66A34C" (click)="onClick(service.workType)"></custom-button>
+					</div>
+				</div>
+			}
+		</div>
+	</div>
+</filter-content>

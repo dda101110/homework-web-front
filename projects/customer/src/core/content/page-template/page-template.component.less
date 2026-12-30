@@ -1,0 +1,52 @@
+@import "./../../../shared/framework.less";
+
+.content-wrapper {
+	display: flex;
+	width: 100%;
+	justify-content: center;
+
+	@media @desktop {
+		max-width: 1170px;
+	}
+
+	.desktop-left-column {
+		margin-right: 16px;
+		width: 760px;
+	}
+
+	.right-columns {
+		display: flex;
+		flex-direction: column;
+
+		&-column {
+			width: 394px;
+			background: #FFF;
+			border-radius: 16px;
+			padding: 24px;
+			height: fit-content;
+			box-sizing: border-box;
+			margin-bottom: 15px;
+
+			::ng-deep banner:last-child {
+				.banner {
+					margin-bottom: 0;
+				}
+			}
+		}
+	}
+
+	.mobile-container {
+		width: 100%;
+		padding-left: 8px;
+		padding-right: 8px;
+		box-sizing: border-box;
+
+		::ng-deep .hidden-on-mobile {
+			display: none;
+		}
+	}
+
+	[hidden] {
+		display: none;
+	}
+}

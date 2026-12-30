@@ -1,0 +1,103 @@
+<script defer src="http://hmwk3.local/customer/api/signalr-orders/hubs"></script>
+
+<div class="v-order-chat">
+	<div class="v-order-chat-header">
+		<div class="v-order-chat-header__container">
+			<div class="order-number">
+				@if( !isDesktop ) {
+					<div class="order-number__back-button" click="backToOrderInfo()" (click)="changeTab()"></div>
+				}
+				@if( !isIosMobileApp && !isDesktop ) {
+					<div class="order-number__text">Заказ №{{orderNumber}}</div>
+				}
+				@if( isDesktop ) {
+					<div class="order-number__text">Чат по заказу №{{orderNumber}}</div>
+				}
+			</div>
+			@if( !isIosMobileApp && !isDesktop && debt > 0 ) {
+				<custom-button centerTextAlignment="true" colorClass="red" sizeClass="normal" class="v-order-chat-header__pay-button" text="Оплатить" (click)="moveToOrder()"></custom-button>
+			}
+		</div>
+
+		@if( !pushEnabled ) {
+			<div class="v-order-chat-header-push">
+				<checkbox-slider class="v-order-chat-header-push__option" (click)="pushOptionToggle($event)" binary="true"></checkbox-slider>
+				<div class="v-order-chat-header-push__label">Включите пуш-уведомления</div>
+			</div>
+		}
+	</div>
+
+	<template #adjustmentsPopupContainer>
+	</template>
+
+	<div #chatWrapper class="v-order-chat-dialog" (scroll)="onScroll()">
+		<div class="v-order-chat-dialog__messages">
+			@for( message of messages ; track message; let i = $index ) {
+				<div messages class="v-order-chat-dialog__message"
+					[ngClass]="{mine : message.direction == 3, their : message.direction != 3, blockstart : i === 0 || message.direction !== messages[i - 1].direction}"
+					data-id="{{message.id}}">
+					@if( message.sender && ( i === 0 || message.sender !== messages[i - 1].sender ) ) {
+						<div
+							class="v-order-chat-dialog__message__sender">
+							Консультант {{message.sender}}
+						</div>
+					}
+					<div class="v-order-chat-dialog__message-container">
+						<multiline-text styleClass="chat-message customer-chat" [val]="message.text"></multiline-text>
+						@if( message.files.length ) {
+							<div class="message-files">
+								@for( file of message.files; track file ) {
+									<div (click)="downloadFile(file.id)" class="message-files__item">
+										{{file.name}}
+									</div>
+								}
+							</div>
+						}
+						<div class="v-order-chat-dialog__message-container-date">
+							{{message.date}}
+						</div>
+					</div>
+				</div>
+			}
+		</div>
+	</div>
+
+	@if( chatDisabled ) {
+		<div class="v-order-chat-blocked">
+			<div class="v-order-chat-blocked-content">
+				<div class="v-order-chat-blocked-content__icon">
+					<svg-info></svg-info>
+				</div>
+				<div class="v-order-chat-blocked-content__text">Мы уже завершили работу над вашим заказом. Если у вас появился вопрос нажмите кнопку "Вопрос менеджеру". Если вы хотите, чтобы мы внесли исправления в выполненую работу, нажмите "Замечание по заказу".</div>
+			</div>
+			<div class="v-order-chat-blocked-buttons">
+				<custom-button centerTextAlignment="true" [ngClass]="{'w-100':!orderDetails.showAdjustments || orderDetails.showOnlyAdjustmentsQuestion}" colorClass="white" sizeClass="custom-height full-width" (click)="showAdjustmentsPopup(true)" text="Вопрос менеджеру"></custom-button>
+				@if( orderDetails.showAdjustments && !orderDetails.showOnlyAdjustmentsQuestion ) {
+					<custom-button centerTextAlignment="true" colorClass="blue" sizeClass="custom-height full-width" (click)="showAdjustmentsPopup(false)" text="Замечания по заказу"></custom-button>
+				}
+			</div>
+		</div>
+	}
+	@if( !chatDisabled ) {
+		<form [formGroup]="sendMessageForm" class="v-order-chat-form">
+			<fileuploader #chatfiles [stateType]="1" [disabled]="chatDisabled" styleClass="chat-uploader"
+				[parentFormGroup]="sendMessageForm" multiple="true" inputId="order-chat-file-uploader"
+			maxFileSize="{{1024 * 1024 * 3}}" hideButton="true"></fileuploader>
+			<div class="v-order-chat-form__textarea" [ngClass]="{'textarea-active':messageSubmitVisible}">
+				<label class="files-attach" for="order-chat-file-uploader"></label>
+				<textarea #messagetext (keydown.enter)="messageSubmitByEnterKey()" rows="1" (input)="onMessageInput()"
+					formControlName="messagetext" required placeholder="Введите сообщение..."
+				class="message-input" spellcheck="false" autocorrect="off"></textarea>
+				@if( messageSubmitVisible ) {
+					<input #submitButton type="submit" class="message-send-button" value=""
+						inputId="order-chat-file-uploader" (submit)="sendMessage($event)" />
+				}
+			</div>
+		</form>
+	}
+</div>
+@if( isDesktop ) {
+	<div class="banner-container">
+		<infinite-slider></infinite-slider>
+	</div>
+}

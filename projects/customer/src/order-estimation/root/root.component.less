@@ -1,0 +1,53 @@
+@import "./../../shared/framework.less";
+@import "./../../shared/common.less";
+
+::ng-deep .step {
+	.title {
+		font-weight: 700;
+		font-size: 22px;
+		line-height: 28px;
+	}
+
+	::ng-deep .info-message {
+		background-image: url('@{imagesRoot}components/info.svg');
+		background-size: 22px 22px;
+		background-position: 13px center;
+		background-repeat: no-repeat;
+		font-size: 12px;
+		color: #5A9142;
+		background-color: #ECF5E9;
+		border-radius: 8px;
+		padding-left: 48px;
+		padding-top: 15px;
+		padding-bottom: 15px;
+		text-align: left;
+		line-height: 17px;
+	}
+
+	custom-button {
+		display: block;
+		margin-top: 15px;
+
+		&:hover {
+			opacity: 0.8;
+		}
+
+		.button,
+		::ng-deep .button.normal {
+			height: 48px;
+			line-height: 48px;
+			background: #2F95FF;
+			border-radius: 12px;
+			display: block;
+			padding-top: 0;
+			padding-bottom: 0;
+			width: 100%;
+			font-weight: 600;
+			font-size: 15px;
+		}
+	}
+
+	.error-message {
+		.validation-error();
+	}
+}

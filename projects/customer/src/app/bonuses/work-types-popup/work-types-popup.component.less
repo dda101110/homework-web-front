@@ -1,0 +1,84 @@
+@import "./../../../shared/common.less";
+@import "./../../../shared/framework.less";
+
+::ng-deep {
+	#work-type-popup-container .ui-dialog  {
+		margin: 0 auto;
+		position: absolute;
+		bottom: 0;
+		max-width: 500px;
+	}
+
+	#work-type-popup-container .overlay {
+		background: rgb(0 0 0 / 80%);
+		z-index: 250;
+		position: absolute;
+		bottom: 0;
+		top: unset;
+		height: 582.8px;
+		border-radius: 22px;
+
+		@media @desktop {
+			height: 584.8px;
+		}
+
+		.ui-dialog {
+			.ui-dialog-title, .ui-dialog-subtitle {
+				display: block;
+				text-align: center;
+			}
+
+			.ui-dialog-subtitle {
+				font-size: 13px;
+				font-weight: 400;
+			}
+
+			.ui-dialog-titlebar-close {
+				top: 35px;
+				position: absolute;
+				right: 15px;
+			}
+		}
+	}
+}
+
+@media @mobile {
+	::ng-deep {
+		#work-type-popup-container .overlay {
+			border-radius: 0;
+
+			.ui-dialog {
+				top: unset;
+				bottom: 0;
+				margin: 0;
+				position: fixed;
+				height: unset;
+				width: 100%;
+				border-radius: 16px 16px 0 0;
+				max-width: unset !important;
+
+				.ui-dialog-title {
+					margin-top: -10px;
+				}
+
+				.ui-dialog-titlebar-close {
+					right: 24px;
+				}
+			}
+
+			.ui-widget-header {
+				height: 73px;
+			}
+		}
+	}
+}
+
+.description {
+	font-weight: 400;
+	font-size: 13px;
+	line-height: 20px;
+
+	.bold {
+		font-weight: bold;
+	}
+}

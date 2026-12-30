@@ -1,0 +1,27 @@
+@import "./../../shared/common.less";
+@import "./../../shared/framework.less";
+
+.your-application-header {
+    position: absolute;
+    margin-left: -8px;
+    width: 100%;
+	display: flex;
+	flex-direction: row;
+	background: white;
+    padding: 16px;
+    margin-top: 16px;
+
+	.header {
+        font-size: 18px;
+        font-family: Montserrat;
+        font-weight: 700;
+    }
+
+    &__back-button {
+        width: 18px;
+        height: 15px;
+        background: url('@{imagesRoot}components/back-arrow.svg');
+        margin: 4px 19px 5px 3px;
+        cursor: pointer;
+    }
+}

@@ -1,0 +1,56 @@
+<div class="v-file-uploader-state" [ngClass]="{'chat-uploader': type == 1,'order-info-uploader': type == 2}">
+	@for( file of uploadedFiles; track file; let i = $index ) {
+		<div
+			class="file" [ngClass]="{'file-with-error': getErrors(file).length>0}"
+			[@showFileAndErrorRow]="animationInitialized.toString()"
+			(@showFileAndErrorRow.done)="animationInitialized = true">
+			@if( type != 1 ) {
+				<div>
+					<div class="file-info">
+						@if( !file.tempId ) {
+							<div class="file-preloader">
+								<svg-preloader></svg-preloader>
+							</div>
+						}
+						<div class="file-name">{{file.name}}</div>
+						@if( file.tempId ) {
+							<div class="file-size">{{getFileSize(file.size)}}</div>
+						}
+						@if( ( file.tempId || getErrors( file ).length > 0 ) ) {
+							<div class="file-remove" (click)="removeFile(i)"></div>
+						}
+					</div>
+					@if( getErrors( file ).length > 0 ) {
+						<div class="file-errors">
+							@for( error of getErrors( file ); track error ) {
+								<div class="file-error"
+									[@showFileAndErrorRow]="animationInitialized.toString()"
+									(@showFileAndErrorRow.done)="animationInitialized = true">
+									<div>{{error.message}}</div>
+								</div>
+							}
+						</div>
+					}
+				</div>
+			}
+			@if( type == 1 ) {
+				<div class="file-info">
+					<div class="file-name">{{file.name}}</div>
+					<div class="bottom-container">
+						@if( !file.tempId && getErrors( file ).length == 0 ) {
+							<div class="file-preloader">
+								<svg-preloader></svg-preloader>
+							</div>
+						}
+						@if( file.tempId || getErrors( file ).length > 0 ) {
+							<div class="file-size">{{getFileSize(file.size)}}</div>
+						}
+						@if( file.tempId || getErrors( file ).length > 0 ) {
+							<div class="file-remove" (click)="removeFile(i)"></div>
+						}
+					</div>
+				</div>
+			}
+		</div>
+	}
+</div>

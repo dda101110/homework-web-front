@@ -1,0 +1,15 @@
+<popup [header]="headerTitle" [(visible)]="displayPopup" appendTo="body">
+	<div class="adjustments-container">
+		<first-step [hidden]="stepNumber !== 1"></first-step>
+		<second-step [hidden]="stepNumber !== 2"></second-step>
+		<third-step [hidden]="stepNumber !== 3"></third-step>
+		<fourth-step [hidden]="stepNumber !== 4"></fourth-step>
+		<fifth-step [hidden]="stepNumber !== 5"></fifth-step>
+		<sixth-step [hidden]="stepNumber !== 6"></sixth-step>
+		@if( errorMessage ) {
+			<div class="error-message">
+				{{errorMessage}}
+			</div>
+		}
+	</div>
+</popup>

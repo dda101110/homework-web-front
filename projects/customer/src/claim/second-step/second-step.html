@@ -1,0 +1,16 @@
+<div class="claim-second">
+		<div class="claim-second__header">
+				Форма подачи претензии
+		</div>
+		<div class="claim-second__title">
+				Вы отметили, что <span class="claim-second__title--underline">оригинальность НЕ соответствует</span> заявленной.
+		</div>
+		<form [formGroup]="secondStepForm" (ngSubmit)="submit()" class="claim-first-form">
+				<div class="claim-second-form-block">
+						<div class="claim-second-form-block__title">
+								Прикрепите файл с отчётом об оригинальности. <span class="claim-second-form-block__title--required">(обязательно)</span>
+						</div>
+						<fileuploader #claimfiles styleClass="claim-uploader" [parentFormGroup]="secondStepForm" multiple="true" inputId="claim-file-uploader" maxFileSize="{{1024 * 1024 * 3}}"></fileuploader>
+				</div>
+		</form>
+</div>

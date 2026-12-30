@@ -1,0 +1,43 @@
+<div class="auction-filters">
+	<div class="search-section section">
+		<div class="title">Поиск заказа:</div>
+		<div class="search-container">
+			<input class="search" type="text" placeholder="Поиск заказа" (keydown.enter)="onSearchEnter()" (blur)="onSearchEnter()" [(ngModel)]="searchText" />
+			<svg-search></svg-search>
+		</div>
+	</div>
+
+	<div class="complexity-section section">
+		<div class="header">Типы работ:</div>
+		<div>
+			<dropdown-comp class="type" (onChange)="changeComplexity($event.value)" [items]="complexityOptions" [value]="complexityValueString" [styleClass]="'dropdown'">
+			</dropdown-comp>
+		</div>
+		<div class="checkbox">
+			<checkbox-slider class="check-box" [checked]="onlySpot" (click)="toggleOnlySpot()"></checkbox-slider>
+			Только заказы с взять в 1 клик
+		</div>
+	</div>
+
+	<div [hidden]="!initSubjects || initSubjects.length === 0 || hideSubjects" class="subjects-container section">
+		<div class="header">Фильтровать по:</div>
+		<div>
+			<dropdown-comp class="type" (onChange)="changeSubjectFiltering($event.value, true)" [items]="subjectFilteringOptions" [value]="subjectFilteringString" [styleClass]="'dropdown'">
+			</dropdown-comp>
+		</div>
+		<div class="header subjects-header">{{subjectsHeader}}:</div>
+		<tree [hidden]="subjectFiltering != subjectFilteringTypeEnum.byDirection" #directionTree></tree>
+		<tree [hidden]="subjectFiltering != subjectFilteringTypeEnum.byGroup" #groupTree></tree>
+		<tree [hidden]="subjectFiltering != subjectFilteringTypeEnum.bySubject" #subjectTree></tree>
+		@if( isDesktop ) {
+			<custom-button class="reset-button" [disabled]="!refreshEnabled" colorClass="white" (click)="clear()" centerTextAlignment="true" sizeClass="normal full-width" text="Сбросить фильтры"></custom-button>
+		}
+	</div>
+
+	@if( !isDesktop ) {
+		<div class="section">
+			<custom-button colorClass="red" (click)="onSubmit()" centerTextAlignment="true" sizeClass="normal full-width" text="Применить"></custom-button>
+			<custom-button class="reset-button" colorClass="white" [disabled]="!refreshEnabled" (click)="clear()" centerTextAlignment="true" sizeClass="normal full-width" text="Сбросить фильтры"></custom-button>
+		</div>
+	}
+</div>

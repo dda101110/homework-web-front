@@ -1,0 +1,29 @@
+<div class="section">
+	<div class="title">
+		Менеджер заказа
+	</div>
+	<div>
+		@if( model && model.managerModel ) {
+			<div class="info">
+				<img src="{{model.managerModel.photoSrc ?? 'assets/images/manager.png'}}" />
+				<div class="name">{{model.managerModel.fullName}}</div>
+				<a class="phone" href="tel:{{model.managerModel.phone}}">{{model.managerModel.phone}}</a>
+				@if( model.managerModel.extensionPhone ) {
+					<div class="phone-plus">доб. {{model.managerModel.extensionPhone}}</div>
+				}
+			</div>
+		}
+		<div class="link" (click)="openPopup()">Создать напоминание</div>
+		@if( model && model.reminderText ) {
+			<div class="notification">
+				<svg-reminder></svg-reminder>
+				<div>
+					{{model.reminderText}}
+				</div>
+			</div>
+		}
+	</div>
+</div>
+
+<template #popupContainer>
+</template>

@@ -1,0 +1,28 @@
+@if( !filter.isHidden( 'makemoney' ) ) {
+	<div class="partnership-info">
+		<i class="partnership-info-pic"></i>
+		<div class="partnership-info-container">
+			<div class="partnership-info-container__header">
+				Зарабатывать с Хоумворк — легко 🤑
+			</div>
+			<div class="partnership-info-container__text">
+				{{sections.mainText}}
+			</div>
+		</div>
+	</div>
+}
+
+@if( !filter.isHidden( 'questions' ) ) {
+	<div class="partnership-faq">
+		<div class="partnership-faq__header">Общие вопросы</div>
+		@for( faq of sections.faqs; track faq ) {
+			<collapser>
+			<div title>
+				{{faq.question}}
+			</div>
+			<div class="collapser-text" innerHTML="{{faq.answer}}"></div>
+		</collapser>
+	}
+</div>
+}
+

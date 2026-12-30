@@ -1,0 +1,39 @@
+@import "./../../shared/framework.less";
+
+ul.tabs {
+	margin-left: 8px;
+	margin-top: 10px;
+	margin-bottom: 8px;
+
+	@media @desktop {
+		margin-top: 56px;
+		margin-bottom: 30px;
+		margin-left: 0;
+	}
+
+	::ng-deep filter:not(:last-child) .tabs__tab {
+		margin-right: 8px;
+	}
+
+	::ng-deep .tabs__tab {
+		border: 2px solid transparent;
+		margin-bottom: 8px;
+		text-transform: none;
+
+		&:not(:last-child) {
+			margin-right: 8px;
+		}
+
+		@media @desktop {
+			margin-bottom: 0;
+		}
+
+		span {
+			text-transform: none;
+		}
+
+		&.active {
+			color: #F00;
+		}
+	}
+}

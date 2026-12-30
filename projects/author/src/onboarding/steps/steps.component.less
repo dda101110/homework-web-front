@@ -1,0 +1,35 @@
+@import "./../../shared/device.less";
+
+.steps {
+	.title {
+		font-size: 16px;
+		font-weight: bold;
+		margin-bottom: 8px;
+	}
+	
+	.row{
+		margin-bottom: 24px;
+	}
+
+	step{
+		display: block;
+
+		@media @mobile{
+			display: none;
+		}
+	}
+
+	step-mobile{
+		display: block;
+
+		@media @desktop{
+			display: none;
+		}
+	}
+
+	step:not(:last-child) {
+		::ng-deep .step {
+			margin-bottom: 8px;
+		}
+	}
+}

@@ -1,0 +1,48 @@
+<div class="container">
+	<div class="title">Выберите типы работы которые хотите выполнять:</div>
+	@if( !canEditWorktypes ) {
+		<div class="error-messages">Вам ограничено редактирование типов</div>
+	}
+	<div class="type-container">
+		<div class="checkbox first">
+			<checkbox-slider class="check-box" [checked]="hasSimpleWorkTypes" (click)="toggleHasSimpleTypes()" [disabled]="!canEditWorktypes"></checkbox-slider>
+			Простые типы (Курсовые, рефераты, контрольные и т.д.)
+		</div>
+		@if( canChooseDiplomTypes ) {
+			<div class="checkbox">
+				<checkbox-slider class="check-box" [checked]="hasDiplomWorkTypes" (click)="toggleHasMiddleTypes()" [disabled]="!canEditWorktypes"></checkbox-slider>
+				Дипломные и магистерские работы
+			</div>
+		}
+		@if( canChooseDissTypes ) {
+			<div class="checkbox">
+				<checkbox-slider class="check-box" [checked]="hasDissWorkTypes" (click)="toggleHasHardTypes()" [disabled]="!canEditWorktypes"></checkbox-slider>
+				Научные типы
+			</div>
+		}
+	</div>
+</div>
+
+<div class="container tree">
+	<div class="title">Выберите предметы, по которым Вы готовы выполнять работы:</div>
+
+	@if( canEditWorkSubjects ) {
+		<warning-message colorClass="green" message="Вы можете выбрать не больше трех направлений"></warning-message>
+	}
+
+	@if( !canEditWorkSubjects ) {
+		<div class="error-messages">Вам ограничено редактирование предметов</div>
+	}
+
+	<div class="tree-container">
+		<tree #subjectTree></tree>
+	</div>
+</div>
+
+@if( errorMessage!=null ) {
+	<div class="error-messages">{{errorMessage}}</div>
+}
+
+@if( showSubmitButton ) {
+	<custom-button colorClass="blue" type="submit" (submit)="onSubmit($event)" sizeClass="normal" text="Сохранить изменения"></custom-button>
+}

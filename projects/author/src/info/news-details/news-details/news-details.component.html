@@ -1,0 +1,10 @@
+@if( model ) {
+	<news [model]="model.newsModel" [isDetailed]="true"></news>
+}
+@if( model ) {
+	<comments
+		[newsId]="model.newsModel.id"
+		[comments]="model.comments"
+		[newsCommentDisabled]="model.newsCommentDisabled">
+	</comments>
+}

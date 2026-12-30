@@ -1,0 +1,59 @@
+<Project Sdk="Microsoft.VisualStudio.JavaScript.Sdk/0.5.45-alpha">
+  <PropertyGroup>
+    <StartupCommand>npm start</StartupCommand>
+    <JavaScriptTestFramework>Jasmine</JavaScriptTestFramework>
+    <!-- Command to run on project build -->
+    <BuildCommand>
+    </BuildCommand>
+    <!-- Command to create an optimized build of the project that's ready for publishing -->
+    <!-- <ProductionBuildCommand>npm run build</ProductionBuildCommand> -->
+    <!-- Folder where production build objects will be placed -->
+    <BuildOutputFolder>$(MSBuildProjectDirectory)\dist\Homework.Web.Front</BuildOutputFolder>
+  </PropertyGroup>
+  <ItemGroup>
+    <Folder Include="projects\author\src\app\header\" />
+    <Folder Include="projects\author\src\app\nav-links\" />
+    <Folder Include="projects\author\src\app\models\" />
+    <Folder Include="projects\author\src\app\client-errors\" />
+    <Folder Include="projects\author\src\app\services\" />
+    <Folder Include="projects\author\src\app\notifications\" />
+    <Folder Include="projects\author\src\app\root\" />
+    <Folder Include="projects\author\src\auction\auction-card\" />
+    <Folder Include="projects\author\src\auction\empty-card\" />
+    <Folder Include="projects\author\src\auction\models\" />
+    <Folder Include="projects\author\src\auction\services\" />
+    <Folder Include="projects\author\src\auction\root-container\" />
+    <Folder Include="projects\author\src\calendar\calendar-popup\" />
+    <Folder Include="projects\author\src\calendar\month\" />
+    <Folder Include="projects\author\src\calendar\day-selector\" />
+    <Folder Include="projects\author\src\components\bid-editor\" />
+    <Folder Include="projects\author\src\core\content\page-template\" />
+    <Folder Include="projects\author\src\dashboard\services\" />
+    <Folder Include="projects\author\src\dashboard\warning\" />
+    <Folder Include="projects\author\src\info\finance\" />
+    <Folder Include="projects\author\src\info\root-container\" />
+    <Folder Include="projects\author\src\svg\calendar\" />
+    <Folder Include="projects\author\src\svg\auction\" />
+    <Folder Include="projects\author\src\svg\info\" />
+    <Folder Include="projects\author\src\svg\feed\" />
+    <Folder Include="projects\author\src\svg\cash\" />
+    <Folder Include="projects\author\src\svg\feedback\" />
+    <Folder Include="projects\author\src\svg\logout\" />
+    <Folder Include="projects\author\src\svg\bid\" />
+    <Folder Include="projects\author\src\svg\hide\" />
+    <Folder Include="projects\author\src\svg\bookmark\" />
+    <Folder Include="projects\author\src\svg\order-dashboard\" />
+    <Folder Include="projects\author\src\svg\settings\" />
+    <Folder Include="projects\author\src\svg\orders-list\" />
+    <Folder Include="projects\author\src\svg\search\" />
+    <Folder Include="projects\author\src\svg\notifications\" />
+    <Folder Include="projects\author\src\test-page\left\" />
+    <Folder Include="projects\author\src\test-page\root\" />
+    <Folder Include="projects\author\src\test-page\right\" />
+    <Folder Include="projects\customer\src\app\bonus-gift-inline\" />
+    <Folder Include="projects\homework-shared\src\lib\core\desktop-notifier\" />
+    <Folder Include="projects\customer\src\orders\empty-card\" />
+    <Folder Include="projects\customer\src\shared-services\" />
+    <Folder Include="projects\homework-shared\src\lib\form-submit\" />
+  </ItemGroup>
+</Project>

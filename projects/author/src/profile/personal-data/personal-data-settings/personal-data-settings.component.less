@@ -1,0 +1,78 @@
+@import "./../../../shared/device.less";
+
+.section {
+	.title {
+		font-size: 18px;
+		font-weight: 700;
+	}
+
+	.checkbox {
+		box-sizing: border-box;
+		display: flex;
+		margin-top: 16px;
+		font-size: 16px;
+		line-height: 24px;
+
+		::ng-deep input {
+			margin: 0;
+		}
+
+		checkbox-slider {
+			margin-right: 2px;
+		}
+	}
+
+	.busy-checkbox {
+		margin-top: 23px;
+	}
+
+	.work-till {
+		display: flex;
+		margin-top: 23px;
+
+		.label {
+			display: flex;
+			justify-content: center;
+			flex-direction: column;
+			font-size: 15px;
+			color: #989FA8;
+			background-color: #F4F4F4;
+			border-top-left-radius: 12px;
+			border-bottom-left-radius: 12px;
+			border: 1px solid #EBEBEB;
+			border-right: 0;
+			width: 48px;
+			text-align: center;
+		}
+
+		.calendar {
+			width: 100%;
+
+			p-calendar ::ng-deep input {
+				height: 48px;
+				background-color: transparent;
+				border-left: none;
+				border-radius: 12px;
+				border-top-left-radius: 0;
+				border-bottom-left-radius: 0;
+				border-color: #EBEBEB;
+			}
+		}
+	}
+
+	&.busy-section {
+		margin-top: 12px;
+
+		@media @desktop {
+			margin-top: 0;
+		}
+	}
+
+	&.settings-section {
+		margin-top: 12px;
+
+		.checkbox {
+			margin-top: 25px;
+		}
+	}
+}

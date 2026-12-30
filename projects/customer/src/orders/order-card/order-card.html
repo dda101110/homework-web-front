@@ -1,0 +1,79 @@
+<div class="order-card">
+	<div class="common-info">
+		@if( !isIosMobileApp ) {
+			<p class="order-number">Заказ №{{Model.number}}</p>
+		}
+		<div class="worktype-createdat-and-messages">
+			<span class="work-type">{{Model.workTypeName}}</span>
+			<span class="created-at"><svg-calendar class="calendar"></svg-calendar>{{Model.recieveDate}}</span>
+			@if( Model.newMessagesCount>0 ) {
+				<span (click)="openChat(Model.id)" class="new-messages"><svg-chat [existsNewMessages]="true"></svg-chat> {{getMessagesCountDescription()}}</span>
+			}
+			@if( Model.newMessagesCount==0 && Model.messagesCount>0 ) {
+				<span (click)="openChat(Model.id)" class="messages"><svg-chat></svg-chat> {{Model.messagesCount}}</span>
+			}
+		</div>
+		<div class="topic-section">
+			<p class="title">Тема работы :</p>
+			<p class="topic">{{Model.topic}}</p>
+		</div>
+	</div>
+	@if( !isIosMobileApp ) {
+		<div class="payment-info">
+			<p class="order-state order-state--{{Model.state}}">{{Model.stateDescription}}</p>
+			@if( !Model.hasPrice ) {
+				<div class="no-price">Срок и стоимость работы уточняются</div>
+			}
+			@if( Model.isPaid ) {
+				<div class="paid">Ваш заказ оплачен</div>
+			}
+			@if( Model.hasPrice && !Model.isPaid ) {
+				<div class="prices">
+					@if( Model.discountPrice!=null && Model.fullDiscount==0 ) {
+						<div class="price-with-discount">
+							<span class="price">{{Model.discountPrice}} ₽</span>
+						</div>
+					}
+					@if( Model.discountPrice!=null && Model.fullDiscount!=0 ) {
+						<div class="price-with-discount customer-price">
+							<span class="price">{{Model.discountPrice}} ₽</span>
+							@if( Model.fullDiscount>0 ) {
+								<span class="discount-price">{{Model.customerPrice}} ₽</span>
+							}
+							@if( Model.fullDiscount>0 ) {
+								<span class="discount">-{{Model.fullDiscount}}%</span>
+							}
+						</div>
+					}
+					@if( !Model.isPaid && Model.paidTotal!=0 ) {
+						<div class="prepay-info">
+							@if( Model.paidTotal!=0 ) {
+								<p>Внесена предоплата: {{Model.paidTotal}} ₽</p>
+							}
+							@if( Model.paidTotal>0 ) {
+								<p>Остаток: {{Model.debt}} ₽</p>
+							}
+						</div>
+					}
+					@if( Model.payTill!=null ) {
+						<p class="pay-till">{{Model.payTill}}</p>
+					}
+				</div>
+			}
+			<div class="buttons">
+				@if( Model.hasPrice && !Model.isPaid ) {
+					<custom-button (click)="openOrder(Model.id)" fillContainer="true" centerTextAlignment="true" colorClass="red" sizeClass="big" text="Оплатить {{getCurrentPaymentAmount()}} ₽"></custom-button>
+				}
+				<custom-button (click)="openChat(Model.id)" textAfter="{{Model.newMessagesCount>0 ?Model.newMessagesCount : ''}}" class="chat-with-manager" fillContainer="true" centerTextAlignment="true" colorClass="white" sizeClass="big" text="Чат с менеджером"></custom-button>
+				<custom-button (click)="openOrder(Model.id)" fillContainer="true" centerTextAlignment="true" sizeClass="big" colorClass="white" text="Перейти в заказ"></custom-button>
+			</div>
+		</div>
+	}
+
+	@if( isIosMobileApp ) {
+		<div class="buttons">
+			<custom-button (click)="openChat(Model.id)" textAfter="{{Model.newMessagesCount>0 ?Model.newMessagesCount : ''}}" class="chat-with-manager" fillContainer="true" centerTextAlignment="true" colorClass="white" sizeClass="big" text="Чат с менеджером"></custom-button>
+			<custom-button (click)="openOrder(Model.id)" fillContainer="true" centerTextAlignment="true" sizeClass="big" colorClass="white" text="Перейти"></custom-button>
+		</div>
+	}
+</div>

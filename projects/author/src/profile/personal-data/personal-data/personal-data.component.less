@@ -1,0 +1,286 @@
+@import "./../../../shared/image-path.less";
+@import "./../../../shared/device.less";
+@import "./../../../shared/validation-error.less";
+
+.section {
+	border-top-left-radius: 0;
+	border-top-right-radius: 0;
+
+	&-header {
+		border-top-left-radius: 24px;
+		border-top-right-radius: 24px;
+		background-color: white;
+		padding: 24px;
+		border-bottom: 1px solid #F4F4F4;
+
+		.error-messages {
+			.validation-error-base();
+
+			margin-top: 15px;
+		}
+
+		.avatar-container {
+			display: flex;
+
+			.icon {
+				width: 80px;
+				min-width: 80px;
+				height: 80px;
+				border-radius: 100%;
+				background-color: lightgrey;
+				margin-right: 15px;
+				position: relative;
+				background-image: url('../@{imagesRoot}profile/default-icon.jpg');
+
+				.download-input {
+					width: 100%;
+					height: 100%;
+					border-radius: 100%;
+					opacity: 0;
+					cursor: pointer;
+					position: absolute;
+
+					&::file-selector-button {
+						cursor: pointer;
+					}
+				}
+			}
+
+			.avatar-img {
+				width: 100%;
+				height: 100%;
+				border-radius: 100%;
+				pointer-events: none;
+			}
+
+			.name {
+				font-size: 16px;
+				font-weight: 600;
+			}
+
+			.border-button {
+				margin-top: 13px;
+				font-size: 13px;
+				color: #090909;
+				font-weight: bold;
+				background-image: url('../@{imagesRoot}/key.svg');
+				background-repeat: no-repeat;
+				background-position: 13px center;
+				padding-left: 45px;
+
+				&:hover {
+					opacity: 0.7;
+				}
+			}
+
+			.avatar-text {
+				display: flex;
+				justify-content: center;
+				flex-direction: column;
+				position: relative;
+
+				.link {
+					font-size: 15px;
+					font-weight: 600;
+					color: #2F95FF;
+					line-height: 30px;
+
+					.download-input {
+						opacity: 0;
+						width: 100%;
+						height: 100%;
+						position: absolute;
+
+						&::file-selector-button {
+							cursor: pointer;
+						}
+					}
+				}
+
+				.promt {
+					font-size: 12px;
+					color: #6F767E;
+				}
+			}
+		}
+	}
+
+	.info-form {
+		.info-block {
+			display: flex;
+			flex-wrap: wrap;
+
+			.cell {
+				min-width: 50%;
+				width: 100%;
+
+				@media @desktop {
+					max-width: 50%;
+				}
+
+				box-sizing: border-box;
+				display: inline-block;
+				margin-top: 12px;
+
+				&:nth-child(1),
+				&:nth-child(2) {
+					margin-top: 0;
+				}
+
+				@media @desktop {
+					&:nth-child(2n+1) {
+						padding-right: 8px;
+					}
+
+					&:nth-child(2n) {
+						padding-left: 8px;
+					}
+				}
+
+				.label {
+					font-weight: 600;
+					font-size: 13px;
+					margin-top: 20px;
+					margin-bottom: 4px;
+
+					&.first {
+						@media @desktop {
+							margin-top: 0;
+						}
+					}
+				}
+
+				.value {
+					height: 48px;
+					line-height: 48px;
+					font-size: 15px;
+					margin-top: 19px;
+
+					.telegram-button {
+						::ng-deep button {
+							border-color: #BDDEFF;
+							border-radius: 16px;
+							color: #2F95FF;
+							font-size: 13px;
+
+							.text {
+								&::before {
+									left: -27px;
+								}
+							}
+						}
+					}
+				}
+			}
+
+			.phone-container {
+				position: relative;
+
+				.button-container {
+					display: flex;
+					position: absolute;
+					top: 9px;
+					right: 0;
+
+					.save-button {
+						border-radius: 12px;
+						background-color: #2F95FF;
+						color: white;
+						display: inline-block;
+						height: 30px;
+						margin-right: 5px;
+
+						::ng-deep button {
+							padding: 5px;
+							height: 30px;
+						}
+					}
+
+					.delete-button-container {
+						position: relative;
+						display: inline-block;
+						height: 30px;
+						width: 30px;
+
+						.delete-button {
+							position: absolute;
+							top: 0;
+							bottom: 0;
+							margin: auto;
+							display: inline-block;
+							background-image: url('../@{imagesRoot}/union.svg');
+							background-repeat: no-repeat;
+							background-position: center;
+							width: 22px;
+							height: 22px;
+							border-radius: 100%;
+							background-color: white;
+							cursor: pointer;
+
+							&:hover {
+								opacity: 0.5;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		.label-required {
+			color: red;
+		}
+	}
+
+	.line {
+		background-color: #F4F4F4;
+		width: 100%;
+		height: 1px;
+		margin-top: 30px;
+		margin-bottom: 15px;
+	}
+
+	.add-new-phone {
+		height: 30px;
+		line-height: 30px;
+		border: 2px solid #BDDEFF;
+		padding-right: 14px;
+		font-size: 13px;
+		font-weight: 600;
+		color: #2F95FF;
+		border-radius: 16px;
+		text-decoration: none;
+		display: inline-block;
+		margin-top: 33px;
+		position: relative;
+		padding-left: 30px;
+		cursor: pointer;
+
+		&:hover {
+			opacity: 0.5;
+		}
+
+		.cross {
+			position: absolute;
+			height: 19px;
+			width: 12px;
+			top: 0;
+			bottom: 2px;
+			margin: auto;
+			left: 15px;
+
+			&::before, &::after {
+				content: '';
+				height: 12px;
+				width: 2px;
+				background-color: #2F95FF;
+				display: inline-block;
+				margin-bottom: 3px;
+			}
+
+			&::after {
+				transform: rotate(90deg);
+				margin-left: -2px;
+			}
+		}
+	}
+}

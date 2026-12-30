@@ -1,0 +1,143 @@
+@import "./../../../shared/device.less";
+
+.section {
+	margin-top: 15px;
+
+	warning-message {
+		::ng-deep div.warning-message {
+			margin-top: 16px;
+		}
+	}
+
+	@media @desktop {
+		margin-top: 0;
+	}
+
+	.title {
+		font-size: 18px;
+		font-weight: 700;
+	}
+
+	.results-container {
+		.files {
+			width: 100%;
+
+			.file-item {
+				display: flex;
+				flex-direction: row;
+				padding: 16px;
+				margin-top: 16px;
+				position: relative;
+				border: 2px solid #EBEBEB;
+				border-radius: 8px;
+
+				.main {
+					display: flex;
+					flex-flow: row nowrap;
+					overflow: hidden;
+
+					.icon {
+						background-repeat: no-repeat;
+						width: 46px;
+						height: 60px;
+						flex-shrink: 0;
+					}
+
+					.icon.approved {
+						background-image: url('./../../../assets/Images/approved_doc.svg');
+					}
+
+					.icon.declined {
+						background-image: url('./../../../assets/Images/declined_doc.svg');
+					}
+
+					.icon.scaning {
+						background-image: url('./../../../assets/Images/scaning_doc.svg');
+					}
+
+					.text {
+						display: flex;
+						flex-direction: column;
+						font-family: Inter;
+						line-height: 16px;
+						padding-left: 16px;
+						padding-right: 16px;
+						overflow: hidden;
+
+						.name {
+							color: #2F95FF;
+							font-size: 13px;
+							font-weight: 600;
+							overflow: hidden;
+							text-overflow: ellipsis;
+						}
+
+						.size {
+							padding-top: 8px;
+							padding-bottom: 8px;
+							color: #6F767E;
+							font-size: 12px;
+							font-weight: 400;
+							display: flex;
+
+							.circle {
+								width: 8px;
+								height: 8px;
+								border-radius: 50%;
+								margin: 3px 8px;
+							}
+
+							.circle.approved {
+								background-color: #83BE6E;
+							}
+		
+							.circle.declined {
+								background-color: #F00;
+							}
+		
+							.circle.scaning {
+								background-color: #FFB93A;
+							}
+						}
+
+						.decline-reason {
+							color: red;
+							font-size: 12px;
+							font-weight: 400;
+						}
+					}
+				}
+
+				.delete {
+					background-image: url('./../../../assets/Images/delete.svg');
+					background-repeat: no-repeat;
+					width: 24px;
+					height: 24px;
+					right: 16px;
+					cursor: pointer;
+					position: absolute;
+				}
+			}
+		}
+	}
+
+	.files-attach {
+		color: #090909;
+		font-weight: 600;
+		font-size: 13px;
+		line-height: 24px;
+		padding: 8px 16px;
+		border: 2px solid #EBEBEB;
+		display: flex;
+		margin-top: 16px;
+		border-radius: 8px;
+		cursor: pointer;
+		width: fit-content;
+
+		.plus {
+			font-size: 24px;
+			margin-right: 8px;
+			line-height: 24px;
+		}
+	}
+}

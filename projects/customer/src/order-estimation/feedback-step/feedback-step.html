@@ -1,0 +1,18 @@
+<div class="step">
+	<form class="v-first-step" [formGroup]="form">
+		<div class="title">
+			Оставьте отзыв
+		</div>
+		<div class="info-message">
+			Развернутый отзыв позволит сделать наш сервис лучше, или порадует сотрудников, которые работали
+			над вашим заказом
+		</div>
+		<textarea class="text-input-style text-area-style" formControlName="feedback" placeholder="*необязательно"></textarea>
+		<custom-button type="submit" text="Продолжить" (submit)="onSubmit($event)"></custom-button>
+		@if( errorMessage ) {
+			<div class="error-message">
+				{{errorMessage}}
+			</div>
+		}
+	</form>
+</div>

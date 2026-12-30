@@ -1,0 +1,25 @@
+<div class="w-notifications">
+	@for( item of notifications; track item; let i = $index ) {
+		<div class="container" [@inOutAnimation]="'in'">
+			<div class="item">
+				<div class="item-title">
+					<div class="notification-type">{{getGroupName(item.type)}}</div>
+					<div class="notification-date">{{item.date}}</div>
+				</div>
+				<div class="item-text">
+					<dashboard-content [eventContent]="item.content" [numericParams]="item.numericParams" [type]="item.typeEnum"></dashboard-content>
+					<checkbox class="is-read" [checked]="item.isRead" [checkedPartially]="false" [binary]="true" (onChange)="setIsRead(i)" [disabled]="item.isRead"></checkbox>
+				</div>
+			</div>
+			@if( i < notifications.length - 1 ) {
+				<div class="delimeter"></div>
+			}
+		</div>
+	}
+	@if( !notifications || notifications.length === 0 ) {
+		<div class="empty">
+			Нет новых уведомлений
+		</div>
+	}
+	<div class="all-button" (click)="hide()">Смотреть все</div>
+</div>

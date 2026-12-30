@@ -1,0 +1,48 @@
+<popup [header]="headerTitle" [(visible)]="displayPopup" appendTo="body">
+
+	<form [formGroup]="editOrderForm" class="v-edit-order-form">
+
+		<div class="sub-title">{{subTitle}} @if( isSubtitleRequired ) {
+			<span class="label-required">*</span>
+		}</div>
+
+		@if( model.topic != null ) {
+			<div class="v-edit-order-form__row">
+				<textarea autosize minRows="1" formControlName="topic" class="topic-field"></textarea>
+			</div>
+		}
+
+		@if( model.date != null ) {
+			<div class="v-edit-order-form__row">
+				<p-calendar [minDate]="minDate" [readonlyInput]="true" formControlName="date" styleClass="" dateFormat="dd.mm.yy"></p-calendar>
+			</div>
+		}
+
+		@if( model.requirements != null ) {
+			<div class="v-edit-order-form__row">
+				<textarea #requirements autosize minRows="3" formControlName="requirements" class="requirements-field"></textarea>
+			</div>
+		}
+
+		@if( field == promocodeTypeId ) {
+			<div class="v-edit-order-form__row">
+				<input type="text" formControlName="promocode" />
+			</div>
+		}
+
+		@if( model.subject != null ) {
+			<div class="v-edit-order-form__row">
+				<input #subject id="subject" type="text" textInputFormStyle formControlName="subject" required placeholder="Укажите предмет, например, история" />
+				<autocomplete inputId="subject" (autoComplete)="autoComplete($event)"></autocomplete>
+			</div>
+		}
+
+		@if( errorMessage != null ) {
+			<div class="v-edit-order-form__row">
+				<div class="error-message">{{errorMessage}}</div>
+			</div>
+		}
+
+		<custom-button type="submit" (submit)="submit($event)" class="v-edit-order-form__row submit-button" colorClass="red" text="Сохранить"></custom-button>
+	</form>
+</popup>

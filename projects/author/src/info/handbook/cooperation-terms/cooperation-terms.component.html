@@ -1,0 +1,23 @@
+<filter-content id="cooperation-terms">
+	<div class="section">
+		@if( this.model.authorRuleText !== undefined ) {
+			<div [innerHTML]="this.model.authorRuleText | safeHtml">
+			</div>
+		}
+
+		@if( this.model.hasAuthorRulesFile ) {
+			<div class="document-file">
+				<div class="filename">Условия сотрудничества</div>
+				<div class="download">
+					<div (click)="downloadDoc()" class="download-button">Скачать</div>
+					<span class="file-size">{{model.authorRulesSize}} КБ</span>
+				</div>
+			</div>
+		}
+
+		<disappearing-message type="success" [(message)]="successMessage"></disappearing-message>
+		@if( this.model.authorRuleText !== undefined && !this.model.rulesAccepted ) {
+			<custom-button type="submit" sizeClass="big" colorClass="red" (submit)="onAcceptSubmit($event)" text="Я принимаю условия сотрудничества"></custom-button>
+		}
+	</div>
+</filter-content>

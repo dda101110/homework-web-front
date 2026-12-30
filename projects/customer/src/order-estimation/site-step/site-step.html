@@ -1,0 +1,9 @@
+<div class="step">
+	<div class="title">Оцените удобство пользованием сайтом?</div>
+
+	<custom-button type="submit" multiSubmitFor="site" text="Неудобно" (submit)="onSubmit($event,1)"></custom-button>
+	<custom-button type="submit" multiSubmitFor="site" text="Терпимо" (submit)="onSubmit($event,2)"></custom-button>
+	<custom-button type="submit" multiSubmitFor="site" text="Удобно, но есть недостатки" (submit)="onSubmit($event,3)"></custom-button>
+	<custom-button type="submit" multiSubmitFor="site" text="Вполне удобно" (submit)="onSubmit($event,4)"></custom-button>
+	<custom-button type="submit" multiSubmitFor="site" text="Очень удобно" (submit)="onSubmit($event,5)"></custom-button>	
+</div>

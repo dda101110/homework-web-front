@@ -1,0 +1,21 @@
+<div class="v-claim-warning">
+	<div class="left-column">
+		<div class="left-column__header">
+			Это форма для подачи претензии
+		</div>
+		<div class="left-column__text">
+			Если вы хотите внести бесплатные исправление нажмите на кнопку ниже
+		</div>
+		<a class="left-column__link" href="orders/{{orderId}}?adjustmentsPopup=true">Проблемы с заказом?</a>
+	</div>
+	<div class="right-column">
+		<div class="right-column__pic">
+			@if( isFirstStep ) {
+				<div class="warning-sign"></div>
+			}
+			@if( !isFirstStep ) {
+				<svg-fire></svg-fire>
+			}
+		</div>
+	</div>
+</div>

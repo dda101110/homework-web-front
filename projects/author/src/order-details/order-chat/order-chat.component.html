@@ -1,0 +1,107 @@
+<popup [(visible)]="displayPopup" styleClass="chat-popup" [appendTo]="'chat-messagepopup-container'" class="popup" minWidth="627" (visibleChange)="visibleChange($event)">
+	<div class="v-order-chat">
+		<div class="header">
+			<div class="order-number">
+				@if( !isDesktop ) {
+					<div class="back-button" (click)="closePopup()"></div>
+				}
+				@if( !isDesktop ) {
+					<div class="text">Заказ № {{orderNumber}}</div>
+				}
+				@if( isDesktop ) {
+					<div class="text">Чат по заказу № {{orderNumber}}</div>
+				}
+			</div>
+			<a class="order-topic" href="orders/{{orderDetails?.id}}">{{orderDetails?.mainInfo.topic}}</a>
+			@for( deadline of orderDetails?.mainInfo.deadlines; track deadline ) {
+				<div class="order-duration">
+					<div>
+						{{deadline.header}} <span class="advice">{{deadline.adviceText}}</span>
+					</div>
+				</div>
+			}
+			@if( !pushEnabled ) {
+				<div class="push">
+					<checkbox-slider class="option" (click)="pushOptionToggle($event)" binary="true"></checkbox-slider>
+					<div class="label">Включите пуш-уведомления</div>
+				</div>
+			}
+		</div>
+
+		<div #chatWrapper class="dialog" (scroll)="onScroll()">
+			<div class="messages">
+				@for( message of messages ; track message; let i = $index ) {
+					<div messages class="autor-order-message"
+						[ngClass]="{mine : message.direction == 2, their : message.direction == 1, blockstart : i === 0 || message.direction !== messages[i - 1].direction}"
+						data-id="{{message.id}}">
+						<div class="container">
+							@if( message.sender && ( i === 0 || message.sender !== messages[i - 1].sender ) ) {
+								<div
+									class="sender">
+									Консультант {{message.sender}}
+								</div>
+							}
+							@if( !message.sender ) {
+								<div class="sender">
+									@if( ( i === 0 || message.sender !== messages[i - 1].sender ) ) {
+										<span class="you">Вы</span>
+										}<span class="is-read">({{message.isRead ? 'прочитано' : 'отправлено'}})</span>
+									</div>
+								}
+								<multiline-text styleClass="chat-message author-chat" [val]="message.text"></multiline-text>
+								@if( message.docFiles?.length || message.imageFiles?.length ) {
+									<div class="files">
+										@for( file of message.docFiles; track file ) {
+											<div (click)="showPreview( file , message )" class="item">
+												<div class="name">{{file.name}}</div>
+												<div class="size">{{file.size}}</div>
+											</div>
+										}
+										@if( message.imageFiles?.length ) {
+											<div class="image-container">
+												@for( file of message.imageFiles; track file; let i = $index ) {
+													@if( message.isImageVisible( i ) ) {
+														<div class="image-cell">
+															<img class="item" (click)="showPreview( file , message, i )" src="api/images/{{file.id}}/chat-image-preview" />
+															@if( message.showOtherNumber( i ) ) {
+																<div class="number">+ {{message.imageFiles.length - message.visibleImageMaxCount}}</div>
+															}
+														</div>
+													}
+												}
+											</div>
+										}
+									</div>
+								}
+								<div class="date">
+									{{message.date}}
+								</div>
+							</div>
+						</div>
+					}
+				</div>
+			</div>
+
+			<form [formGroup]="sendMessageForm" class="form">
+				<fileuploader #chatfiles [stateType]="2" styleClass="chat-uploader"
+					[parentFormGroup]="sendMessageForm" multiple="true" inputId="author-chat-file-uploader"
+				maxFileSize="{{1024 * 1024 * 10}}" hideButton="true"></fileuploader>
+				<div class="textarea" [ngClass]="{'textarea-active':messageSubmitVisible}">
+					@if( !orderDetails?.bidEditor ) {
+						<label class="files-attach" for="author-chat-file-uploader"></label>
+					}
+					<textarea #messagetext (keydown.enter)="messageSubmitByEnterKey()" rows="1" (input)="onMessageInput()"
+						formControlName="messagetext" required placeholder="Введите сообщение..."
+					class="message-input" spellcheck="false" autocorrect="off"></textarea>
+					@if( messageSubmitVisible ) {
+						<input #submitButton type="submit" class="message-send-button" value=""
+							inputId="author-chat-file-uploader" (submit)="sendMessage($event)" />
+					}
+				</div>
+				<disappearing-message type="fail" [(message)]="errorMessage"></disappearing-message>
+			</form>
+		</div>
+	</popup>
+	<template #popupContainer>
+	</template>
+

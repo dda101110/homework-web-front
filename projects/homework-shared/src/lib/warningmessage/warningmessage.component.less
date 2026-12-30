@@ -1,0 +1,71 @@
+.warning-message {
+	display: flex;
+	flex-direction: row;
+	border-radius: 8px;
+	padding: 12px;
+
+	&--red {
+		background-color: #FFE7E6;
+
+		.warning-message__icon svg path {
+			fill: #F00;
+		}
+
+		.warning-message__text {
+			color: #F00;
+		}
+	}
+
+	&--green {
+		background-color: #ECF5E9;
+
+		.warning-message__icon svg path {
+			fill: #5A9142;
+		}
+
+		.warning-message__text {
+			color: #5A9142;
+		}
+	}
+
+	&--blue {
+		background-color: #E3F2FF;
+
+		.warning-message__icon svg path {
+			fill: #2F95FF;
+		}
+
+		.warning-message__text {
+			color: #2F95FF;
+		}
+	}
+
+	&--yellow {
+		background: #FEF6E3;
+
+		.warning-message__icon svg path {
+			fill: #F99119;
+		}
+
+		.warning-message__text {
+			color: #F99119;
+		}
+	}
+
+	&__icon {
+		margin-top: auto;
+		margin-bottom: auto;
+		height: 20px;
+
+		svg {
+			width: 20px;
+			height: 20px;
+		}
+	}
+
+	&__text {
+		font-size: 12px;
+		margin-left: 13px;
+		line-height: 130%;
+	}
+}

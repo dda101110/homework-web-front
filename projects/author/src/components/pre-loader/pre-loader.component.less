@@ -1,0 +1,28 @@
+.circle {
+	width: 48px;
+	height: 48px;
+	border-radius: 50%;
+	position: relative;
+	background: conic-gradient(rgba(255 0 0 / 100%) 0%, rgba(255 0 0 / 0%) 100%);
+	animation: spin 1s linear infinite;
+	margin: auto;
+    margin-bottom: 20px;
+
+	.inner {
+		width: 40px;
+		height: 40px;
+		border-radius: 50%;
+		transform: translate(10%, 10%);
+		background: #F4F4F4;
+	}
+}
+
+@keyframes spin {
+	0% {
+		transform: rotate(0deg);
+	}
+
+	100% {
+		transform: rotate(360deg);
+	}
+}

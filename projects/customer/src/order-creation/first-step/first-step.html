@@ -1,0 +1,86 @@
+<form class="v-first-step" [formGroup]="form">
+
+	<div class="title">{{title}}</div>
+	@if( !isIosMobileApp ) {
+		<div class="sub-title">Чтобы мы могли оценить его</div>
+	}
+
+	@if( !isDesktop && !!mobileAlertText ) {
+		<div class="alert">
+			<svg-info></svg-info><span class="alert-text">{{mobileAlertText}}</span>
+		</div>
+	}
+
+	@if( needShowPhoneBlock ) {
+		<div>
+			<div class="warning-message">
+				<svg-phone class="social-link" color="currentcolor"></svg-phone>
+				Укажите номер телефона и получите дополнительную скидку 5%!
+			</div>
+			<ai-blocked></ai-blocked>
+			<div class="label">
+				Номер телефона
+			</div>
+			<p-phone-country #phone formControlName="phone" inputId="phone" [classList]="['md']" [required]="false" [parentForm]="form"></p-phone-country>
+		</div>
+	}
+	
+	@if( canEdit)
+	{
+		@if( !isIosMobileApp ) {
+			<div class="label">Укажите тип работы: <span class="label-required">*</span></div>
+		}
+
+		@if( !isIosMobileApp ) {
+			<dropdown-comp formControlName="workType" [items]="options"
+				inputId="6"
+				[value]="workTypeValue"
+			[styleClass]="'dropdown'" [isFormStyle]="false" (onChange)="updateWorkTypeValue($event)"></dropdown-comp>
+		}
+		@if( workTypeValue == '47' ) {
+			<div class="date-time-container">
+				<div class="column1">
+					<div class="label">Укажите дату: <span class="label-required">*</span></div>
+					<p-calendar formControlName="examDate" styleClass="" dateFormat="dd.mm.yy" placeholder="ДД.ММ.ГГГГ" utc="true"></p-calendar>
+				</div>
+				<div class="column2">
+					<div class="label">Укажите время: <span class="label-required">*</span></div>
+					<dropdown-comp formControlName="examTime" [items]="timeOptions"
+					[styleClass]="'dropdown'" [isFormStyle]="false"></dropdown-comp>
+				</div>
+			</div>
+		}
+		<div class="label">Укажите предмет: <span class="label-required">*</span></div>
+		<input #subject id="subject" type="text" textInputFormStyle formControlName="subject" required placeholder="Укажите предмет, например, история" />
+		<autocomplete inputId="subject" (autoComplete)="autoComplete($event)"></autocomplete>
+
+		<div class="label">Тема или название работы: <span class="label-required">*</span></div>
+		<input type="text" textInputFormStyle formControlName="topic" required placeholder="Укажите тему или название работы" />
+
+		<div class="label">Описание задания: <span class="label-subtitle">(если имеется)</span></div>
+		<textarea class="text-input-style text-area-style" formControlName="description" placeholder="Опишите подробно, что необходимо сделать"></textarea>
+
+		<fileuploader #files title="Файлы с заданием:" subTitle="(если имеется)" [parentFormGroup]="form" multiple="true" maxFileSize="{{1024 * 1024 * 3}}"></fileuploader>
+
+		@if( !isIosMobileApp ) {
+			<div class="control-container overflow-hidden" [ngClass]="{'open': showPromocode == true,'closed': showPromocode == false }">
+				<div class="label-check">
+					<svg-promocode class="image"></svg-promocode>
+					<div class="promo-label">
+						Есть промокод?
+					</div>
+					<checkbox-slider class="check-box" [(checked)]="showPromocode" (click)="telegramChanged($event)"></checkbox-slider>
+				</div>
+				<div class="value">
+					<input type="text" class="promocode" textInputFormStyle formControlName="promocode" placeholder="Укажите промокод" />
+				</div>
+			</div>
+		}
+	}
+
+	@if( errorMessage!=null ) {
+		<div class="error-messages">{{errorMessage}}</div>
+	}
+
+	<custom-button type="submit" colorClass="red" sizeClass="big" text="Продолжить" [disabled]="!form.valid || workTypeValue == illegalWorkTypeOption.toString()" (submit)="onSubmit($event)" [form]="form"></custom-button>
+</form>

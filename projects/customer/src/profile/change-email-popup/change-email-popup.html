@@ -1,0 +1,21 @@
+<popup header="{{title}}" [(visible)]="displayPopup" appendTo="body">
+	<div class="container">
+		<form [formGroup]="form">
+			@if( confirmEmailInfo.infoText != null ) {
+				<div class="alert" [class.success]="success" [class.fail]="!success">
+					<svg-info></svg-info>
+					<div class="alert-text" innerHTML="{{confirmEmailInfo.infoText}}">
+					</div>
+				</div>
+			}
+
+			@if( confirmEmailInfo.text != null ) {
+				<div class="text">
+					{{confirmEmailInfo.text}}
+				</div>
+			}
+
+			<custom-button type="submit" (submit)="onSubmit($event)" colorClass="red" sizeClass="big" text="{{buttonText}}" [disabled]="!form.valid"></custom-button>
+		</form>
+	</div>
+</popup>

@@ -1,0 +1,114 @@
+.section {
+	max-width: 500px;
+	margin-left: auto;
+	margin-right: auto;
+	padding-left: 0;
+	padding-right: 0;
+	padding-top: 0;
+
+	.title {
+		color: #090909;
+		display: flex;
+		border-bottom: 1px solid #F4F4F4;
+		height: 75px;
+		line-height: 75px;
+		padding-left: 24px;
+		box-sizing: border-box;
+		font-family: Montserrat;
+		font-size: 18px;
+		font-weight: 700;
+
+		.title-text {
+			margin: 8px 0 25px 25px;
+		}
+	}
+
+	.line {
+		display: block;
+		background-color: #F4F4F4;
+		height: 2px;
+		margin-bottom: 24px;
+		margin-left: 24px;
+		margin-right: 24px;
+	}
+
+	.content {
+		padding-left: 24px;
+		padding-right: 24px;
+
+		warning-message {
+			::ng-deep div {
+				line-height: 16px;
+			}
+		}
+
+		.label {
+			font-weight: bold;
+			font-size: 13px;
+			margin-top: 36px;
+			margin-bottom: 13px;
+
+			.required {
+				color: red;
+			}
+		}
+
+		.link {
+			text-decoration: underline;
+			display: inline;
+		}
+
+		.rules {
+			padding: 16px;
+			border-radius: 16px;
+			background-color: #F4F4F4;
+			margin-bottom: 32px;
+
+			&.invalid {
+				background-color: #FFE7E6;
+			}
+
+			.rule {
+				display: flex;
+
+				checkbox {
+					margin-bottom: 8px;
+					display: block;
+
+					&:last-child {
+						margin-bottom: 0;
+					}
+				}
+
+				a,
+				.checkbox-text {
+					font-size: 13px;
+					line-height: 21px;
+				}
+
+				a {
+					color: #090909;
+				}
+			}
+		}
+
+		disappearing-message {
+			margin-bottom: 10px;
+			display: block;
+		}
+
+		custom-button {
+			::ng-deep button {
+				height: 50px;
+				padding-left: 23px;
+				padding-right: 23px;
+				border-radius: 12px;
+
+				.text {
+					font-weight: 600;
+					font-size: 16px;
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,506 @@
+@import "./../../shared/device.less";
+@import './../../shared/image-path.less';
+
+collapser {
+	margin-top: 17px;
+
+	::ng-deep .collapser {
+		border: 2px solid #F4F4F4;
+
+		.header {
+			min-height: 50px !important;
+			box-sizing: border-box;
+		}
+	}
+
+	::ng-deep .button-container {
+		display: none;
+	}
+
+	::ng-deep [title] {
+		color: #2F95FF;
+		font-size: 15px;
+
+		.arrow {
+			position: absolute;
+			width: 13px;
+			height: 18px;
+			margin-left: 8px;
+			display: inline-block;
+			transform: rotate(90deg);
+			@blueColor: #2F95FF;
+
+			&::before {
+				content: '';
+				display: block;
+				border-bottom: 1px solid @blueColor;
+				position: absolute;
+				right: 0;
+				width: 11px;
+				bottom: 8px;
+				margin: auto;
+			}
+
+			&::after {
+				content: '';
+				display: block;
+				border-bottom: 1px solid @blueColor;
+				border-right: 1px solid @blueColor;
+				position: absolute;
+				top: 6px;
+				right: 4px;
+				width: 6px;
+				height: 6px;
+				transform: rotate(135deg);
+				bottom: 0;
+			}
+		}
+	}
+
+	::ng-deep .collapser.hidden {
+		.arrow {
+			transform: rotate(-90deg);
+			margin-left: 6px;
+		}
+	}
+
+	::ng-deep {
+		line-height: 24px;
+	}
+}
+
+.order-card {
+	display: flex;
+	flex-direction: column;
+
+	@media @desktop {
+		flex-direction: row;
+		justify-content: space-between;
+	}
+
+
+
+	.common-info {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+
+		order-main-info ::ng-deep {
+			.order-number {
+				color: #6F767E;
+				font-size: 13px;
+			}
+
+			.requirements {
+				margin-top: 12px;
+			}
+
+			.deadlines {
+				margin-top: 13px;
+				margin-bottom: 6px;
+			}
+		}
+
+		collapser ::ng-deep .requirements-content {
+			word-break: break-word;
+			white-space: pre-wrap;
+		}
+
+		.file {
+			font-size: 13px;
+			display: flex;
+			align-items: center;
+			margin-bottom: 10px;
+
+			.file-name {
+				cursor: pointer;
+
+				&:hover {
+					text-decoration: underline;
+				}
+			}
+
+			.file-info {
+				width: 100%;
+			}
+
+			.type {
+				color: #6F767E;
+				font-size: 12px;
+			}
+
+			.originality {
+				font-size: 13px;
+				color: red;
+				text-decoration: underline;
+				font-weight: 600;
+
+				&:hover {
+					cursor: pointer;
+				}
+			}
+
+			.time {
+				line-height: 12px;
+				font-size: 10px;
+				color: #090909;
+				width: 46px;
+				text-align: center;
+			}
+
+			&.author-file {
+				align-items: flex-start;
+			}
+
+			&:last-child {
+				margin-bottom: 0;
+			}
+
+			.icon {
+				content: '';
+				background-image: url('@{imagesRoot}order/doc.svg');
+				display: inline-block;
+				width: 46px;
+				min-width: 46px;
+				height: 60px;
+				margin-right: 16px;
+				cursor: pointer;
+
+				&:hover {
+					opacity: 0.6;
+				}
+			}
+
+			&.passed {
+				.icon {
+					content: '';
+					background-image: url('@{imagesRoot}approved_doc.svg');
+					display: inline-block;
+					width: 46px;
+					height: 60px;
+				}
+
+				.originality {
+					color: #83BE6E;
+				}
+			}
+
+			&.fail {
+				.icon {
+					content: '';
+					background-image: url('@{imagesRoot}declined_doc.svg');
+					display: inline-block;
+					width: 46px;
+					height: 60px;
+				}
+
+				.originality {
+					color: red;
+				}
+			}
+
+			&.testing {
+				.icon {
+					content: '';
+					background-image: url('@{imagesRoot}scaning_doc.svg');
+					display: inline-block;
+					width: 46px;
+					height: 60px;
+				}
+
+				.originality {
+					color: #FFB93A;
+				}
+			}
+
+			.accept-check {
+				background-color: #E3F2FF;
+				color: #2F95FF;
+				border-radius: 8px;
+				height: 16px;
+				line-height: 16px;
+			}
+
+			.decline-check {
+				background-color: white;
+				border: 1px solid red;
+				color: red;
+				border-radius: 8px;
+				height: 16px;
+				line-height: 16px;
+				width: 100%;
+				margin-top: 5px;
+			}
+
+			.pass-work {
+				margin: auto 0 auto 20px;
+				min-width: fit-content;
+			}
+		}
+
+		::ng-deep file-uploader-state {
+			display: none;
+		}
+
+		.files-attach-label {
+			padding-left: 0;
+			padding-right: 8px;
+		}
+
+		button {
+			padding: 15px 18px;
+		}
+
+		.files-attach-label,
+		button {
+			background-color: #2F95FF;
+			height: 40px;
+			border-radius: 8px;
+			font-weight: 600;
+			font-size: 13px;
+			line-height: 40px;
+			color: white;
+			cursor: pointer;
+			display: flex;
+			align-items: center;
+			box-sizing: border-box;
+			justify-content: center;
+			border: none;
+
+			&:hover {
+				opacity: 0.7;
+			}
+		}
+
+		.files-attach {
+			padding: 0 15px;
+
+			&::before {
+				content: '';
+				background-image: url('@{imagesRoot}order/attach.svg');
+				display: inline-block;
+				width: 24px;
+				height: 24px;
+				margin-right: 10px;
+				background-repeat: no-repeat;
+			}
+		}
+
+		custom-button {
+			display: block;
+
+			::ng-deep .button {
+				height: 40px;
+			}
+
+			&.white-button {
+				::ng-deep .button {
+					color: black;
+					border: 2px solid #EBEBEB;
+					background-color: white;
+					border-radius: 8px;
+
+					&:hover {
+						border: 2px solid #090909;
+					}
+				}
+			}
+
+			&.download-all {
+				margin-top: 16px;
+			}
+
+			::ng-deep .text {
+				font-size: 13px;
+			}
+		}
+
+		.header-container {
+			display: flex;
+			flex-flow: column nowrap;
+
+			.scroll-to-related ::ng-deep button {
+				margin-top: 16px;
+				width: 100%;
+
+				.text {
+					position: relative;
+					margin: auto;
+
+					&::after {
+						content: '';
+						background-image: url('@{imagesRoot}order/carousel.svg');
+						height: 24px;
+						width: 24px;
+						position: absolute;
+						left: -26px;
+						top: -5px;
+					}
+				}
+			}
+
+			@media @desktop {
+				flex-direction: row;
+				justify-content: space-between;
+
+				.scroll-to-related {
+					margin: auto 0 0;
+
+					::ng-deep button {
+						padding-left: 36px;
+					}
+				}
+			}
+		}
+	}
+}
+
+.related-block {
+	margin-top: 8px;
+	position: relative;
+
+	.related-header {
+		.related-title {
+			font-weight: 700;
+			font-size: 18px;
+			line-height: 24px;
+		}
+	}
+
+	.related-container {
+		margin-top: 16px;
+		display: flex;
+		flex-flow: column nowrap;
+		overflow: hidden;
+
+		::ng-deep .auction-card {
+			padding: 16px;
+			border: 2px solid #EBEBEB;
+
+			&:hover {
+				box-shadow: none;
+			}
+
+			.top-buttons {
+				display: none !important;
+			}
+
+			.topic {
+				max-height: 90px;
+				display: inline-block;
+				overflow: hidden;
+			}
+
+			.bid-editor {
+				margin-top: 24px;
+
+				.buttons {
+					flex-flow: row wrap;
+					gap: 8px;
+
+					.bid-entry {
+						flex-basis: calc(50% - 4px);
+
+
+						.text {
+							font-size: 12px;
+						}
+
+						&.bid-amount {
+							flex-basis: 100%;
+						}
+
+						button {
+							height: 100%;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	@media @desktop {
+		.related-header {
+			display: flex;
+			flex-flow: row nowrap;
+			justify-content: space-between;
+
+			.carousel-buttons {
+				display: flex;
+				flex-flow: row nowrap;
+				gap: 8px;
+				z-index: 9;
+
+				.carousel-button {
+					border: 1px solid #EBEBEB;
+					width: 32px;
+					height: 32px;
+					border-radius: 8px;
+					cursor: pointer;
+
+					&::after {
+						content: '';
+						border: solid #090909;
+						border-width: 0 2px 2px 0;
+						display: inline-block;
+						padding: 4px;
+						width: 1px;
+						height: 1px;
+						cursor: pointer;
+					}
+
+					&.prev::after {
+						margin: 10px 0 0 13px;
+						transform: rotate(135deg);
+					}
+
+					&.next::after {
+						margin: 10px 0 0 8px;
+						transform: rotate(-45deg);
+					}
+				}
+			}
+		}
+
+		&::after {
+			display: block;
+			content: "";
+			width: 50px;
+			height: 100%;
+			position: absolute;
+			top: 0;
+			right: 24px;
+			background: linear-gradient(90deg, #ffffff12 4%, #fff);
+			pointer-events: none;
+			z-index: 8;
+		}
+
+		.related-container {
+			flex-direction: row;
+			gap: 16px;
+			max-width: 716px;
+
+			.related {
+				max-width: 320px;
+			}
+
+			::ng-deep .auction-card {
+				height: calc(100% - 36px);
+				width: 284px;
+
+				.card-body {
+					flex-direction: column;
+					height: 100%;
+
+					bid-editor {
+						width: 100%;
+
+						.bid-editor .bid-entry button {
+							padding: 12px 18px;
+						}
+					}
+				}
+			}
+		}
+	}
+}

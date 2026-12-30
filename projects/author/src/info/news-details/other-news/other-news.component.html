@@ -1,0 +1,13 @@
+<div class="section">
+	<div class="section-title">Другие новости:</div>
+
+	@for( news of newsList; track news ) {
+		<div (click)="openNews(news.id)">
+			<div class="title">{{news.title}}</div>
+			<div class="date">
+				<svg-calendar class="svg-icon"></svg-calendar>
+				<div>{{getDate(news.date)}}</div>
+			</div>
+		</div>
+	}
+</div>

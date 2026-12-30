@@ -1,0 +1,97 @@
+<filter-content id="planned-payouts" [ids]="['planned-payouts','processed-payouts']" isDefault="true">
+	<div class="section info">
+		<div class="top-block">
+			<div class="payout-title">{{ processed ? 'История платежей' :'Ожидаемые выплаты:'}}</div>
+
+			<div class="date-form">
+				<p-calendar [(ngModel)]="startDate" dateFormat="dd.mm.yy" placeholder="ДД.ММ.ГГГГ" utc="true"></p-calendar>
+				<div class="line"></div>
+				<p-calendar [(ngModel)]="endDate" dateFormat="dd.mm.yy" placeholder="ДД.ММ.ГГГГ" utc="true"></p-calendar>
+			</div>
+		</div>
+
+		@if( total ) {
+			<div class="items" [class.processed]="processed">
+				<div class="column">
+					<div class="label">
+						Гонорар и бонусы:
+					</div>
+					<div class="value">
+						{{total.payoutsSum}} ₽
+					</div>
+					@if( !startDate && !endDate ) {
+						<div class="message">
+							С учетом заказов в работе
+						</div>
+					}
+					@if( startDate || endDate ) {
+						<div class="message no-order">
+							Без учета заказов в работе
+						</div>
+					}
+				</div>
+				<div class="column red without-message">
+					<div class="label">
+						Штрафы:
+					</div>
+					<div class="value">
+						{{total.penaltiesSum}} ₽
+					</div>
+				</div>
+				<div class="column without-message">
+					<div class="label">
+						Итого:
+					</div>
+					<div class="value">
+						{{total.total}} ₽
+					</div>
+				</div>
+			</div>
+		}
+	</div>
+
+	<div class="section details">
+		<div class="title">Детализация:</div>
+
+		<div class="table">
+			<div class="header row">
+				<div class="order-info">
+					Тип операции
+				</div>
+
+				<div class="amount">
+					Сумма, ₽
+				</div>
+
+				<div class="date">
+					Дата выплаты
+				</div>
+			</div>
+			@for( row of rows; track row ) {
+				<div class="row">
+					@if( !row.isPenalty ) {
+						<div class="cell order-info">
+							{{row.description?.replace('Обычная выплата','Гонорар')}} @if( row.orderNumber && !row.isPenalty ) {
+							<span>по заказу <a routerLink="/orders/{{row.orderId}}">№{{row.orderNumber}} {{row.orderTopic}}</a></span>
+						}
+					</div>
+				}
+				@if( row.isPenalty ) {
+					<div class="cell order-info penalty" [innerHTML]="getPenaltiesDescription(row)">
+					</div>
+				}
+				<div class="cell amount" [class.red]="row.amount < 0">
+					{{row.amount > 0 ? '+' : null}}{{row.amount}}
+				</div>
+				<div class="cell date">
+					{{row.date ? (row.date | date :'dd.MM.yyyy') : '?'}}
+				</div>
+			</div>
+		}
+	</div>
+
+	@if( rows.length > 0 && !loadAll ) {
+		<custom-button class="load-more-button" type="submit" sizeClass="big" fillContainer="true" (submit)="onSubmit($event)" buttonColorStyle="#FFFFFF" text="Загрузить еще" centerTextAlignment="true"></custom-button>
+	}
+</div>
+</filter-content>

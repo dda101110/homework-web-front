@@ -1,0 +1,34 @@
+<div class="claim-first">
+	<div class="claim-first__header">
+		Форма подачи претензии
+	</div>
+	<div class="claim-first__title">
+		Отметьте какие параметры работы не соответсвуют критериям. Ваша претензия будет рассмотрена отделом контроля качества.
+	</div>
+	<form [formGroup]="firstStepForm" (ngSubmit)="submit()" class="claim-first-form">
+		<div class="claim-first-form-block">
+			<div class="claim-first-form-block__title">
+				Выполнены ли требования по объему? <span class="claim-first-form-block__title--required">*</span>
+			</div>
+			<binary-buttons formControlName="pages" inputId="pages" name="pages" [parentForm]="firstStepForm"></binary-buttons>
+		</div>
+		<div class="claim-first-form-block">
+			<div class="claim-first-form-block__title">
+				Соответствует ли оригинальность заявленной в требованиях? <span class="claim-first-form-block__title--required">*</span>
+			</div>
+			<binary-buttons formControlName="originality" inputId="originality" name="originality" [parentForm]="firstStepForm"></binary-buttons>
+		</div>
+		<div class="claim-first-form-block">
+			<div class="claim-first-form-block__title">
+				Выполнены ли требования <span class="claim-first-form-block__title--underline">по оформлению</span> работы? <span class="claim-first-form-block__title--required">*</span>
+			</div>
+			<binary-buttons formControlName="typography" inputId="typography" name="typography" [parentForm]="firstStepForm"></binary-buttons>
+		</div>
+		<div class="claim-first-form-block">
+			<div class="claim-first-form-block__title">
+				Выполнены ли требования <span class="claim-first-form-block__title--underline">по содержанию</span> работы? <span class="claim-first-form-block__title--required">*</span>
+			</div>
+			<binary-buttons formControlName="content" inputId="content" name="content" [parentForm]="firstStepForm"></binary-buttons>
+		</div>
+	</form>
+</div>

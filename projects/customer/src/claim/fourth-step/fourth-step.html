@@ -1,0 +1,16 @@
+<div class="claim-fourth">
+		<div class="claim-fourth__header">
+				Форма подачи претензии
+		</div>
+		<div class="claim-fourth__title">
+				Вы отметили, что <span class="claim-fourth__title--underline">требования по содержанию</span> работы НЕ выполнены
+		</div>
+		<form [formGroup]="fourthStepForm" (ngSubmit)="submit()" class="claim-fourth-form">
+				<div class="claim-fourth-form-block">
+						<div class="claim-fourth-form-block__title">
+								По пунктам опишите, что сделано неверно: <span class="claim-fourth-form-block__title--required">(обязательно)</span>
+						</div>
+						<textarea class="text-input-style text-area-style" formControlName="contentdescription" id="contentdescription" placeholder="1. .... &#10;2. .... &#10;3. ....."></textarea>
+				</div>
+		</form>
+</div>

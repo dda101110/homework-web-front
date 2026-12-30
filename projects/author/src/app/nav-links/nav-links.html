@@ -1,0 +1,38 @@
+<div class="nav-links" [ngClass]="{'header-links':isDesktop}">
+	<a class="nav-link" [routerLink]="['./']" [routerLinkActive]="['selected']" [routerLinkActiveOptions]="{exact: true}">
+		@if( !isDesktop ) {
+			<svg-notifications class="nav-link-icon" [color]="090909"></svg-notifications>
+		}
+		@if( notificationsCount > 0 && !isDesktop ) {
+			<div class="notifications-count">{{notificationsCount}}</div>
+		}
+		<div class="nav-link-text">Главная</div>
+	</a>
+	<a class="nav-link" [routerLink]="['/auction']" [routerLinkActive]="['selected']">
+		@if( !isDesktop ) {
+			<svg-auction class="nav-link-icon" [color]="090909"></svg-auction>
+		}
+		@if( auctionCount > 0 && !isDesktop ) {
+			<div class="notifications-count">{{auctionCount}}</div>
+		}
+		<div class="nav-link-text">Аукцион</div>
+	</a>
+	<a class="nav-link" [routerLink]="['/orders']" [routerLinkActive]="['selected']">
+		@if( !isDesktop ) {
+			<svg-orders-list class="nav-link-icon" [color]="090909"></svg-orders-list>
+		}
+		@if( ordersCount > 0 && !isDesktop ) {
+			<div class="notifications-count">{{ordersCount}}</div>
+		}
+		<div class="nav-link-text">Заказы</div>
+	</a>
+	<a class="nav-link" [routerLink]="['/info']" [routerLinkActive]="['selected']" (mouseenter)="toggleInfo(true)">
+		@if( !isDesktop ) {
+			<svg-info class="nav-link-icon" [color]="090909"></svg-info>
+		}
+		<div class="nav-link-text">Информация</div>
+	</a>
+	@if( showSubMenu ) {
+		<sub-menu [type]="subMenuTypeEnum.Info" (mouseleave)="toggleInfo(false)" (clickOutside)="toggleInfo(false)"></sub-menu>
+	}
+</div>

@@ -1,0 +1,52 @@
+@import "./../../../shared/device.less";
+
+.title {
+	font-size: 24px;
+	margin-left: 10px;
+
+	@media @desktop {
+		font-size: 32px;
+		margin-left: 0;
+	}
+
+	font-family: Montserrat;
+	font-weight: bold;
+	margin-top: 27px;
+	margin-bottom: 26px;
+}
+
+filters {
+	::ng-deep {
+		ul.tabs {
+			margin-top: 10px;
+			margin-bottom: 8px;
+			padding-left: 0;
+
+			@media @desktop {
+				margin-top: 16px;
+				margin-bottom: 27px;
+			}
+
+			::ng-deep .tabs {
+				&__tab {
+					border: 2px solid transparent;
+					margin-bottom: 8px;
+					background-color: white;
+
+					@media @desktop {
+						margin-bottom: 0;
+					}
+
+					span {
+						text-transform: none;
+					}
+
+					&.active {
+						color: #090909;
+						border: 2px solid #090909;
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,160 @@
+<!--Внося изменения в этот файл, убедитесь, что не сломали метод GetEventTemplate в сервисе EventTemplatesService-->
+<div class="notification-content">
+	@switch( type ) {
+		@case( eventTypeEnum.AcceptOrderFileWhichQcTestedIsPassEvent ) {
+			<span>
+				Ваша тестовая работа прошла проверку, ее оригиналость составила {{numericParams[0]}}%
+			</span>
+		}
+		@case( eventTypeEnum.AuthorGetRestrictionEventForAuthor ) {
+			<span>
+				Установлено ограничение{{eventContent[0]}} по причине {{eventContent[1]}}
+			</span>
+		}
+		@case( eventTypeEnum.AuthorPayoutCanceledEventForAuthor ) {
+			<span>
+				Выплата по заказу <a class="notification-link" routerLink="finance">{{eventContent[0]}}</a> была отклонена платёжной системой. Проверьте корректность указанных <a class="notification-link" routerLink="profile" fragment="payout-method">реквизитов.</a>
+			</span>
+		}
+		@case( eventTypeEnum.AuthorPayoutDelayedEventForAuthor ) {
+			<span>
+				Выплата по заказу <a class="notification-link" routerLink="finance">{{eventContent[0]}}</a> перенесена на {{eventContent[1]}}
+			</span>
+		}
+		@case( eventTypeEnum.AuthorPayoutReceiptWasDeclinedEventForAuthor ) {
+			<span>
+				Ваш чек на выплату был отклонён.
+			</span>
+		}
+		@case( eventTypeEnum.AuthorWrongPhone ) {
+			<span>
+				На Вас было установлено ограничение, по причине неверного номера телефона. Актуализируйте эти данные письмом на hr&#64;homework.ru
+			</span>
+		}
+		@case( eventTypeEnum.CustomerPostedFeedbackEventForAuthor ) {
+			<span>
+				<a class="notification-link" routerLink="feedback">Новый отзыв</a> по заказу <a class="notification-link" routerLink="orders/{{numericParams[0]}}">{{eventContent[0]}}</a>
+			</span>
+		}
+		@case( eventTypeEnum.DropPreAssignEventForAuthor ) {
+			<span>
+				Уважаемый(ая) {{eventContent[0]}}, заказ <a class="notification-link" routerLink="orders/{{numericParams[0]}}">{{eventContent[1]}}</a> из Вашей очереди заказов на данный момент более не актуален. Благодарим Вас за проявленный интерес.
+			</span>
+		}
+		@case ( eventTypeEnum.EducationalDocumentAcceptedEventForAuthor ) {
+			<span>
+				<a class="notification-link" routerLink="profile" fragment="education">Ваши документы</a> были успешно добавлены. Вы можете бронировать заказы в аукционе. Желаем Вам успехов!
+			</span>
+		}
+		@case( eventTypeEnum.EducationalDocumentDeclinedEventForAuthor ) {
+			<span>
+				<a class="notification-link" routerLink="profile" fragment="education">Ваши документы</a> об образовании не прошли проверку по причине: "{{eventContent[0]}}". По всем интересующим вопросам, пожалуйста, обращайтесь по адресу hr&#64;homework.ru
+			</span>
+		}
+		@case( eventTypeEnum.GuidelinesCheckedAuthorEvent ) {
+			<span>
+				Заказ <a class="notification-link" routerLink="orders/{{numericParams[0]}}">{{eventContent[0]}}</a> проверен на соответствие МУ и требований. При желании Вы можете сделать на него ставку
+			</span>
+		}
+		@case( eventTypeEnum.ManagerAnsweredOnQuestionEventForAuthor ) {
+			<span>
+				Вы получили ответ на Ваш <a class="notification-link" routerLink="faq/chat/{{numericParams[0]}}">вопрос</a>
+			</span>
+		}
+		@case( eventTypeEnum.NewCustomerAuthorMessageEvent ) {
+			<span>
+				Новое сообщение по заказу <a class="notification-link" routerLink="orders/{{numericParams[0]}}" [queryParams]="{openChat: 'true'}">{{eventContent[0]}}</a>
+			</span>
+		}
+		@case( eventTypeEnum.NewEmployeeAuthorMessageEventForAuthor ) {
+			<span>
+				Новое сообщение по заказу <a class="notification-link" routerLink="orders/{{numericParams[0]}}" [queryParams]="{openChat: 'true'}">{{eventContent[0]}}</a>
+			</span>
+		}
+		@case( eventTypeEnum.NewFileToAuthorEventForAuthor ) {
+			<span>
+				Загружен новый файл {{eventContent[0]}} по заказу <a class="notification-link" routerLink="orders/{{numericParams[0]}}">{{eventContent[1]}}</a>
+			</span>
+		}
+		@case ( eventTypeEnum.NewsPublished ) {
+			<span>
+				Опубликована новость <a class="notification-link" routerLink="news/{{numericParams[0]}}">{{eventContent[0]}}</a>
+			</span>
+		}
+		@case( eventTypeEnum.NewWorkSubjectAddedAuthorEvent ) {
+			<span>
+				Обращаем Ваше внимание, что в блоке "{{eventContent[0]}}" появился новый предмет - "{{eventContent[1]}}". Вы можете добавить его в свою квалификацию.
+			</span>
+		}
+		@case( eventTypeEnum.OrderAssignedEventForAuthor ) {
+			<span>
+				Вам назначен заказ <a class="notification-link" routerLink="orders/{{numericParams[0]}}">{{eventContent[0]}}</a>
+			</span>
+		}
+		@case( eventTypeEnum.OrderExpertiseAssignedEventForAuthor ) {
+			<span>
+				Вам назначена экспертиза по заказу <a class="notification-link" routerLink="orders/{{numericParams[0]}}">{{eventContent[0]}}</a>
+			</span>
+		}
+		@case ( eventTypeEnum.OrderMovedToClaim ) {
+			<span>
+				Заказ <a class="notification-link" routerLink="orders/{{numericParams[0]}}">{{eventContent[0]}}</a> перешел в претензию
+			</span>
+		}
+		@case( eventTypeEnum.OrderMovedToInAdjustment ) {
+			<span>
+				Заказ <a class="notification-link" routerLink="orders/{{numericParams[0]}}">{{eventContent[0]}}</a> перешел в корректировки
+			</span>
+		}
+		@case( eventTypeEnum.OrderMovedToWorkAfterSuspensionEventForAuthor ) {
+			<span>
+				Заказ <a class="notification-link" routerLink="orders/{{numericParams[0]}}">{{eventContent[0]}}</a> выведен из статуса Приостановлен
+			</span>
+		}
+		@case( eventTypeEnum.OrderReminderEventForAuthor ) {
+			<span>
+				Напоминание по заказу <a class="notification-link" routerLink="orders/{{numericParams[0]}}">{{eventContent[0]}}</a>: {{eventContent[1]}}
+			</span>
+		}
+		@case( eventTypeEnum.OrderRemovedFromAuthor ) {
+			<span>
+				С Вас снят заказ <a class="notification-link" routerLink="orders/{{numericParams[0]}}">{{eventContent[0]}}</a>
+			</span>
+		}
+		@case( eventTypeEnum.OrderWorkSuspendedEventForAuthor ) {
+			<span>
+				Заказ <a class="notification-link" routerLink="orders/{{numericParams[0]}}">{{eventContent[0]}}</a> переведен в статус Приостановлен
+			</span>
+		}
+		@case( eventTypeEnum.PreAssignEventForAuthor ) {
+			<span>
+				Здравствуйте, {{eventContent[0]}}! Заказ № <a class="notification-link" routerLink="orders/{{numericParams[0]}}">{{eventContent[1]}}</a> предзакреплен за Вами (см. Портфель заказов). Обязательно проверьте условия выполнения, и если все соответствует договоренности с куратором заказа, то подтвердите, пожалуйста, готовность выполнить заказ
+			</span>
+		}
+		@case( eventTypeEnum.QualityReportAvailable ) {
+			<span>
+				Отчет о проверке вложен в заказ <a class="notification-link" routerLink="orders/{{numericParams[0]}}">{{eventContent[0]}}</a>. Для дальнейшей отправки полностью Выполненной работы заказчику Вам следует нажать кнопку Одобрить.
+			</span>
+		}
+		@case( eventTypeEnum.WorkSubjectsCancelledEventForAuthor ) {
+			<span>
+				Из-за неактивности из квалификации удалены следующие предметы: {{eventContent[0]}}
+			</span>
+		}
+		@case( eventTypeEnum.YouHaveGotNewComment ) {
+			<span>
+				На Ваш комментарий к новости <a class="notification-link" routerLink="news/{{numericParams[0]}}">{{eventContent[0]}}</a> был получен ответ от представителя Компании!
+			</span>
+		}
+		@case( eventTypeEnum.WelcomeEventForAuthor ) {
+			<span>
+				{{eventContent[0]}}, добро пожаловать в личный кабинет авторов Хоумворк! Надеемся, что вы станете активным автором и сможете хорошо зарабатывать в нашей компании. Чтобы быстро разобраться с функционалом личного кабинета, мы подготовили для вас подробную инструкцию. Рекомендуем начать ознакомление с нее. <a class="notification-link" routerLink="onboarding">Начать онбординг</a>
+			</span>
+		}
+		@default {
+			<span>
+				Шаблон отсутствует
+			</span>
+		}
+	}
+</div>

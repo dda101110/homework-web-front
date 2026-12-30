@@ -1,0 +1,12 @@
+<div class="section question-form">
+	<div class="title">Задать вопрос?</div>
+
+	<form [formGroup]="form">
+		<textarea class="text-input-style text-area-style" formControlName="text" placeholder="Опишите проблему"></textarea>
+		
+		<disappearing-message type="fail" [(message)]="errorMessage"></disappearing-message>
+		<disappearing-message type="success" [(message)]="successMessage"></disappearing-message>
+
+		<custom-button type="submit" (submit)="onSubmit($event)" [form]="form" colorClass="red" sizeClass="big" text="Задать вопрос" [disabled]="!form.valid"></custom-button>
+	</form>
+</div>

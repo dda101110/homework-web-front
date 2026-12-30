@@ -1,0 +1,20 @@
+<div class="page-wrapper">
+	<div class="container">
+		<desktop-notifier></desktop-notifier>
+		<header-comp></header-comp>
+		<div class="page-content">
+			@if( !isRefused ) {
+				<router-outlet></router-outlet>
+			}
+			@if( isRefused ) {
+				<app-refuse-form ></app-refuse-form>
+			}
+		</div>
+	</div>
+	@if( !hideInline ) {
+		<demo-mode-inline></demo-mode-inline>
+	}
+	@if( !isDesktop ) {
+		<nav-links class="footer-container"></nav-links>
+	}
+</div>

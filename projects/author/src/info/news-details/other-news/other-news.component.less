@@ -1,0 +1,41 @@
+@import "./../../../shared/device.less";
+
+.section {
+	margin-top: 15px;
+
+	@media @desktop {
+		margin-top: 0;
+	}
+
+	&-title {
+		font-size: 18px;
+		font-weight: bold;
+	}
+
+	.title {
+		font-size: 22px;
+		color: #2F95FF;
+		font-weight: bold;
+		font-family: Montserrat;
+		margin-top: 26px;
+
+		&:hover {
+			text-decoration: underline;
+			cursor: pointer;
+		}
+	}
+
+	.date {
+		color: #6F767E;
+		font-size: 12px;
+		height: 24px;
+		line-height: 24px;
+		display: flex;
+		margin-top: 7px;
+
+		.svg-icon ::ng-deep svg {
+			width: 16px;
+			margin-right: 8px;
+		}
+	}
+}

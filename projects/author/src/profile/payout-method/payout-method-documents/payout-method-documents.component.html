@@ -1,0 +1,22 @@
+<filter-content id="payout-method">
+	<div class="section">
+		<div class="results-container">
+			<div class="files">
+				<div class="file-item">
+					<div class="main">
+						<div class="icon" (click)="downloadInstruction()" ></div>
+						<div class="name">Инструкция для самозанятого</div>
+					</div>
+				</div>
+				@if( payoutTypeModel?.isSelfEmployed && payoutTypeModel?.wasContractCreated ) {
+					<div class="file-item">
+						<div class="main">
+							<div class="icon" (click)="downloadContract()"></div>
+							<div class="name">Ваш договор самозанятого</div>
+						</div>
+					</div>
+				}
+			</div>
+		</div>
+	</div>
+</filter-content>

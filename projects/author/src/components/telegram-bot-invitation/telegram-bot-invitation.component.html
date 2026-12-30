@@ -1,0 +1,10 @@
+﻿@if( model && isVisible && model.visible ) {
+	<div class="invitation-container">
+		<div class="tg-img"></div>
+		<div class="text">Подписывайтесь, чтобы первыми узнавать об актуальных обновлениях</div>
+		<a class="link" [href]="model.url" target="_blank">
+			<div>Перейти в Telegram</div><svg-arrow rotate="right" colorClass="white"></svg-arrow>
+		</a>
+		<div class="close-button" (click)="close()"></div>
+	</div>
+}

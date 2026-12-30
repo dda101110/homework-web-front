@@ -1,0 +1,18 @@
+@import "./../../shared/common.less";
+
+.slider-container {
+	display: flex;
+	padding: 8px 8px 0;
+	margin-bottom: 5px;
+	overflow-y: auto;
+	.styled-scroll();
+
+	banner {
+		min-width: 200px;
+		margin-bottom: 12px;
+
+		&:not(:last-child) {
+			margin-right: 8px;
+		}
+	}
+}

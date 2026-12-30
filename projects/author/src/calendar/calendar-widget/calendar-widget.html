@@ -1,0 +1,28 @@
+<div class="w-calendar">
+	<div class="main-container">
+		<div (click)="showPopup()" class="popup-button"><div>Календарь занятости</div><svg-arrow rotate="right" colorClass="white"></svg-arrow></div>
+		@if( outdated && outdated.length > 0 ) {
+			<div class="warning-container">
+				<div class="header">
+					Просрочено
+				</div>
+				<div class="events-group">
+					<day-plan [events]="outdated"></day-plan>
+				</div>
+			</div>
+		}
+	</div>
+	@if( true ) {
+		<div class="sub-calendar">
+			@if( today && today.events.length > 0 ) {
+				<day-plan class="events-group today-container" [date]="today.date" [dateText]="'сегодня'" [events]="today.events"></day-plan>
+			}
+			@if( tomorrow && tomorrow.events.length > 0 ) {
+				<day-plan class="events-group tomorrow-container" [date]="tomorrow.date" [dateText]="'завтра'" [events]="tomorrow.events"></day-plan>
+			}
+			@if( soon && soon.length > 0 ) {
+				<day-plan [events]="soon" class="events-group soon-container" [dateText]="'скоро'"></day-plan>
+			}
+		</div>
+	}
+</div>

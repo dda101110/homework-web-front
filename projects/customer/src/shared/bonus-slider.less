@@ -1,0 +1,72 @@
+@imagesRoot: './../assets/images/';
+
+::ng-deep .flickity-viewport {
+	margin-bottom: 50px;
+}
+
+::ng-deep .flickity-button {
+	.flickity-button-icon {
+		display: none;
+	}
+
+	&:focus {
+		box-shadow: none;
+	}
+
+
+
+	&.previous {
+		background-image: url('@{imagesRoot}components/arrow-right.svg');
+		background-repeat: no-repeat;
+		background-position: center;
+		transform: rotate(180deg);
+		left: 0;
+	}
+
+	&.next {
+		background-image: url('@{imagesRoot}components/arrow-right.svg');
+		background-repeat: no-repeat;
+		background-position: center;
+		transform: none;
+		right: 0;
+	}
+
+	&.previous,
+	&.next {
+		width: 30px;
+		height: 30px;
+		background-color: white;
+		cursor: pointer;
+		border-radius: 100%;
+		opacity: 0.9;
+		top: unset;
+		bottom: -48px;
+		z-index: 100;
+	
+		&:hover {
+			opacity: 0.6;
+		}
+	}
+}
+
+::ng-deep .flickity-page-dots {
+	padding-left: 40px;
+	padding-right: 40px;
+	box-sizing: border-box;
+	bottom: -38px;
+
+	.flickity-page-dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 8px;
+		background-color: #D8C5FE;
+
+		&:focus {
+			box-shadow: none;
+		}
+	}
+
+	.is-selected {
+		background-color: #8850FF;
+	}
+}

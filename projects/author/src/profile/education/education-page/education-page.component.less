@@ -1,0 +1,129 @@
+@import "./../../../shared/device.less";
+
+.educations {
+	margin-bottom: 16px;
+}
+
+form.education-form {
+	.inline {
+		margin-bottom: 24px;
+	}
+}
+
+.education-form {
+	.education-block {
+		display: flex;
+		flex-wrap: wrap;
+
+		.row {
+			width: 100%;
+			box-sizing: border-box;
+			display: inline-block;
+		}
+
+		.row:not(:last-child) {
+			margin-bottom: 24px;
+		}
+
+		.label {
+			font-weight: 600;
+			font-size: 13px;
+			margin-bottom: 16px;
+
+			&-required {
+				color: red;
+			}
+		}
+
+		.text {
+			font-weight: 400;
+			font-size: 16px;
+			line-height: 24px;
+			background-color: #F4F4F4;
+			border-radius: 12px;
+			padding: 12px;
+		}
+
+		.title {
+			font-size: 18px;
+			font-weight: 700;
+			line-height: 24px;
+			margin-bottom: 24px;
+		}
+
+		.inline {
+			display: flex;
+			flex-wrap: wrap;
+			width: 100%;
+
+			.cell {
+				min-width: 50%;
+				width: 100%;
+
+				@media @desktop {
+					max-width: 50%;
+				}
+
+				&.left {
+					@media @mobile {
+						margin-bottom: 24px;
+					}
+				}
+
+				box-sizing: border-box;
+				display: inline-block;
+				margin-top: 12px;
+
+				&:nth-child(1),
+				&:nth-child(2) {
+					margin-top: 0;
+				}
+
+				@media @desktop {
+					&:nth-child(2n+1) {
+						padding-right: 8px;
+					}
+
+					&:nth-child(2n) {
+						padding-left: 8px;
+					}
+				}
+
+				.label {
+					font-weight: 600;
+					font-size: 13px;
+					margin-bottom: 16px;
+				}
+			}
+		}
+	}
+
+	.white-button {
+		color: #090909;
+		font-weight: 600;
+		font-size: 13px;
+		line-height: 24px;
+		padding: 8px 16px;
+		border: 2px solid #EBEBEB;
+		display: flex;
+		margin-top: 16px;
+		border-radius: 8px;
+		cursor: pointer;
+		width: fit-content;
+
+		.plus {
+			font-size: 24px;
+			margin-right: 8px;
+			line-height: 24px;
+		}
+
+		&.cancel {
+			line-height: 18px;
+		}
+	}
+
+	custom-button {
+		padding-top: 16px;
+		padding-right: 16px;
+	}
+}

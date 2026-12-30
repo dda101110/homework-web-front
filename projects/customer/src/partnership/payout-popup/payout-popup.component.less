@@ -1,0 +1,65 @@
+@import "./../../shared/common.less";
+
+.v-payout-form {
+	display: flex;
+	flex-direction: column;
+
+	&__row {
+		margin-bottom: 20px;
+
+		.error-message {
+			.field-validation-error();
+		}
+
+		&.submit-button {
+			margin-bottom: 0;
+		}
+
+		.payout-method-selector {
+			border-radius: 8px;
+			height: 40px;
+			background-color: #F4F4F4;
+			border: none;
+			padding: 12px;
+			width: 100%;
+		}
+	}
+
+	.payment-method-block {
+		&-row {
+			margin-bottom: 10px;
+
+			&__title {
+				font-weight: bold;
+			}
+		}
+	}
+
+	&__title {
+		font-weight: bold;
+	}
+
+	p-inputmask, p-calendar, p-phone-country {
+		&.ng-invalid {
+			&.ng-touched, &.ng-dirty {
+				border: 3px solid #FFE7E6;
+				border-radius: 12px;
+				display: block;
+			}
+		}
+	}
+}
+
+.complete-message {
+	&__text {
+		font-weight: 400;
+		font-size: 15px;
+		line-height: 24px;
+		margin-bottom: 16px;
+	}
+
+	custom-button {
+		margin-top: 16px;
+		display: block;
+	}
+}

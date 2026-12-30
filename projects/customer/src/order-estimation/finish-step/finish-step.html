@@ -1,0 +1,23 @@
+<div class="step">
+	@if( !willRecommend ) {
+		<div class="social-image"></div>
+	}
+	@if( willRecommend ) {
+		<div class="gold-image"></div>
+	}
+	<div class="title">
+		Спасибо<br />
+		за справедливую<br />
+		оценку нашей работы
+	</div>
+
+	@if( willRecommend ) {
+		<div class="info-message">Рекомендуем ознакомиться с нашей партнерской программой</div>
+	}
+
+	@if( willRecommend ) {
+		<a href="./partnership" class="partnership-link">Узнать про парнерскую програму</a>
+	}
+
+	<custom-button type="button" text="Закрыть" (click)="onSubmit()"></custom-button>
+</div>

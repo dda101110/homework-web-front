@@ -1,0 +1,21 @@
+@import "./../../shared/framework.less";
+
+.hw-desktop {
+	display: none;
+
+	@media @desktop {
+		display: inline;
+	}
+}
+
+.hw-desktop.active {
+	display: inline;
+}
+
+.hw-mobile {
+	display: inline;
+
+	@media @desktop {
+		display: none;
+	}
+}

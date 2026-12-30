@@ -1,0 +1,45 @@
+<div class="warning-container">
+	@for( item of notifications; track item ) {
+		<div>
+			@switch( item.type ) {
+				@case( warningTypeEnum.NeedToAttachPayoutReceipt ) {
+					<div class="warning">
+						Вам необходимо прикрепить чек о получении выплаты, чтобы получить следующую выплату
+						<a class="button" [routerLink]="['/finance']" fragment="bills">Прикрепить</a>
+					</div>
+				}
+				@case( warningTypeEnum.ShowWarningPaymentMessage ) {
+					<div class="warning red">
+						У вас не внесены данные для выплат
+						<a class="button" [routerLink]="['/profile']" fragment="payout-method">Внести</a>
+					</div>
+				}
+				@case( warningTypeEnum.RulesNotAccepted ) {
+					<div class="warning red">
+						Для начала работы необходимо принять условия сотрудничества
+						<a class="button" [routerLink]="['/onboarding/step4']">Просмотреть</a>
+					</div>
+				}
+				@case( warningTypeEnum.OrderNeedsConfirmation ) {
+					<div class="warning">
+						@if( !item.startedConfirmed ) {
+							<span>Подтвердите, пожалуйста, работу над заказом</span>
+						}
+						@if( item.startedConfirmed ) {
+							<span>Подтвердите, пожалуйста, 50% выполнения работы по заказу</span>
+						}
+						<a class="link" [routerLink]="['orders',item.orderId]">{{item.title}}</a>
+						<custom-button type="submit" (submit)="confirmJob($event, item.orderAuthorId)" centerTextAlignment="true" colorClass="green" text="Подтвердить"></custom-button>
+					</div>
+				}
+				@case( warningTypeEnum.PreAssignNeedsConfirmation ) {
+					<div class="warning">
+						<span>Подтвердите, пожалуйста, предзакрепление к заказу</span>
+						<a class="link" [routerLink]="['orders',item.orderId]">{{item.title}}</a>
+						<custom-button type="submit" (submit)="confirmPreAssign($event, item.preAssignId)" centerTextAlignment="true" colorClass="green" text="Подтвердить предзакрепление"></custom-button>
+					</div>
+				}
+			}
+		</div>
+	}
+</div>

@@ -1,0 +1,107 @@
+<div class="section">
+	@if( model ) {
+		<div class="order-card">
+			<div class="common-info">
+				<div class="header-container">
+					<order-main-info [model]="model.mainInfo"></order-main-info>
+					@if( relatedOrders.length > 0 ) {
+						<custom-button class="scroll-to-related" (click)="scrollToRelated()" colorClass="white" sizeClass="small" text="Похожие заказы" />
+					}
+				</div>
+				@if( model.requirements ) {
+					<collapser [hidden]="this.uploadAnyFiles">
+					<div title>Требования<span class="arrow"></span></div>
+					<div class="requirements-content">
+						{{model.requirements}}
+					</div>
+				</collapser>
+			}
+			@if( model.filesToAuthor.files.length > 0 ) {
+				<collapser [hidden]="this.uploadAnyFiles">
+				<div title>Файлы от клиента<span class="arrow"></span></div>
+				<div>
+					@for( file of model.filesToAuthor.files; track file ) {
+						<div class="file">
+							<div>
+								<div class="icon" (click)="showPreview( file , false )"></div>
+								<div class="time">{{file.createdAt | date :'dd.MM.yy'}}</div>
+							</div>
+							<div>
+								<div class="type">{{file.type}}</div>
+								<div (click)="showPreview( file , false )" class="file-name">{{file.fileName}}</div>
+							</div>
+						</div>
+					}
+					<custom-button class="white-button download-all" type="submit" (submit)="downloadAll($event)" centerTextAlignment="true" sizeClass="big" buttonColorStyle="#FFFFFF" text="Скачать все файлы"></custom-button>
+				</div>
+			</collapser>
+		}
+		@if( ( !model.bidEditor || this.uploadAnyFiles ) && !model.isPreAssigned ) {
+			<collapser [hidden]="false">
+			<div title>Файлы от автора<span class="arrow"></span></div>
+			<div>
+				@for( file of model.filesFromAuthor.files; track file ) {
+					<div class="file {{getFileStatus(file)}} author-file">
+						<div>
+							<div class="icon" (click)="showPreview( file , true )"></div>
+							<div class="time">{{file.createdAt | date :'dd.MM.yy'}}</div>
+						</div>
+						<div class="file-info">
+							<div class="type">{{file.type}}</div>
+							<div (click)="showPreview( file , true )" class="file-name">{{file.fileName}}</div>
+							@if( file.originality && !file.plagiarismCheckId ) {
+								<div class="originality">{{file.plagiarismCheckType}}:{{file.originality}}%</div>
+							}
+							@if( file.originality && file.plagiarismCheckId && file.isEtxt ) {
+								<a class="originality" href="report/{{file.plagiarismCheckId}}" title="Оригинальность. Посмотреть отчет" target="_blank">{{file.plagiarismCheckType}}:{{file.originality}}%</a>
+							}
+							@if( file.originality && file.plagiarismCheckId && !file.isEtxt ) {
+								<div class="originality" (click)="downloadReport(file.plagiarismCheckId)" title="Оригинальность. Посмотреть отчет">{{file.plagiarismCheckType}}:{{file.originality}}%</div>
+							}
+						</div>
+						@if( file.showAcceptPlagiarismCheck ) {
+							<div class="pass-work">
+								<button class="accept-check" (click)="openAcceptCheck(file)">Сдать эту работу</button>
+								<button class="decline-check" (click)="declineTestedFile(file)">Отменить</button>
+							</div>
+						}
+					</div>
+				}
+				<form [formGroup]="sendFileForm" class="order-info-file-form">
+					<fileuploader #files [stateType]="2" hideButton="true" styleClass="order-info-uploader" [parentFormGroup]="sendFileForm" multiple="true" inputId="order-info-file-uploader" maxFileSize="{{1024 * 1024 * 10}}" [allowedTypes]="'doc,docx,pdf,png,jpg,jpeg,xls,xlsx,zip,rar,7z,pptx,ppt,pptm,cdw,m3d,dwg,dxf,swg,xmcd'"></fileuploader>
+				</form>
+				@if( !model.bidEditor ) {
+					<button class="files-attach" for="order-info-file-uploader">
+						<label #sendFiles class="files-attach-label" for="order-info-file-uploader">
+							Отправить файл
+						</label>
+					</button>
+				}
+			</div>
+		</collapser>
+	}
+</div>
+</div>
+}
+</div>
+
+@if( relatedOrders.length > 0 ) {
+	<div [hidden]="false" class="related-block section">
+		<div class="related-header">
+			<div class="related-title">Похожие заказы</div>
+			<div class="carousel-buttons">
+				<div class="prev carousel-button" (click)="prevRelated()"></div>
+				<div class="next carousel-button" (click)="nextRelated()"></div>
+			</div>
+		</div>
+		<div class="related-container">
+			@for( order of relatedOrders; track order ) {
+				<div class="related">
+					<auction-card [Model]="order"></auction-card>
+				</div>
+			}
+		</div>
+	</div>
+}
+<template #popupContainer>
+</template>

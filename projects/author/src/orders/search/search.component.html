@@ -1,0 +1,12 @@
+<div class="section">
+	<div class="title">Поиск заказа:</div>
+	<div class="search-container">
+		<input class="search" type="text" placeholder="Поиск заказа" (keydown.enter)="onChange()" (blur)="onChange()" [(ngModel)]="searchText" />
+		@if( !searchText ) {
+			<svg-search></svg-search>
+		}
+		@if( searchText ) {
+			<div class="cross" (click)="clear()"></div>
+		}
+	</div>
+</div>

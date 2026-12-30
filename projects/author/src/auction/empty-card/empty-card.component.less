@@ -1,0 +1,31 @@
+@import "./../../shared/device.less";
+
+.empty-card {
+	display: flex;
+	flex-direction: column;
+	padding: 24px;
+	background-color: #FFF;
+	border-radius: 24px;
+	justify-content: space-between;
+
+	.title {
+		margin-bottom: 16px;
+		font-family: Montserrat;
+		font-size: 18px;
+		font-weight: 700;
+	}
+
+	.clear-button {
+		::ng-deep button {
+			padding: 8px 10px;
+
+			span {
+				text-wrap: nowrap;
+			}
+		}
+	}
+
+	@media @desktop {
+		flex-direction: row;
+	}
+}

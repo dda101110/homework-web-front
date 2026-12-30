@@ -1,0 +1,51 @@
+.components {
+	background-color: #fff;
+	display: flex;
+	flex-direction: column;
+	padding: 20px;
+	margin-top: 20px;
+
+	.row {
+		display: flex;
+		padding: 20px;
+
+		&:not(:last-child) {
+			border-bottom: 1px solid black;
+		}
+
+		.column {
+			border-right: 1px solid black;
+		}
+
+		.first-column {
+			width: 480px;
+		}
+
+		.second-column {
+			width: 30px;
+		}
+
+		.third-column {
+			width: 70%;
+		}
+	}
+}
+
+.whitespace {
+	width: 10px;
+	height: 10px;
+}
+
+.example {
+	display: flex;
+	justify-content: center;
+}
+
+
+::ng-deep {
+	.ui-dialog {
+		&.ui-widget {
+			width: 560px;
+		}
+	}
+}

@@ -1,0 +1,73 @@
+@import "./../../shared/image-path.less";
+@import "./../../shared/device.less";
+
+.section {
+	background: #FFF;
+	border-radius: 24px;
+	padding: 22px;
+	margin: 60px auto 15px;
+	box-sizing: border-box;
+	max-width: 600px;
+
+	@media @mobile {
+		margin: auto;
+		height: calc(100vh - 130px);
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+	}
+
+	@media (max-width: 616px) {
+		margin: auto 8px;
+	}
+
+	.image {
+		background-image: url('@{imagesRoot}/locked.svg');
+		background-repeat: no-repeat;
+		width: 124px;
+		height: 124px;
+		display: block;
+		background-color: #E3F2FF;
+		background-size: 100px;
+		background-position: center;
+		border-radius: 16px;
+		margin: 0 auto;
+	}
+
+	.title {
+		color: #090909;
+		font-weight: bold;
+		text-align: center;
+		margin-top: 18px;
+		margin-bottom: 18px;
+		font-family: Montserrat;
+		font-size: 22px;
+	}
+
+	.sub-title {
+		font-family: Inter;
+		font-size: 13px;
+		font-weight: 600;
+		line-height: 20px;
+		text-align: center;
+	}
+
+	disappearing-message ::ng-deep .message{
+		text-align: center;
+	}
+
+	custom-button {
+		margin-top: 17px;
+		display: block;
+
+		::ng-deep .button {
+			padding-left: 24px;
+			padding-right: 24px;
+			margin: 0 auto;
+		}
+	}
+
+	a {
+		color: #2F95FF;
+	}
+}

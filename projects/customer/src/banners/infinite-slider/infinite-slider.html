@@ -1,0 +1,16 @@
+<div class="container">
+	<div class="slider-container" #carousel>
+		@for( banner of banners; track banner ) {
+			<banner [Model]="banner" [BannerPlace]="bannerPlace"></banner>
+		}
+	</div>
+	@if( showButtons ) {
+		<div class="prev-button" (click)="prev()">
+		</div>
+	}
+	@if( showButtons ) {
+		<div class="next-button" (click)="next()">
+		</div>
+	}
+</div>
+

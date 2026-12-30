@@ -1,0 +1,50 @@
+@import "./../../shared/framework.less";
+
+.v-claim-warning {
+	background-color: #BDDEFF;
+	border-radius: 12px;
+	display: flex;
+	flex-flow: row nowrap;
+	font-family: Inter;
+	padding: 24px;
+	margin-bottom: 24px;
+
+	.left-column {
+		display: flex;
+		flex-flow: column nowrap;
+
+		&__header {
+			font-family: Montserrat;
+			font-weight: 700;
+			font-size: 18px;
+			line-height: 24px;
+		}
+
+		&__text {
+			margin-top: 10px;
+			font-weight: 400;
+			font-size: 13px;
+			line-height: 20px;
+		}
+
+		&__link {
+			margin-top: 10px;
+			font-weight: 600;
+			font-size: 13px;
+			line-height: 20px;
+			color: #2F95FF;
+			text-decoration: none;
+			cursor: pointer;
+		}
+	}
+
+	.right-column {
+		margin: auto;
+
+		.warning-sign {
+			background: url('@{imagesRoot}components/warning-sign.jpg');
+			width: 80px;
+			height: 80px;
+		}
+	}
+}

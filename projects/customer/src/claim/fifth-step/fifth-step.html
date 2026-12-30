@@ -1,0 +1,19 @@
+<div class="claim-fifth">
+		<div class="claim-fifth__header">
+				Форма подачи претензии
+		</div>
+		<form [formGroup]="fifthStepForm" class="claim-fifth-form">
+				<div class="claim-fifth-form-block">
+						<div class="claim-fifth-form-block__title">
+								Прикрепите рецензию либо отзыв преподавателя: <span class="claim-fifth-form-block__title--not-required">(необязательно)</span>
+						</div>
+						<textarea class="text-input-style text-area-style" formControlName="feedback" id="feedback" placeholder="1. .... &#10;2. .... &#10;3. ....."></textarea>
+				</div>
+				<div class="claim-fifth-form-block">
+						<div class="claim-fifth-form-block__title">
+								Или
+						</div>
+						<fileuploader #feedbackfiles styleClass="claim-uploader" [parentFormGroup]="fifthStepForm" multiple="true" inputId="feedback-file-uploader" maxFileSize="{{1024 * 1024 * 3}}"></fileuploader>
+				</div>
+		</form>
+</div>

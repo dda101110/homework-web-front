@@ -1,0 +1,15 @@
+<form [formGroup]="fifthStepForm" class="adjustments-fifth-form">
+		<div class="adjustments-fifth-form__title">
+				Подробно опишите что необходимо исправить:
+		</div>
+
+		<textarea #text class="text-input-style text-area-style" formControlName="adjustmentDescription" (input)="onTextInput()" id="feedback" placeholder="Напишите здесь..." required></textarea>
+
+		<fileuploader #files [parentFormGroup]="fifthStepForm" multiple="true" inputId="adjustments-fifth-file" maxFileSize="{{1024 * 1024 * 3}}"></fileuploader>
+
+		<div class="adjustments-fifth-form-navigation">
+				<input type="submit" (submit)="submit($event)" [ngClass]="{'active': submitButtonEnabled}" class="adjustments-fifth-form-navigation__button adjustments-fifth-form-navigation__button--forward" value="Продолжить"/>
+				<div (click)="back()" class="adjustments-fifth-form-navigation__button adjustments-fifth-form-navigation__button--back"><svg-arrow colorClass="white"></svg-arrow>Назад</div>
+		</div>
+		<warning-message colorClass="red" message="Замечания, содержащие ненормативную лексику и оскорбления, автоматически попадают в СПАМ, и рассмотрены не будут."></warning-message>
+</form>

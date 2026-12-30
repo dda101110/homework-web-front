@@ -1,0 +1,7 @@
+<popup [(visible)]="displayPopup" appendTo="body" [showHeader]="false" maxWidth="363">
+	<div class="title">Создаем архив со всеми файлами</div>
+			
+	<div class="label">Скачивание файла начнется автоматически</div>
+
+	<custom-button class="white-button" type="submit" (submit)="onCancel($event)" fillContainer="true" centerTextAlignment="true" sizeClass="normal" buttonColorStyle="#FFFFFF" text="Отмена"></custom-button>
+</popup>

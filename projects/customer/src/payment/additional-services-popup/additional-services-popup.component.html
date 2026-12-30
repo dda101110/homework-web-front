@@ -1,0 +1,59 @@
+<popup header="Оплата" [(visible)]="displayPopup">
+	@if( loading ) {
+		<svg-loading></svg-loading>
+	}
+	@if( !loading && paymentMethodStep == false ) {
+		<div  class="additional-popup">
+			<div class="info">Добейтесь максимального результата</div>
+			<warning-message colorClass="yellow" message="Если не хотите улучшить заказ, нажмите пропустить, чтобы перейти к оплате."></warning-message>
+			@for( service of additionalItems; track service ) {
+				<div class="services">
+					<div class="service">
+						<div class="slider-container">
+							<checkbox-slider class="check-box" colorClass="green" [checked]="service.alreadyInOrder" [disabled]="service.alreadyInOrder" (click)="checkAdditional( service.additionalSaleId )"></checkbox-slider>
+							@if( service.alreadyInOrder ) {
+								<div class="service-cancel" (click)="cancelSale( service )">Отказаться</div>
+							}
+						</div>
+						{{service.additionalSaleFullDescription}}
+					</div>
+					<div class="price">+{{service.price}}₽</div>
+				</div>
+			}
+			<div class="buttons">
+				<custom-button class="to-next-step" (click)="accept( true )" fillContainer="true" centerTextAlignment="true" colorClass="red" sizeClass="big" text="Продолжить"></custom-button>
+				<div class="skip" (click)="accept( false )">Пропустить</div>
+			</div>
+		</div>
+	}
+
+	@if( !loading && paymentMethodStep == true ) {
+		<div class="payment-method-step">
+			<ul class="payment-types">
+				@for( type of Model.paymentTypeCollection; track type ) {
+					<li class="payment-type-item">
+						<div class="payment-info">
+							@if( type == 0 ) {
+								<div class="image bank-card">
+									<svg-visa class="svg-image"></svg-visa>
+									<svg-master-card class="svg-image"></svg-master-card>
+									<svg-mir></svg-mir>
+								</div>
+							}
+							@if( type == 4 ) {
+								<svg-yoomoney class="image"></svg-yoomoney>
+							}
+							@if( type == 8 ) {
+								<div class="fp-image"></div>
+							}
+						</div>
+						<custom-button id="select-payment-{{type}}" class="select-payment-type-button" [ngClass]="{ 'processing' : inProcess }" fillContainer="true" centerTextAlignment="true" colorClass="red" text="Выбрать" (click)="submit($event, type)"></custom-button>
+					</li>
+				}
+			</ul>
+			@if( errorMessage!=null ) {
+				<div class="error-messages" innerHTML="{{errorMessage}}"></div>
+			}
+		</div>
+	}
+</popup>

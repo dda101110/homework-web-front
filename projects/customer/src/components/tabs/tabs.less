@@ -1,0 +1,40 @@
+@import './../../shared/framework.less';
+
+.tabs {
+	display: flex;
+	flex-wrap: wrap;
+	margin: 64px 16px 32px;
+
+	@media @desktop {
+		margin-right: 0;
+		margin-left: 0;
+	}
+
+	&__tab {
+		display: flex;
+		height: 32px;
+		padding: 8px 16px;
+		box-sizing: border-box;
+		background: #FFF;
+		border-radius: 24px;
+		align-items: center;
+		font-weight: 600;
+		font-size: 13px;
+		line-height: 16px;
+		color: #6F767E;
+		text-transform: capitalize;
+		cursor: pointer;
+
+		&:not(:last-child) {
+			margin-right: 8px;
+		}
+
+		&.active {
+			background: #FFE7E6;
+			border: 2px solid #FFC7B8;
+			border-radius: 24px;
+			padding: 4px 16px;
+			position: relative;
+		}
+	}
+}

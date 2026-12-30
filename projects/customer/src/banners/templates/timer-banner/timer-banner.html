@@ -1,0 +1,29 @@
+<div [ngSwitch]="Model.bannerTemplate" class="banner-container {{RootCss}}" #bonusContainer>
+	<div *ngIf="!timer.timerExpired" class="countdown-timer" [ngClass]="{'fire':Model.bannerTemplate==4}">
+		<img *ngSwitchCase="4" class="fire-icon" src="assets/images/banners/fire.svg" />
+		<div class="item">
+			<div class="title">{{timer.days}}</div>
+		</div>
+		<div class="delimiter">:</div>
+		<div class="item">
+			<div class="title">{{timer.hours}}</div>
+		</div>
+		<div class="delimiter">:</div>
+		<div class="item">
+			<div class="title">{{timer.minutes}}</div>
+		</div>
+		<div class="delimiter">:</div>
+		<div class="item">
+			<div class="title">{{timer.seconds}}</div>
+		</div>
+	</div>
+
+	<div class="banner-info">
+		<div class="text-container">
+			<p class="title">{{Model.title}}</p>
+			<p class="description">{{Model.description}}</p>
+		</div>
+	</div>
+	<custom-button *ngSwitchCase="4" class="banner-button" [withCrossBefore]="Model.withCross" fillContainer="true" centerTextAlignment="true" sizeClass="big" text="{{Model.controlText}}" buttonColorStyle="{{Model.buttonColor}}" (click)="onClick()"></custom-button>
+	<a *ngSwitchCase="5" class="link" href="{{Model.controlLink}}" (click)="onClick()">{{Model.controlText}}</a>
+</div>

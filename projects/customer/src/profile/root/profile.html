@@ -1,0 +1,218 @@
+<div class="info-section section" [class.hidden]="isHidden('profile')">
+
+	<div class="avatar-container">
+		<div class="icon">
+			<input class="download-input"
+				type="file"
+				id="file"
+				(change)="uploadAvatarImage($event.target.files)">
+			@if( profileImagePath!=null ) {
+				<img class="avatar-img"
+					[src]="profileImagePath">
+			}
+		</div>
+		<div>
+			<div class="name">{{getPersonFullName()}}</div>
+			<div class="border-button change" (click)="editPassword()">Сменить пароль</div>
+			<a href="{{signoutUrl}}" class="border-button logout">Выйти</a>
+		</div>
+	</div>
+
+	@if( imageErrorMessage!=null ) {
+		<div class="error-messages" innerHTML="{{imageErrorMessage}}"></div>
+	}
+
+	<div class="line"></div>
+
+	<div class="title-message">Укажите информацию о себе и получайте дополнительные бонусы на новые заказы</div>
+
+	<form class="info-form" [formGroup]="form">
+		<div class="info-block">
+			<div class="cell">
+				<div class="label">Имя <span class="label-required">*</span></div>
+				<div>
+					<input type="text" textInputFormStyle formControlName="firstName" required />
+				</div>
+			</div>
+
+			<div class="cell">
+				<div class="label">Фамилия</div>
+				<div>
+					<input type="text" textInputFormStyle formControlName="lastName" />
+				</div>
+			</div>
+
+			<div class="cell">
+				<div class="label">Отчество</div>
+				<div>
+					<input type="text" textInputFormStyle formControlName="middleName" />
+				</div>
+			</div>
+
+			<div class="cell">
+				<div class="label">Электронная почта <span class="label-required">*</span></div>
+				<div>
+					<input type="text" textInputFormStyle formControlName="email" required />
+					@if( disableEmail==true ) {
+						<div class="change-email-label">Вы запросили смену адреса <b>электронной почты</b></div>
+					}
+				</div>
+			</div>
+
+			<div class="cell">
+				<div class="label">Телефон <span class="label-required">*</span></div>
+				<div>
+					<p-phone-country #phone formControlName="phone" inputId="phone" [parentForm]="form"></p-phone-country>
+				</div>
+			</div>
+
+			<div class="cell">
+				<div class="label">Telegram</div>
+				<div>
+					<input type="text" textInputFormStyle formControlName="telegram" placeholder="@" (focusout)="telegramFocusOut()" />
+				</div>
+			</div>
+
+			<div class="cell">
+				<div class="label">Город</div>
+				<div>
+					<input #city id="city" type="text" textInputFormStyle formControlName="cityName" />
+					<autocomplete inputId="city" (autoComplete)="autoCompleteCity($event)"></autocomplete>
+				</div>
+			</div>
+
+			<div class="cell">
+				<div class="label">Название вуза</div>
+				<div>
+					<input #university id="university" type="text" textInputFormStyle formControlName="universityName" />
+					<autocomplete inputId="university" (autoComplete)="autoCompleteUniversity($event)"></autocomplete>
+				</div>
+			</div>
+
+			<div class="cell">
+				<div class="label">Курс</div>
+				<div>
+					<dropdown-comp class="type"
+						formControlName="courseNumber"
+						[items]="courseItems"
+						[value]="courseValue"
+						[styleClass]="'dropdown'" [isFormStyle]="false">
+					</dropdown-comp>
+				</div>
+			</div>
+
+			<div class="cell">
+				<div class="label">Факультет</div>
+				<div>
+					<input #facultyName id="facultyName" type="text" textInputFormStyle formControlName="facultyName" />
+					<autocomplete inputId="facultyName" (autoComplete)="autoCompleteFacultyName($event)"></autocomplete>
+				</div>
+			</div>
+
+		</div>
+
+		@if( errorMessage!=null ) {
+			<div class="error-messages" innerHTML="{{errorMessage}}"></div>
+		}
+
+		<custom-button type="submit" (submit)="onSubmit($event)" colorClass="red" sizeClass="big" text="Сохранить изменения" [disabled]="!isFormValid() || !this.formChanged"></custom-button>
+	</form>
+</div>
+
+<div class="section settings-section" [class.hidden]="isHidden('settings')">
+	<div class="title">Настройте уведомления и звонки</div>
+
+	<div class="settings">
+
+		<div class="cell">
+			<checkbox-slider class="check-box" [(checked)]="callsEnabled" (click)="toggleCallsEnabled()"></checkbox-slider>
+			Звонки по заказам
+		</div>
+		<div class="cell">
+			<checkbox-slider class="check-box" [(checked)]="sendEmailOrderNews" (click)="toggleSendEmailOrderNews()"></checkbox-slider>
+			Email уведомления по заказам
+		</div>
+		<div class="cell">
+			<checkbox-slider class="check-box" [(checked)]="sendSmsOrderNews" (click)="toggleSendSmsOrderNews()"></checkbox-slider>
+			SMS уведомления по заказам
+		</div>
+		<div class="cell">
+			<checkbox-slider class="check-box" [(checked)]="sendEmailNews" (click)="toggleSendEmailNews()"></checkbox-slider>
+			Email рассылка о новостях и акциях
+		</div>
+		<div class="cell">
+			<checkbox-slider class="check-box" [(checked)]="sendSmsNews" (click)="toggleSendSmsNews()"></checkbox-slider>
+			SMS рассылка о новостях и акциях
+		</div>
+		<div class="cell">
+			<checkbox-slider class="check-box" [(checked)]="socialNetworkMessagingEnabled" (click)="togglesocialNetworkMessaging()"></checkbox-slider>
+			Уведомления в социальных сетях и мессенджерах
+		</div>
+		<div class="cell">
+			<checkbox-slider class="check-box" [(checked)]="pushEnabled" (click)="togglePushNotification()"></checkbox-slider>
+			Пуш уведомления
+		</div>
+
+	</div>
+</div>
+
+<div class="section finance-section" [class.hidden]="isHidden('finance')">
+	<div class="title">Финансы</div>
+
+	<div class="finance-amount">
+		<div class="info">
+			<div>
+				<div class="finance-icon"></div>
+			</div>
+			<div>
+				<div class="value">{{rewardAmount}} ₽</div>
+				<div class="text">на вашем счёте</div>
+			</div>
+		</div>
+		<div class="payout-button">
+			<custom-button centerTextAlignment="true" colorClass="blue" sizeClass="normal full-width" class="button" text="Вывести" (click)="showPayoutPopup()"></custom-button>
+		</div>
+	</div>
+
+	@if( financeRows.length > 0 ) {
+		<table border="1">
+			<thead>
+				<tr>
+					<th class="date">Дата</th>
+					<th class="operation">Тип операции</th>
+					<th class="amount">Сумма, ₽</th>
+				</tr>
+			</thead>
+			<tbody>
+				@for( item of financeRows; track item ) {
+					<tr>
+						<td class="date">{{item.createdAt  | date: 'dd.MM.yyyy'}}</td>
+						<td class="operation">{{ item.description }}</td>
+						<td class="amount">{{ item.amount }}</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+	}
+
+	@if( financeRows.length > 0 && canLoadMoreRows ) {
+		<div class="button-container">
+			<div class="border-button" (click)="loadFinance()">Загрузить еще</div>
+		</div>
+	}
+
+	@if( financeRows.length == 0 ) {
+		<div class="no-finance-rows">
+			Список операций пока пуст
+		</div>
+	}
+</div>
+
+<template #editOrderPopupContainer>
+</template>
+
+<template #changeEmailPopupContainer>
+</template>
+
+<template #payoutPopupContainer>
+</template>

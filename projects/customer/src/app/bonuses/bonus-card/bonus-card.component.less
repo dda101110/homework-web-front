@@ -1,0 +1,145 @@
+@import "./../../../shared/framework.less";
+@imagesRoot: './../../../assets/images/';
+
+.bonus-card {
+	background-color: #F0E7FF;
+	padding: 16px;
+	border-radius: 16px;
+	height: 350px;
+	position: relative;
+
+	@media @desktop {
+		box-sizing: border-box;
+	}
+
+	.header {
+		display: grid;
+		grid-auto-flow: column;
+		justify-content: start;
+		gap: 16px;
+		align-items: center;
+		font-size: 24px;
+		font-weight: 600;
+
+		.bonus-icon {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			width: 40px;
+			height: 40px;
+			background-color: #FFF;
+			border-radius: 32px;
+
+			.icon {
+				height: 24px;
+				width: 24px;
+				background-image: url('@{imagesRoot}bonus-popup-icon.svg');
+			}
+		}
+	}
+
+	.progress {
+		.dates {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			font-size: 12px;
+			height: 16px;
+			margin-top: 8px;
+			margin-bottom: 4px;
+
+			.days-left {
+				color: #8850FF;
+				font-weight: 600;
+			}
+		}
+
+		.progress-bar {
+			height: 8px;
+			border-radius: 8px;
+			background-color: #FFF;
+		}
+
+		.progress-bar-fill {
+			background-color: #8850FF;
+			height: 100%;
+			border-radius: 8px;
+		}
+	}
+
+	.restrictions {
+		margin-top: 16px;
+
+		.text {
+			font-weight: 600;
+			font-size: 13px;
+			line-height: 20px;
+		}
+
+		.work-types {
+			margin-top: 10px;
+			display: flex;
+			flex-flow: wrap;
+			justify-content: flex-start;
+			align-items: center;
+
+			.work-type {
+				background-color: #FFF;
+				padding: 4px 8px;
+				border-radius: 12px;
+				font-size: 10px;
+				font-weight: 500;
+				line-height: 12px;  
+				color: #5B626A;
+				margin-left: 2px;
+				margin-right: 2px;
+				margin-bottom: 4px;
+			}
+
+			.additional {
+				background-color: #E3F2FF;
+				border: 1px solid #BDDEFF;
+				color: #2C42B0;
+				cursor: pointer;
+			}
+		}
+
+		.accept {
+			border-radius: 8px;
+			color: white;
+			background: #8850FF;
+			width: 100%;
+			font-size: 13px;
+			font-weight: 600;
+			text-align: center;
+			padding: 12px 0;
+			margin-top: 8px;
+			cursor: pointer;
+		}
+	}
+
+	.info {
+		display: grid;
+		grid-auto-flow: column;
+		align-items: center;
+		gap: 12px;
+		background-color: #D8C5FE;
+		border-radius: 8px;
+		padding: 12px;
+		position: absolute;
+		bottom: 16px;
+		right: 16px;
+		left: 16px;
+
+		.info-icon {
+			height: 21px;
+		}
+
+		.text {
+			font-size: 12px;
+			line-height: 16px;
+			font-weight: 400;
+			color: #5333B6;
+		}
+	}
+}

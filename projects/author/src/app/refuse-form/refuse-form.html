@@ -1,0 +1,13 @@
+<div class="section">
+
+	<div class="image"></div>
+	<div class="title">Ваш аккаунт был деактивирован по вашей просьбе или из-за отсутствия активности</div>
+	<div class="sub-title">
+		Нажмите кнопку восстановить, чтобы вернуться к работе в Хоумворк.
+		Если у вас есть вопросы напишите на <a href="mailto:hr@homework.ru">hr&#64;homework.ru</a>
+	</div>
+
+	<disappearing-message type="fail" [(message)]="errorMessage"></disappearing-message>
+
+	<custom-button sizeClass="big" buttonColorStyle="#2F95FF" text="Восстановить" (click)="click()"></custom-button>
+</div>

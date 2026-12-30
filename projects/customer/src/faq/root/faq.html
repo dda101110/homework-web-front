@@ -1,0 +1,62 @@
+<div class="top-section section" [class.hidden]="isHidden('company')">
+	<div class="image" [ngStyle]="{'height': imageHeight}"></div>
+	<div class="title">О компании «Хоумворк»</div>
+	<div class="text" innerHTML="{{sections.mainText}}"></div>
+</div>
+
+
+<div class="steps-section section" [class.hidden]="isHidden('steps')">
+	<div class="title">Этапы работы над заказом</div>
+	<div>
+		@for( step of sections.steps; track step ) {
+			<div class="step">
+				<div class="sub-title">{{step.question}}</div>
+				<div class="step-text" innerHTML="{{step.answer}}"></div>
+			</div>
+		}
+	</div>
+</div>
+
+<div class="section collapser-section" [class.hidden]="isHidden('questions')">
+	<div class="title">Часто задаваемые вопросы</div>
+	@for( faq of sections.faqs; track faq ) {
+		<collapser>
+		<div title>{{faq.question}}</div>
+		<div class="answer" innerHTML="{{faq.answer}}"></div>
+	</collapser>
+}
+</div>
+
+<div class="section question-form" [class.hidden]="isHidden('ask')">
+	<div class="title">Нужна помощь службы заботы?</div>
+	<div class="info">Нужна помощь или хотите пожаловаться на работу сервиса? Заполните форму и ваше обращение рассмотрит служба заботы.</div>
+
+	<form [formGroup]="form">
+		<div class="two-elements">
+			<div class="left-part">
+				<div class="label">Номер заказа (если есть)</div>
+				<input class="order-number text-input-style" type="number" textInputFormStyle formControlName="orderNumber" placeholder="" />
+			</div>
+			<div class="right-part">
+				<div class="label">Тип вопроса</div>
+				<dropdown-comp class="type"
+					formControlName="type"
+					[items]="options"
+					inputId="6"
+					[styleClass]="'dropdown'" [isFormStyle]="false">
+				</dropdown-comp>
+			</div>
+		</div>
+		<div class="label label-question">Ваш вопрос</div>
+		<textarea class="text-input-style text-area-style" formControlName="text" placeholder="Опишите проблему"></textarea>
+
+		@if( errorMessage!=null ) {
+			<div class="error-messages" innerHTML="{{errorMessage}}"></div>
+		}
+		@if( message!=null ) {
+			<div class="message" innerHTML="{{message}}"></div>
+		}
+
+		<custom-button type="submit" colorClass="red" sizeClass="big" text="Задать вопрос" [disabled]="!form.valid" [form]="form" (submit)="onSubmit($event)"></custom-button>
+	</form>
+</div>

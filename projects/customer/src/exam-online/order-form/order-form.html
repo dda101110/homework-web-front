@@ -1,0 +1,35 @@
+<div class="v-forms" [ngClass]="{'hidden-on-mobile': filter.hash }">
+	<form class="order-form" [formGroup]="form">
+		<div class="title">Заказать онлайн помощь</div>
+
+		<div class="date-time-container">
+			<div class="column1">
+				<div class="label">Укажите дату</div>
+				<p-calendar formControlName="examDate" styleClass="" dateFormat="dd.mm.yy" placeholder="ДД.ММ.ГГГГ" utc="true"></p-calendar>
+			</div>
+			<div class="column2">
+				<div class="label">Укажите время</div>
+
+				<dropdown-comp formControlName="examTime" [items]="timeOptions"
+				[styleClass]="'dropdown'" [isFormStyle]="false"></dropdown-comp>
+			</div>
+		</div>
+		<div>
+			<div class="label">Укажите предмет</div>
+			<input #subject id="subject" type="text" textInputFormStyle formControlName="subject" required placeholder="Название предмета" />
+			<autocomplete inputId="subject" (autoComplete)="autoComplete($event)"></autocomplete>
+		</div>
+		<div>
+			<div class="label">Задание и другая информация</div>
+			<textarea class="text-input-style text-area-style" type="text" textInputFormStyle formControlName="topic" required placeholder="Расскажите подробнее" ></textarea>
+		</div>
+		<div class="label">Прикрепить файлы</div>
+		<fileuploader #files [parentFormGroup]="form" multiple="true" maxFileSize="{{1024 * 1024 * 3}}"></fileuploader>
+
+		@if( errorMessage!=null ) {
+			<div class="error-messages" innerHTML="{{errorMessage}}"></div>
+		}
+
+		<custom-button type="submit" (submit)="onSubmit($event)" [form]="form" colorClass="red" sizeClass="big" text="Узнать стоимость" [disabled]="!form.valid"></custom-button>
+	</form>
+</div>

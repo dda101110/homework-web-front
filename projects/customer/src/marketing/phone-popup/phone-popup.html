@@ -1,0 +1,20 @@
+<popup header="Укажите номер телефона" [(visible)]="displayPopup" appendTo="body">
+	<div class="container">
+		<form [formGroup]="form">
+
+			@if( couponAmount!=null ) {
+				<div class="phone-popup-bonus-container">
+					<div class="phone-popup-bonus">Чтобы активировать бонус <span class="bonus-value">{{couponAmount}} руб.</span>, необходимо указать номер телефона</div>
+				</div>
+			}
+
+			<p-phone-country #phone formControlName="phone" inputId="phone" [parentForm]="form"></p-phone-country>
+
+			@if( errorMessage!=null ) {
+				<div class="error-messages">{{errorMessage}}</div>
+			}
+
+			<custom-button type="submit" (submit)="onSubmit($event)" [form]="form" colorClass="red" sizeClass="big" text="Сохранить" [disabled]="!form.valid"></custom-button>
+		</form>
+	</div>
+</popup>

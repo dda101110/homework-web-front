@@ -1,0 +1,38 @@
+<footer class="footer" [ngClass]="{'inverse-colors': inverseColors}">
+	<div class="footer__inner-wrapepr">
+		<div class="contacts">
+			<div class="social-links">
+				<a class="social-link" href="{{model.tgLink}}"><svg-tglogo></svg-tglogo></a>
+				<a class="social-link" href="{{model.vkLink}}"><svg-vklogo></svg-vklogo></a>
+			</div>
+			<span class="phone">{{model.phone}}</span>
+		</div>
+
+		<div class="nav-section">
+			@if( menuVisible ) {
+				<div class="nav-links">
+					<a [routerLink]="['./']" class="nav-link selected">Все заказы</a>
+					@if( !isIosMobileApp ) {
+						<a [routerLink]="['/offers']" class="nav-link">Онлайн помощь</a>
+					}
+					<a [routerLink]="['/partnership']" class="nav-link">Заработай</a>
+					<a [routerLink]="['/faq']" class="nav-link">Справочный центр</a>
+				</div>
+			}
+			<div class="separator"></div>
+			<div class="nav-links offers-links">
+				<a [routerLink]="['/get-offer-hw']" class="nav-link">Пользовательское соглашение</a>
+				<a [routerLink]="['/privacy-policy']" class="nav-link">Политика конфиденциальности</a>
+				<a [routerLink]="['/working-conditions']" class="nav-link">Условия работы</a>
+			</div>
+			<div class="copyright">© 2001–{{nowYear}} Хоумворк. Официальный сайт</div>
+		</div>
+		@if( !isMobileApp ) {
+			<div class="app-store">
+				<svg-mir></svg-mir>
+				<svg-mir-accept></svg-mir-accept>
+				<a class="app-store-item" href="{{model.googlePlayLink}}"><svg-googleplay inverseColors="{'inverse-colors': inverseColors}"></svg-googleplay></a>
+			</div>
+		}
+	</div>
+</footer>

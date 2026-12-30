@@ -1,0 +1,48 @@
+import { Component, ComponentFactory, ComponentFactoryResolver, ComponentRef, Input, OnInit, ViewChild, ViewContainerRef } from '@angular/core';
+import { Router } from '@angular/router';
+import { BannerModel } from '../../../api-service/api-service';
+import { HomeworkPopupComponent } from '../../homework-popup/homework-popup.component';
+
+@Component( {
+	selector: 'image-banner',
+	templateUrl: './image-banner.html',
+	styleUrls: [ './image-banner.component.less' ]
+} )
+export class ImageBannerComponent implements OnInit {
+
+	@Input() Model : BannerModel;
+	@Input() RootCss : string;
+
+	constructor ( private resolver : ComponentFactoryResolver,
+		private router: Router	) { }
+
+	ngOnInit () : void {
+	}
+
+	@ViewChild( "bonusContainer", { read: ViewContainerRef } ) container;
+	componentRef : ComponentRef<HomeworkPopupComponent>;
+
+	onClick () {
+		if ( this.Model.controlLink == 'open-hw-popup' ) {
+			this.showHomeworkPopup();
+			return false;
+		}
+
+		if ( this.Model.controlLink &&
+			this.Model.controlLink.startsWith( 'http' ) ) {
+			window.location.href = this.Model.controlLink;
+		}
+		else {
+			this.router.navigateByUrl( this.Model.controlLink );
+		}
+		return false;
+	}
+
+	showHomeworkPopup () {
+		if ( this.componentRef == null ) {
+			const factory : ComponentFactory<HomeworkPopupComponent> = this.resolver.resolveComponentFactory( HomeworkPopupComponent );
+			this.componentRef = this.container.createComponent( factory );
+		}
+		this.componentRef.instance.displayPopup = true;
+	}
+}

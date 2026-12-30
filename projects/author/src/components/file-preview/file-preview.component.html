@@ -1,0 +1,30 @@
+@if( displayPopup ) {
+	<div class="preview" (click)="close($event)">
+		<div class="header">
+			@if( fileIds.length > 1 ) {
+				<div class="previous" (click)="previous()">
+					<div class="arrow left"></div>
+				</div>
+			}
+			<div class="download" (click)="download()"></div>
+			@if( fileIds.length > 1 ) {
+				<div class="next" (click)="next()">
+					<div class="arrow right"></div>
+				</div>
+			}
+			<div class="close" (click)="close($event)"></div>
+		</div>
+		@if( isImage( currentFileName ) ) {
+			<img [src]="getPreviewUrl()" />
+		}
+		@if( isPdf( currentFileName ) ) {
+			<iframe [src]="pdfUrl"></iframe>
+		}
+		@if( loading ) {
+			<svg-loading></svg-loading>
+		}
+		<div class="file-name">
+			{{currentFileName}}
+		</div>
+	</div>
+}

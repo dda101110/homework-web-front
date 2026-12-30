@@ -1,0 +1,48 @@
+@import "./../../shared/framework.less";
+
+.title {
+	font-size: 32px;
+	font-weight: 700;
+	margin-top: 18px;
+	margin-left: 8px;
+	font-family: Montserrat;
+
+	@media @desktop {
+		margin-top: 30px;
+		margin-left: 0;
+	}
+}
+
+filters {
+	::ng-deep ul.tabs {
+		margin-top: 10px;
+		margin-bottom: 8px;
+		padding-left: 0;
+
+		@media @desktop {
+			margin-top: 16px;
+			margin-bottom: 27px;
+		}
+
+		::ng-deep .tabs {
+			&__tab {
+				border: 2px solid transparent;
+				margin-bottom: 8px;
+				background-color: white;
+
+				@media @desktop {
+					margin-bottom: 0;
+				}
+
+				span {
+					text-transform: none;
+				}
+
+				&.active {
+					color: #090909;
+					border: 2px solid #090909;
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,100 @@
+<div class="section">
+	<div class="section-header">
+		Зарегистрируйтесь
+	</div>
+	<div class="headline"></div>
+	<div class="info">
+		<div class="info-form">
+			<form class="info-form" [formGroup]="form">
+				<div class="info-block">
+					<div class="cell">
+						<div class="label">Фамилия : <span class="label-required">*</span></div>
+						<div>
+							<input type="text" textInputFormStyle formControlName="lastName" required />
+						</div>
+					</div>
+
+					<div class="cell">
+						<div class="label">Имя : <span class="label-required">*</span></div>
+						<div>
+							<input type="text" textInputFormStyle formControlName="firstName" required />
+						</div>
+					</div>
+
+					<div class="cell">
+						<div class="label">Отчество :</div>
+						<div>
+							<input type="text" textInputFormStyle formControlName="middleName" />
+						</div>
+					</div>
+
+					<div class="cell">
+						<div class="label">Дата рождения :</div>
+						<div>
+							<input #birthDate type="date" max="{{today}}" textInputFormStyle formControlName="birthDate"/>
+						</div>
+					</div>
+
+					<div class="cell">
+						<div class="label">Город : <span class="label-required">*</span></div>
+						<div>
+							<input #city id="city" type="text" textInputFormStyle formControlName="cityName" required />
+							<autocomplete inputId="city" (autoComplete)="autoCompleteCity($event)"></autocomplete>
+						</div>
+					</div>
+
+					@if( !sentSms || validCode ) {
+						<div class="line">
+							<div class="label">Телефон : <span class="label-required">*</span></div>
+							<div>
+								@if( sentSms && validCode ) {
+									<input type="text" textInputFormStyle formControlName="phone"/>
+								}
+								@if( !sentSms && !validCode ) {
+									<p-phone-country #phone formControlName="phone" inputId="phone"
+									[parentForm]="form" ></p-phone-country>
+								}
+							</div>
+							@if( !sentSms && !validCode ) {
+								<div class="buttons">
+									<custom-button (click)="sendCode()" [disabled]="!form.controls.phone.value" colorClass="green" sizeClass="small" text="Отправить код"></custom-button>
+								</div>
+							}
+						</div>
+					}
+					@if( sentSms && !validCode ) {
+						<div class="line">
+							<div class="label">Код подтверждения<span class="label-required">*</span></div>
+							<div class="message">
+								@if( !isRussianPhone ) {
+									<warning-message colorClass="green" message="Ваш телефон не зарегистрирован в РФ и мы не можем отправить вам СМС. Но отправили вам код подтверждения на e-mail указанный при регистрации."></warning-message>
+								}
+							</div>
+							<div>
+								<input type="text" textInputFormStyle formControlName="smscode" required />
+							</div>
+							<div class="buttons">
+								<custom-button (click)="checkSms()" [disabled]="!form.controls.smscode.value" colorClass="green" sizeClass="small" text="Подтвердить"></custom-button>
+								<custom-button (click)="cancelSms()" colorClass="none" sizeClass="small" text="Изменить номер"></custom-button>
+							</div>
+							<div>
+								@if( sent && validCode ) {
+									<warning-message colorClass="green" message="Телефон подтверждён, вы можете дальше продолжить регистрацию"></warning-message>
+								}
+								@if( sent && !validCode ) {
+									<warning-message colorClass="red" message="Код не верен, проверьте заново или измените номер телефона"></warning-message>
+								}
+							</div>
+						</div>
+					}
+				</div>
+
+				<disappearing-message type="fail" [(message)]="errorMessage"></disappearing-message>
+
+				<custom-button type="submit" (submit)="onSubmit($event)" [disabled]="!form.valid" colorClass="blue" sizeClass="big"
+				text="Продолжить"></custom-button>
+			</form>
+		</div>
+
+	</div>
+</div>

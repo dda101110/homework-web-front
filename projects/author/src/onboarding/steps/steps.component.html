@@ -1,0 +1,14 @@
+<div class="section steps">
+	<div class="title">Закончите регистрацию</div>
+	<div class="row">
+		<warning-message colorClass="blue" message="Закончите процесс регистрации, чтобы начать работу в Хоумворк"></warning-message>
+	</div>
+	<step-mobile [step]="doneStep" [hidden]="true"></step-mobile>
+	<step [routerLink]="['/onboarding/step1']" title="Стартовая информация" text="Видео" minutes="5" [done]="doneStep > 0" [icon]="IconType.Play"></step>
+	<step [routerLink]="['/onboarding/step2']" title="Образование и документы" text="Анкета" minutes="2" [done]="doneStep > 1" [icon]="IconType.Check"></step>
+	<step [routerLink]="['/onboarding/step3']" title="Профиль и предметы" text="Анкета" minutes="1" [done]="doneStep > 2" [icon]="IconType.Check"></step>
+	<step [routerLink]="['/onboarding/step4']" title="Условия сотрудничества" text="Текст" minutes="5" [done]="doneStep > 3" [icon]="IconType.Search"></step>
+	@if( showTg ) {
+		<step [routerLink]="['/onboarding/step5']" title="Аутентификация через телеграм-бот" text="Аутентификация" minutes="5" [done]="doneStep > 4" [icon]="IconType.Check"></step>
+	}
+</div>

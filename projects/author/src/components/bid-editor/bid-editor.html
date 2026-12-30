@@ -1,0 +1,31 @@
+@if( model.canMakeBid ) {
+	<div class="bid-editor">
+		<div class="buttons">
+			@if( !model.fixBidMade && bidEdit ) {
+				<input type="number" (keypress)="($event.charCode >= 48 && $event.charCode < 58)" class="bid-amount bid-entry" [(ngModel)]="amount" type="text" required placeholder="Ваша ставка" />
+			}
+			@if( errorString ) {
+				<disappearing-message class="bid-entry" type="fail" [(message)]="errorString" timeout="20000"></disappearing-message>
+			}
+			@if( !model.fixBidMade && !model.currentBidAmount && !bidEdit && model.fixBid && model.takeByOneClickAvailable ) {
+				<custom-button class="bid-entry" type="submit" multiSubmitFor="bid{{orderId}}" (submit)="makeBidOneClick($event)" colorClass="purple" fillContainer="true" centerTextAlignment="true" sizeClass="big" text="Взять в 1 клик за {{formatPrice(model.fixBid)}} ₽"></custom-button>
+			}
+			@if( !model.fixBidMade && ( !model.currentBidAmount || bidEdit ) ) {
+				<custom-button class="bid-entry" type="submit" multiSubmitFor="bid{{orderId}}" colorClass="red" (submit)="makeBid($event)" fillContainer="true" centerTextAlignment="true" sizeClass="big" text="Сделать ставку"></custom-button>
+			}
+			@if( !model.fixBidMade && bidEdit ) {
+				<custom-button class="bid-entry" colorClass="white" (click)="toggleBidEditor(false)" fillContainer="true" centerTextAlignment="true" sizeClass="big" text="Отменить"></custom-button>
+			}
+			@if( model.currentBidAmount && !bidEdit ) {
+				<div class="bid bid-entry">
+					<svg-bid class="icon"></svg-bid>
+					<span class="value">{{formatPrice(model.currentBidAmount)}} ₽</span>
+					<div [ngClass]="{'disabled' : model.fixBidMade}" class="change" (click)="toggleBidEditor(true)">Изменить</div>
+				</div>
+			}
+			@if( ( model.currentBidAmount || model.fixBidMade ) && !bidEdit ) {
+				<custom-button class="bid-entry" type="submit" multiSubmitFor="bid{{orderId}}" colorClass="white" (submit)="cancelBid($event)" fillContainer="true" centerTextAlignment="true" sizeClass="big" text="Отменить ставку"></custom-button>
+			}
+		</div>
+	</div>
+}

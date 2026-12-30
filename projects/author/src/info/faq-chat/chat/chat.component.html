@@ -1,0 +1,31 @@
+<div class="chat">
+	<div class="chat-header" [routerLink]="['/faq']" fragment="your-questions">
+		<span class="arrow"></span>Вернуться к вопросам
+	</div>
+
+	<div #chatWrapper class="dialog">
+		@for( message of messages; track message ) {
+			<div messages class="message"
+				[ngClass]="{mine : message.isMine, their : !message.isMine }"
+				data-id="{{message.id}}">
+				<div class="sender">
+					{{message.isMine ? 'Вы' : 'Консультант ' + message.sender}}
+				</div>
+				<div class="text" [innerHTML]="message.text"></div>
+				<div class="date">{{message.date}}</div>
+			</div>
+		}
+	</div>
+	<div class="message-container">
+		<div class="text-container">
+			<textarea #messagetext (keydown.enter)="messageSubmitByEnterKey()"
+				[(ngModel)]='newMessage' required placeholder="Введите сообщение..."
+			class="message-input" spellcheck="false" autocorrect="off"></textarea>
+			@if( newMessage ) {
+				<input #submitButton type="submit" class="message-send-button" value=""
+					(submit)="sendMessage($event)" />
+			}
+		</div>
+		<disappearing-message type="fail" [(message)]="errorMessage"></disappearing-message>
+	</div>
+</div>

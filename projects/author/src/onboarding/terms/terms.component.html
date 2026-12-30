@@ -1,0 +1,6 @@
+<warning-message colorClass="green" message="Пожалуйста, перед началом работы прочитайте условия сотрудничества "></warning-message>
+
+@if( term ) {
+	<div class="term-content" [innerHTML]="term | safeHtml">
+	</div>
+}

@@ -1,0 +1,32 @@
+@import "./../../../shared/device.less";
+
+@media @mobile {
+	::ng-deep {
+		.overlay {
+			.ui-dialog {
+				margin-top: 0;
+				position: fixed;
+				inset: 8px 0 0;
+				height: calc(100vh - 16px);
+			}
+		}
+	}
+}
+
+ask-form ::ng-deep {
+	.section {
+		padding: 0;
+	}
+
+	.title {
+		display: none;
+	}
+
+	.question-form {
+		.label {
+			&:first-child {
+				margin-top: 0;
+			}
+		}
+	}
+}

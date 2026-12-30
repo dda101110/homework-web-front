@@ -1,0 +1,6 @@
+<popup [(visible)]="displayPopup" appendTo="body" header="Информация">
+	
+	<div class="label">Для согласования условий с клиентом необходимо сделать ставку и в сообщении менеджеру расписать гонорар по этапам (главам НИР) и <b>необходимый Вам срок</b> на выполнение каждой главы.</div>
+
+	<custom-button colorClass="red" type="submit" (submit)="onSubmit($event)" fillContainer="true" centerTextAlignment="true" sizeClass="normal" text="Ok"></custom-button>
+</popup>

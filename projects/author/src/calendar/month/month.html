@@ -1,0 +1,47 @@
+<div class="w-month">
+	<div class="header" (click)="setMonth()">
+		<div class="month-info">
+			<div class="month-title">{{monthTitle}}</div>
+			<div class="month-events">
+				@if( overdueCount ) {
+					<div class="event-type outdated">+{{overdueCount}}</div>
+				}
+				@for( item of actualCounts; track item ) {
+					<div class="event-type {{calendarEventEnum[item.type]}}">+{{item.count}}</div>
+				}
+			</div>
+		</div>
+		<div class="collapser" [ngClass]="{'active' : isActive}"></div>
+	</div>
+	@if( isActive ) {
+		<div class="table" [@inOutAnimation]="'in'">
+			<div class="names">
+				<div class="cell">ПН</div>
+				<div class="cell">ВТ</div>
+				<div class="cell">СР</div>
+				<div class="cell">ЧТ</div>
+				<div class="cell">ПТ</div>
+				<div class="cell">СБ</div>
+				<div class="cell">ВС</div>
+			</div>
+			<div class="dates">
+				@for( item of prevDays; track item ) {
+					<div class="cell prev-days">{{item}}</div>
+				}
+				@for( day of days; track day ) {
+					<div class="cell" [ngClass]="{'selected-date' : day === selectedDate, 'outdated' : getOutdatedForDay(day), 'today' : day === today}" (click)="selectDay(day)">
+						<div class="date-title">{{day}}</div>
+						<div class="day-events">
+							@for( item of getEventsForDay( day ); track item ) {
+								<div class="event-item {{calendarEventEnum[item]}}"></div>
+							}
+						</div>
+					</div>
+				}
+				@for( item of nextDays; track item ) {
+					<div class="cell next-days">{{item}}</div>
+				}
+			</div>
+		</div>
+	}
+</div>

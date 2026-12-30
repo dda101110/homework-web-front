@@ -1,0 +1,35 @@
+﻿@if( model!=null && model.penaltiesWithoutPayouts.length > 0 ) {
+	<div class="section next-payouts">
+		<div class="title">Непривязанные штрафы:</div>
+		<div class="area">
+			@for( penalty of model.penaltiesWithoutPayouts; track penalty ) {
+				<div>
+					<div class="row red">
+						<div [innerHTML]="getPenaltiesWithoutPayoutsDescription(penalty)"></div>
+						<div class="amount penalty-without-payment">{{penalty.amount}} ₽</div>
+					</div>
+				</div>
+			}
+		</div>
+	</div>
+}
+
+@if( model!=null ) {
+	<div class="section closest-payout">
+		<div class="title">Ближайшая выплата: {{model.closestPayoutDate | date :'dd.MM.yyyy'}}</div>
+		<div class="area">
+			<div class="row">
+				<div>Гонорары</div>
+				<div class="amount">{{model.earned}} ₽</div>
+			</div>
+			<div class="row red">
+				<div>Штрафы</div>
+				<div class="amount">{{model.penaltiesAmount}} ₽</div>
+			</div>
+			<div class="row">
+				<div>Итого</div>
+				<div class="amount">{{model.toPay}} ₽</div>
+			</div>
+		</div>
+	</div>
+}

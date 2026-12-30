@@ -1,0 +1,9 @@
+<div class="orders" [class.hidden]="filter.isHidden('orders')">
+	<ng-template #orders></ng-template>
+
+	@if( orderModels.length == 0 ) {
+		<div class="no-orders">
+			Список заказов пока пуст
+		</div>
+	}
+</div>

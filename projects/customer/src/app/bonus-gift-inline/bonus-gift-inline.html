@@ -1,0 +1,41 @@
+@if( !isHidden && model != null ) {
+	<div class="bonus-gift-wrapper {{ model.specificCssClass }}">
+		<div class="bonus-gift-inline">
+			<div class="bonus-gift-inline-wrapper">
+				<div class="bonus-gift-inline-image"></div>
+				<div class="bonus-gift-inline-content">
+					<div class="text-first-row">
+						{{ model.firstRow }}
+					</div>
+					<div class="flex">
+						<div class="text-second-row">
+							{{ model.secondRow }}
+						</div>
+						<div class="text-third-row">{{ model.secondRowPc }}</div>
+					</div>
+				</div>
+				<div class="countdown-timer">
+					<div class="item">
+						<div class="title">{{timer.days}}</div>
+					</div>
+					<div class="item">
+						<div class="title">{{timer.hours}}</div>
+					</div>
+					<div class="item">
+						<div class="title">{{timer.minutes}}</div>
+					</div>
+					<div class="item">
+						<div class="title">{{timer.seconds}}</div>
+					</div>
+				</div>
+				<a class="bonus-gift-inline-button-link" [routerLink]="['/create']" [queryParams]="{promocode: model.promoCode}">
+					{{ model.buttonLabel }}
+				</a>
+				<div class="bonus-gift-inline-image2"></div>
+			</div>
+			<div class="bonus-gift-inline-close-button" (click)="closeInline()">
+			</div>
+		</div>
+	</div>
+}
+

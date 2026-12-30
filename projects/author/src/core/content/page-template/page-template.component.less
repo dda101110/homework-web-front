@@ -1,0 +1,42 @@
+@import "./../../../shared/device.less";
+
+.content-wrapper {
+	display: flex;
+	width: 100%;
+	justify-content: center;
+
+	.desktop-left-column {
+		margin-right: 16px;
+		width: 100%;
+
+		&.single-column {
+			width: 100%;
+			margin: 0 150px;
+		}
+	}
+
+	.right-columns {
+		display: block;
+		width: 100%;
+
+		@media @desktop {
+			width: 360px;
+			min-width: 360px;
+		}
+	}
+
+	.mobile-container {
+		width: 100%;
+		padding-left: 8px;
+		padding-right: 8px;
+		box-sizing: border-box;
+
+		::ng-deep .hidden-on-mobile {
+			display: none;
+		}
+	}
+
+	[hidden] {
+		display: none;
+	}
+}

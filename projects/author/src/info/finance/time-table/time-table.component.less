@@ -1,0 +1,62 @@
+@import "./../../../shared/device.less";
+
+.section {
+	.title {
+		font-size: 16px;
+		font-weight: bold;
+		margin-bottom: 18px;
+	}
+
+	&.closest-payout {
+		margin-top: 15px;
+
+		@media @desktop {
+			margin-top: 0;
+		}
+	}
+
+	&.next-payouts {
+		margin-bottom: 15px;
+
+		.amount {
+			min-width: 300px;
+		}
+	}
+
+	.area {
+		padding-left: 16px;
+		padding-right: 16px;
+		padding-bottom: 16px;
+		border-radius: 12px;
+		background-color: #F4F4F4;
+		box-sizing: border-box;
+		display: inline-block;
+		width: 100%;
+
+		.row {
+			display: flex;
+			justify-content: space-between;
+			margin-top: 16px;
+			margin-bottom: 5px;
+			font-size: 16px;
+			line-height: 24px;
+
+			&.red {
+				color: red;
+			}
+
+			.amount {
+				font-weight: bold;
+
+				&.penalty-without-payment {
+					min-width: 70px;
+					text-align: right;
+				}
+			}
+
+			::ng-deep a {
+				color: #2F95FF;
+			}
+		}
+	}
+}

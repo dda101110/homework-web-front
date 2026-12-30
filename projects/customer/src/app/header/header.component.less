@@ -1,0 +1,250 @@
+@import "./../../shared/framework.less";
+
+.header {
+	height: 48px;
+	width: 100%;
+	background-color: @headerBgColor;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding-left: 16px;
+	padding-right: 16px;
+	box-sizing: border-box;
+
+	@media @desktop {
+		height: 72px;
+		justify-content: center;
+		padding-left: 0;
+		padding-right: 0;
+	}
+
+	.ios-header {
+		justify-content: center !important;
+	}
+
+	.header-container {
+		display: flex;
+		max-width: 1170px;
+		justify-content: space-between;
+		width: 100%;
+		background-color: @headerBgColor;
+
+		.main-menu {
+			display: flex;
+			flex-flow: row nowrap;
+
+			.logo {
+				height: 24px;
+
+				@media @desktop {
+					margin-top: 17px;
+					height: unset;
+				}
+			}
+
+			.nav-panel {
+				display: flex;
+				max-width: 99px;
+
+				@media @desktop {
+					align-items: center;
+					justify-content: center;
+					max-width: unset;
+				}
+
+				.nav-links {
+					display: none;
+
+					@media @desktop {
+						margin-top: 6px;
+						display: flex;
+						margin-left: 30px;
+					}
+
+					.nav-link {
+						text-decoration: none;
+						font-weight: 600;
+						font-size: 15px;
+						line-height: 18px;
+						border-bottom: 2px solid transparent;
+						padding-bottom: 4px;
+
+						&.selected {
+							border-bottom: 2px solid #F00;
+						}
+
+						&:hover {
+							color: #5B626A;
+						}
+
+						@media @desktop {
+							&:not(:last-child) {
+								margin-right: 24px;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		.widget-menu {
+			display: flex;
+			flex-flow: row nowrap;
+
+
+			.buttons {
+				display: grid;
+				grid-auto-flow: column;
+				gap: 8px;
+				align-items: center;
+
+				.finances {
+					display: grid;
+					grid-auto-flow: column;
+					gap: 8px;
+					height: 24px;
+
+					.finance, .bonuses {
+						cursor: pointer;
+					}
+
+					@media @desktop {
+						height: 40px;
+					}
+
+					.icon {
+						height: 16px;
+						width: 16px;
+					}
+
+					.balance {
+						display: grid;
+    					grid-auto-flow: column;
+						gap: 4px;
+						align-items: center;
+						font-size: 13px;
+						font-weight: 600;
+						line-height: 16px;
+					}
+
+					.text {
+						display: none;
+
+						@media @desktop {
+							display: flex;
+							color: #090909;
+							font-size: 12px;
+							font-weight: 400;
+							margin-top: -5px;
+							height: 0;
+						}
+					}
+
+					.finance {
+						display: flex;
+						justify-content: center;
+						align-items: center;
+						padding: 4px 8px;
+						border-radius: 8px;
+						border: 1px solid #92CAFF;
+						background-color: #E3F2FF;
+
+						@media @desktop {
+							display: inline;
+						}
+
+						.icon {
+							background-image: url('@{imagesRoot}/finance-icon.svg');
+						}
+
+						.amount {
+							color: #3074E2;
+						}
+					}
+
+					.bonuses {
+						display: flex;
+						justify-content: center;
+						align-items: center;
+						padding: 4px 8px;
+						border-radius: 8px;
+						border: 1px solid #BD9DFE;
+						background-color: #F0E7FF;
+
+						@media @desktop {
+							display: inline;
+						}
+
+						.icon {
+							background-image: url('@{imagesRoot}/bonus-icon.svg');
+						}
+
+						.amount {
+							color: #5333B6;
+						}
+					}
+				}
+
+				.new-order {
+					display: none;
+
+					@media @desktop {
+						display: inline;
+
+						::ng-deep .button {
+							&.small {
+								height: 40px;
+								width: 147px;
+							}
+
+							.text {
+								display: inline-block;
+							}
+						}
+					}
+				}
+
+				.user-info {
+					.user {
+						text-decoration: none;
+						height: 24px;
+	
+						@media @desktop {
+							height: 40px;
+						}
+	
+						.avatar {
+							width: 20px;
+							height: 20px;
+							display: flex;
+							align-items: center;
+							justify-content: center;
+							background-color: #F4F4F4;
+							border-radius: 8px;
+							border: 2px solid #DDD;
+	
+							&:hover {
+								opacity: 0.8;
+							}
+	
+							@media @desktop {
+								width: 36px;
+								height: 36px;
+							}
+						}
+	
+						.avatar-image {
+							background-image: url('@{imagesRoot}/avatar.svg');
+							width: 16px;
+							height: 16px;
+	
+							&:hover {
+								opacity: 0.9;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

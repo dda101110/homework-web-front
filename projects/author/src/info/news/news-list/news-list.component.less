@@ -1,0 +1,26 @@
+news {
+	display: block;
+	margin-bottom: 17px;
+}
+
+.load-more-button {
+	::ng-deep button {
+		border: 2px solid #EBEBEB;
+
+		.text {
+			color: #090909;
+			font-size: 15px;
+			font-family: Inter;
+		}
+
+		&:hover {
+			.text {
+				opacity: 0.6;
+			}
+		}
+	}
+
+	&.submiting ::ng-deep .button {
+		background-color: white !important;
+	}
+}

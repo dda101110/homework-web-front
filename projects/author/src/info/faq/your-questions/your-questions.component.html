@@ -1,0 +1,15 @@
+<filter-content id="your-questions">
+	<div class="section">
+		<div class="info">
+			В этом разделе вы можете задать вопрос ответ на который вы не смоги найти в других разделах, либо сообщить о проблеме
+		</div>
+		@for( message of messages; track message ) {
+			<div [routerLink]="['/faq/chat/', message.id]" class="message">
+				{{message.message}}
+				@if( message.newCount > 0 ) {
+					<span class="new-count">{{message.newCount}}</span>
+				}
+			</div>
+		}
+	</div>
+</filter-content>

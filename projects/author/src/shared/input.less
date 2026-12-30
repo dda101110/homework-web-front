@@ -1,0 +1,79 @@
+p-calendar ::ng-deep span.ui-calendar input[type="text"].ui-inputtext,
+p-phone-country ::ng-deep input {
+	height: 48px;
+	border-radius: 12px;
+	box-sizing: border-box;
+}
+
+.text-input-style,
+input[type="text"],
+input[type="date"],
+input[type="password"],
+p-inputmask ::ng-deep input {
+	color: #090909;
+	position: relative;
+	width: 100%;
+	font-weight: 400;
+	font-size: 15px;
+	line-height: 24px;
+	height: 48px;
+	padding: 12px;
+	background-color: #F4F4F4;
+	outline: none;
+	border: 2px solid #F4F4F4;
+	box-sizing: border-box;
+	border-radius: 12px;
+
+	&.big {
+		height: 48px;
+		border-radius: 12px;
+	}
+
+	&:focus {
+		background-color: #FFF;
+		border: 2px solid #989FA8;
+	}
+
+	&.ng-invalid {
+		&.ng-touched, &.ng-dirty {
+			outline: none;
+			color: #F00;
+			background: #FFE7E6;
+			border: none;
+		}
+	}
+
+	&::-webkit-input-placeholder { /* Chrome/Opera/Safari */
+		font-weight: 400;
+		font-size: 15px;
+		line-height: 24px;
+		color: #989FA8;
+	}
+
+	&::-moz-placeholder { /* Firefox 19+ */
+		font-weight: 400;
+		font-size: 15px;
+		line-height: 24px;
+		color: #989FA8;
+	}
+
+	&:-ms-input-placeholder { /* IE 10+ */
+		font-weight: 400;
+		font-size: 15px;
+		line-height: 24px;
+		color: #989FA8;
+	}
+
+	&:-moz-placeholder { /* Firefox 18- */
+		font-weight: 400;
+		font-size: 15px;
+		line-height: 24px;
+		color: #989FA8;
+	}
+}
+
+/* stylelint-disable-next-line */
+dropdown-comp ::ng-deep .list__items{
+	margin-top: 0;
+	margin-bottom: 0;
+}

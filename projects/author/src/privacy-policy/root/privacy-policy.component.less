@@ -1,0 +1,84 @@
+.content {
+	padding: 10px;
+}
+
+:host ::ng-deep {
+	ol {
+		list-style: none;
+		counter-reset: li;
+	}
+
+	ol li::before {
+		color: #00b8e3;
+		counter-increment: li;
+		content: counters(li,".") ". ";
+	}
+
+	.lower-latin, .lower-roman, .sub-decimal, .disc {
+		list-style: none;
+	}
+
+	.lower-latin li::before {
+		color: #00b8e3;
+		content: "(" counter(li, lower-latin ) ") ";
+	}
+
+	p, ol, ul {
+		margin-top: 20px;
+		margin-bottom: 20px;
+	}
+
+	.lower-roman li::before {
+		color: #00b8e3;
+		content: "(" counter(li,lower-roman ) ") ";
+	}
+
+	.sub-decimal {
+		counter-reset: li;
+	}
+
+	.sub-decimal li::before {
+		color: #00b8e3;
+		content: counter(li, decimal) ") ";
+	}
+
+	.disc li::before {
+		content: counter(li,disc ) " ";
+	}
+
+	.footnotes {
+		position: relative;
+		margin-top: 60px;
+		padding-top: 20px;
+
+		&::before {
+			content: '';
+			position: absolute;
+			width: 30%;
+			top: -10px;
+			left: 0;
+			border-top: 1px solid;
+		}
+	}
+
+	.footnotes li {
+		position: relative;
+		padding-top: 5px;
+		padding-left: 10px;
+	}
+
+	.footnotes li::before {
+		position: absolute;
+		top: 0;
+		left: 0;
+		font-size: 12px;
+		content: counter(li, decimal);
+	}
+
+	.footnote {
+		font-size: 9px;
+		position: relative;
+		bottom: 7px;
+		right: 2px;
+	}
+}

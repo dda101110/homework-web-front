@@ -1,0 +1,255 @@
+@import "./../../shared/device.less";
+
+@headerBgColor: #FFF;
+
+.header {
+	height: 64px;
+	width: 100%;
+	background-color: @headerBgColor;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding-left: 24px;
+	padding-right: 24px;
+	box-sizing: border-box;
+
+	@media @desktop {
+		justify-content: center;
+		padding-left: 0;
+		padding-right: 0;
+	}
+
+	.header-container {
+		max-width: 1140px;
+		justify-content: space-between;
+		width: 100%;
+		background-color: @headerBgColor;
+		display: flex;
+		align-items: center;
+
+		.search-container {
+			position: relative;
+
+			@media @mobile {
+				position: absolute;
+				right: 74px;
+			}
+
+			.search {
+				padding-right: 30px;
+				height: 40px;
+				font-size: 16px;
+				width: 200px;
+				border-radius: 8px;
+				border: 2px solid #989FA8;
+				font-family: Inter;
+			}
+
+			svg-search {
+				position: absolute;
+				right: 13px;
+				top: 9px;
+
+				::ng-deep svg {
+					fill: #989FA8;
+				}
+			}
+		}
+
+		.main-menu {
+			display: flex;
+			flex-flow: row nowrap;
+
+			svg-hwlogo {
+				::ng-deep svg {
+					width: 180px;
+					height: 32px;
+				}
+			}
+		}
+
+		.company-info {
+			.email-link {
+				color: #0085FF;
+			}
+
+			.phone {
+				font-size: 16px;
+				text-decoration: none;
+			}
+
+			svg-mail {
+				position: relative;
+				display: inline-block;
+				width: 22px;
+				height: 12px;
+				margin-right: 13px;
+
+				::ng-deep svg {
+					position: absolute;
+					top: 0;
+				}
+			}
+
+			svg-phone {
+				position: relative;
+				display: inline-block;
+				width: 22px;
+				height: 14px;
+				margin-right: 8px;
+				margin-left: 12px;
+
+				::ng-deep svg {
+					position: absolute;
+					top: 0;
+				}
+			}
+		}
+
+		.widget-menu {
+			display: flex;
+			flex-flow: row nowrap;
+
+			.widget {
+				margin-left: 16px;
+				display: flex;
+				align-items: center;
+				cursor: pointer;
+
+				@media @desktop {
+					margin-left: 32px;
+				}
+
+				&.notifications-widget {
+					position: relative;
+					width: 35px;
+
+					notifications-widget {
+						position: absolute;
+						right: -10px;
+						top: -8px;
+						background-color: transparent;
+						z-index: 8;
+					}
+
+					.notifications-count {
+						display: inline-block;
+						padding: 0 4px;
+						border-radius: 12px;
+						background-color: red;
+						color: white;
+						font-weight: 600;
+						font-size: 12px;
+						line-height: 18px;
+						position: absolute;
+						top: 0;
+						left: 13px;
+					}
+				}
+
+				&:hover {
+					::ng-deep svg {
+						fill: #090909;
+					}
+				}
+			}
+
+			.orders-widget {
+				font-weight: 400;
+				margin-left: 32px;
+
+				&__quantity {
+					font-size: 13px;
+					line-height: 20px;
+					color: #6F767E;
+
+					&--bold {
+						color: #090909;
+						font-weight: 600;
+					}
+				}
+
+				&__status {
+					color: #83BE6E;
+					font-size: 12px;
+					line-height: 16px;
+				}
+			}
+
+			.user-info {
+				margin-left: 16px;
+				cursor: pointer;
+				position: relative;
+
+				.profile-link {
+					text-decoration: none;
+					position: relative;
+					z-index: 9;
+
+					.avatar {
+						text-decoration: none;
+						width: 40px;
+						height: 40px;
+						background-color: #FFD78D;
+						border-radius: 100%;
+						font-weight: 600;
+						font-size: 16px;
+						line-height: 24px;
+						display: flex;
+						align-items: center;
+						justify-content: center;
+
+						&:hover {
+							opacity: 0.8;
+						}
+					}
+				}
+
+				.name {
+					display: none;
+				}
+
+				.avatar-image {
+					border-radius: 100%;
+					margin-right: 19px;
+					width: 40px;
+					height: 40px;
+
+					&:hover {
+						opacity: 0.9;
+					}
+				}
+
+				sub-menu {
+					position: absolute;
+					right: 5px;
+					top: 0;
+					background-color: transparent;
+					z-index: 8;
+				}
+			}
+
+			.svg-icon {
+				height: 24px;
+			}
+		}
+	}
+}
+
+::ng-deep header-comp .ui-widget .ui-dialog-content {
+	padding: 16px !important;
+}
+
+@media @mobile {
+	::ng-deep header-comp .ui-widget {
+		min-height: 100%;
+		border-radius: 0 !important;
+		margin: 0 !important;
+		min-width: 100% !important;
+		max-width: 100% !important;
+
+		.ui-dialog-content {
+			padding: 0 !important;
+		}
+	}
+}

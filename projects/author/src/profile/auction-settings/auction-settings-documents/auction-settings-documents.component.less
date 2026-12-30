@@ -1,0 +1,34 @@
+@import "./../../../shared/device.less";
+@import "./../../../shared/image-path.less";
+
+.section {
+	margin-top: 15px;
+
+	@media @desktop {
+		margin-top: 0;
+	}
+
+	.info {
+		border-radius: 12px;
+		background-color: #ECF5E9;
+		font-size: 12px;
+		color: #83BE6E;
+		margin-bottom: 24px;
+		padding: 12px;
+		padding-left: 48px;
+		background-image: url('../@{imagesRoot}info.svg');
+		background-size: 22px 22px;
+		background-position: 13px 12px;
+		background-repeat: no-repeat;
+
+		&.last {
+			margin-bottom: 0;
+		}
+
+		a {
+			font-size: 12px;
+			color: #2F95FF;
+			line-height: 12px;
+		}
+	}
+}

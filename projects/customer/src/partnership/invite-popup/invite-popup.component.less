@@ -1,0 +1,22 @@
+@import "./../../shared/common.less";
+
+.v-invite-form {
+	display: flex;
+	flex-direction: column;
+
+	&__row {
+		margin-bottom: 20px;
+
+		.error-message {
+			.field-validation-error();
+		}
+
+		&.submit-button {
+			margin-bottom: 0;
+		}
+	}
+
+	&__title {
+		font-weight: bold;
+	}
+}

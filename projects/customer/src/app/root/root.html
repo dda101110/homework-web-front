@@ -1,0 +1,17 @@
+<div class="page-wrapper" [ngClass]="{'ios-cut': isIosMobileApp, 'mobile': !isDesktop}">
+	@if( inlineModel ) {
+		<bonus-gift-inline [model]="inlineModel" class="bonus-gift-inline"></bonus-gift-inline>
+	}
+	<header-comp class="header-comp" [model]="headerModel" [firstNameLetter]="firstNameLetter"></header-comp>
+	<div class="page-content">
+		<router-outlet></router-outlet>
+	</div>
+	<footer-comp class="footer-comp" [ngClass]="{'ios-footer-cut': isIosMobileApp, 'mobile': !isDesktop}" [model]="footerModel"></footer-comp>
+	@if( !isDesktop ) {
+		<nav-links class="footer-container"></nav-links>
+	}
+	@if( popupIconModel != null ) {
+		<popup-icon [model]="popupIconModel"></popup-icon>
+	}
+	<desktop-notifier></desktop-notifier>
+</div>

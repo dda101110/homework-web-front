@@ -1,0 +1,12 @@
+<div class="comment">
+	<div class="title">{{model.authorName}}</div>
+	<div>{{model.text}}</div>
+	<div class="date">{{model.createdAt}}</div>
+	@if( model.hwAnswer ) {
+		<div class="hw-comment">
+			<div  class="title">Хоумворк</div>
+			<div>{{model.hwAnswer}}</div>
+			<div class="date">{{model.answeredAt}}</div>
+		</div>
+	}
+</div>

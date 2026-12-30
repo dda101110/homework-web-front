@@ -1,0 +1,107 @@
+@import "./../../shared/framework.less";
+
+.partnership-faq {
+	margin-bottom: 16px;
+	display: flex;
+	flex-direction: column;
+	background-color: white;
+	border-radius: 16px;
+	padding: 24px;
+
+	&__header {
+		font-family: Montserrat;
+		font-weight: 700;
+		font-size: 22px;
+		line-height: 28px;
+	}
+
+	&__text {
+		font-weight: 400;
+		font-size: 15px;
+		line-height: 24px;
+		margin-top: 16px;
+	}
+
+	collapser {
+		margin-top: 16px;
+
+		.collapser-text {
+			font-weight: 400;
+			font-size: 15px;
+			line-height: 24px;
+		}
+
+		::ng-deep .collapser-text ul {
+			list-style-type: disc;
+			margin-left: 15px;
+		}
+
+		::ng-deep .collapser-text ul.numeric {
+			list-style-type: decimal;
+		}
+
+		.collapser-list {
+			list-style-position: outside;
+			margin-left: 20px;
+
+			li {
+				margin-bottom: 10px;
+			}
+		}
+	}
+}
+
+.partnership-info {
+	margin-bottom: 16px;
+	display: flex;
+	flex-direction: column;
+	background: white;
+	border-radius: 16px;
+	padding: 24px;
+	margin-top: 16px;
+
+	&-pic {
+		background: url('@{imagesRoot}partnership/partnership-pic.jpg');
+		width: 100%;
+		background-size: cover;
+		height: 200px;
+		background-repeat: no-repeat;
+		background-position: center bottom;
+		background-color: #F9F9F9;
+	}
+
+	&-container {
+		margin-top: 16px;
+		color: #090909;
+
+		&__header {
+			font-family: Montserrat;
+			font-weight: 700;
+			font-size: 24px;
+			line-height: 30px;
+		}
+
+		&__text {
+			margin-top: 16px;
+			font-family: Inter;
+			font-style: normal;
+			font-weight: 400;
+			font-size: 15px;
+			line-height: 24px;
+		}
+	}
+
+	@media( min-width: 500px ) {
+		&-pic {
+			background-size: contain;
+		}
+	}
+
+	@media @desktop {
+		margin-top: 0;
+
+		&-pic {
+			height: 320px;
+		}
+	}
+}

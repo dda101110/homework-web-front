@@ -1,0 +1,25 @@
+<main>
+	@if( etxtReportModel !== undefined ) {
+		<div class="content">
+			<div class="file-name">{{etxtReportModel.fileName}}</div>
+			<div class="t-header">
+				Исходный текст
+			</div>
+			<div class="text" [innerHTML]="etxtReportModel.text | safeHtml"></div>
+			@if( etxtReportModel.urls.length > 0 ) {
+				<div>
+					@for( urlElement of etxtReportModel.urls; track urlElement ) {
+						<div>
+							<p class="url">
+								<span [ngStyle]="{'background-color': urlElement.color}">&nbsp;&nbsp;&nbsp;</span>
+								Найдено {{ (100 - urlElement.uniqueness) }}% совпадений по адресу:
+								<a href="{{urlElement.url}}">{{urlElement.url}}</a>
+							</p>
+						</div>
+					}
+				</div>
+			}
+			<p>Оригинальность: {{etxtReportModel.uniq}}</p>
+		</div>
+	}
+</main>

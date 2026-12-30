@@ -1,0 +1,15 @@
+<div class="title">
+	Финансы
+</div>
+
+<filters>
+	<filter id="planned-payouts" [toggleOnClick]="false" [active]="true">Ожидаемые выплаты</filter>
+	<filter id="processed-payouts" [toggleOnClick]="false">История платежей</filter>
+	@if( canShowBills ) {
+		<filter id="bills" [toggleOnClick]="false">Чеки</filter>
+	}
+</filters>
+
+<page-template #pageTemplate
+	[leftColumnBlocksForDesktop]="leftColumnBlocksForDesktop" [rightColumnBlocksForDesktop]="rightColumnBlocksForDesktop" [blocksForMobile]="blocksForMobile">
+</page-template>

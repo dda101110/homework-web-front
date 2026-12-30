@@ -1,0 +1,63 @@
+@import "./../../shared/framework.less";
+@import "./../../shared/common.less";
+
+.v-claim {
+	margin-bottom: 16px;
+	display: flex;
+	flex-direction: column;
+	background: white;
+	border-radius: 16px;
+	padding: 24px;
+	overflow: hidden;
+
+	&-tabs {
+		margin-bottom: 16px;
+		display: flex;
+		flex-direction: row;
+		min-width: 455px;
+
+		&__step {
+			padding: 11px 24px;
+			font-weight: 600;
+			font-size: 15px;
+			line-height: 18px;
+			color: #6F767E;
+
+			&.active {
+				background-color: #FFE7E6;
+				border-radius: 8px;
+				color: #F00;
+			}
+		}
+	}
+
+	.error-message {
+		.validation-error();
+	}
+
+	&-navigation {
+		border-top: 1px solid #EBEBEB;
+		margin-top: 16px;
+		padding-top: 16px;
+		display: flex;
+		flex-direction: row;
+
+		&__back {
+			border: 1px solid #EBEBEB;
+			border-radius: 12px;
+			display: flex;
+			flex-direction: column;
+			margin-right: 16px;
+			cursor: pointer;
+
+			svg-arrow {
+				margin: auto 15px;
+				height: 15px;
+			}
+
+			&:hover {
+				opacity: 0.8;
+			}
+		}
+	}
+}

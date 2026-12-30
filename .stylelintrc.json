@@ -1,0 +1,39 @@
+{
+  "extends": [ "stylelint-config-standard" ],
+  "customSyntax": "postcss-less",
+  "ignoreFiles": [
+    "projects/homework-shared/src/lib/**/*.less",
+    "projects/customer/src/shared/normalize.less"
+  ],
+  "rules": {
+    "selector-pseudo-element-no-unknown": [
+      true,
+      { "ignorePseudoElements": [ "ng-deep" ] }
+    ],
+    "media-query-no-invalid": [
+      null
+    ],
+    "import-notation": [
+      "string"
+    ],
+    "selector-pseudo-class-no-unknown": [
+      true,
+      {
+        "ignorePseudoClasses": [ "ng-deep" ]
+      }
+    ],
+    "selector-type-no-unknown": [
+      null
+    ],
+    "selector-no-vendor-prefix": [
+      null
+    ],
+    "font-family-no-missing-generic-family-keyword": [
+      true,
+			{ "ignoreFontFamilies": [ "Montserrat", "Inter", "JetBrains Mono" ] }
+    ],
+    "media-feature-range-notation": [
+      "prefix"
+    ]
+  }
+}

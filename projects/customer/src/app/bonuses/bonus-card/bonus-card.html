@@ -1,0 +1,47 @@
+<div class="bonus-card">
+	<div class="header">
+		<div class="bonus-icon">
+			<div class="icon"></div>
+		</div>
+		<span class="amount">{{Model.amount}} бонусов</span>
+	</div>
+	@if( Model.progressBar ) {
+		<div class="progress">
+			<div class="dates">
+				<span class="days-left">осталось {{Model.progressBar.daysLeft}} дней</span>
+				<span class="valid-through-date">до {{Model.progressBar.validThrough}}</span>
+			</div>
+			<div class="progress-bar">
+				<div class="progress-bar-fill" [ngStyle]="{'width.%': Model.progressBar.percentage}"></div>
+			</div>
+		</div>
+	}
+	<div class="restrictions">
+		<div class="text">Скидка до {{Model.amount}} рублей @if( Model.percentage ) {
+			<span>, но не более {{Model.percentage}}% от стоимости заказа</span>
+		}
+		на следующие типы работ:
+	</div>
+	<div class="work-types">
+		@for( workType of displayedItems; track workType ) {
+			<div class="work-type">
+				{{workType}}
+			</div>
+		}
+		@if( Model.availableWorkTypes.length > displayedItems.length ) {
+			<span class="work-type additional" (click)="showWorkTypesPopup()">
+				+ еще {{Model.availableWorkTypes.length - this.displayedItems.length}}
+			</span>
+		}
+	</div>
+	@if( showAccept ) {
+		<div>
+			<div class="accept"(click)="accept()">Применить</div>
+		</div>
+	}
+</div>
+<div class="info">
+	<svg-info class="info-icon" [color]="infoColor"></svg-info>
+	<span class="text">Чтобы использовать этот бонус, выберите его во время оплаты после оценки заказа</span>
+</div>
+</div>

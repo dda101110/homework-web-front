@@ -1,0 +1,55 @@
+.adjustments-fourth-form {
+	&__title {
+		font-family: Montserrat;
+		font-weight: 700;
+		font-size: 22px;
+		line-height: 28px;
+	}
+
+	.text-area-style {
+		height: 120px;
+		margin: 16px 0;
+	}
+
+	&-navigation {
+		margin-top: 16px;
+		display: flex;
+		flex-direction: row;
+
+		&__button {
+			width: 100%;
+			height: 20px;
+			text-align: center;
+			padding: 15px 0;
+			background: #2F95FF;
+			border-radius: 12px;
+			cursor: pointer;
+			font-weight: 600;
+			font-size: 15px;
+			line-height: 18px;
+			color: white;
+
+			&--forward {
+				margin-right: 16px;
+				background-color: #6F767E;
+				height: unset;
+				border: none;
+
+				&.active {
+					background-color: #2F95FF;
+				}
+			}
+
+			svg-arrow {
+				right: 11px;
+				top: 2px;
+				position: relative;
+			}
+		}
+	}
+
+	warning-message {
+		margin-top: 16px;
+		display: block;
+	}
+}

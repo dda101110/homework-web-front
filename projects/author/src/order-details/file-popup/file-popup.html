@@ -1,0 +1,56 @@
+<popup [(visible)]="displayPopup" appendTo="body" [showHeader]="false">
+
+	<form [formGroup]="form" class="form">
+
+		<div class="title">Прикрепить файл</div>
+		<div class="label">Выберите тип прикрепленного файла и нажмите отправить</div>
+
+		@for( file of uploadedFiles; track file; let i = $index ) {
+			<div
+				class="file" [ngClass]="{'file-with-error': getErrors(file.originalFile).length>0}">
+				<div>
+					<div class="file-info">
+						<div class="icon"></div>
+						<div class="file-name">{{file.name}}</div>
+						@if( !file.tempId ) {
+							<div class="file-preloader">
+								<svg-preloader></svg-preloader>
+							</div>
+						}
+						@if( file.tempId ) {
+							<div class="file-size">{{getFileSize(file.size)}}</div>
+						}
+						@if( ( file.tempId || getErrors( file ).length > 0 ) ) {
+							<div class="file-remove" (click)="removeFile(i)"></div>
+						}
+					</div>
+					<dropdown-comp [items]="options"
+						[value]="file.type"
+					[styleClass]="'dropdown'" [isFormStyle]="false" (onChange)="file.type=$event.value"></dropdown-comp>
+					@if( file.type == FileToCustomerType.ToOriginalityImprovement ) {
+						<warning-message
+						colorClass="green" message="Обратите внимание, что на повышение оригинальности принимается только работа целиком."></warning-message>
+					}
+					@if( getErrors( file.originalFile ).length > 0 ) {
+						<div class="file-errors">
+							@for( error of getErrors( file.originalFile ); track error ) {
+								<div class="file-error">
+									<div>{{error.message}}</div>
+								</div>
+							}
+						</div>
+					}
+				</div>
+			</div>
+		}
+
+
+		<disappearing-message type="fail" [(message)]="errorMessage"></disappearing-message>
+
+		<div class="buttons">
+			<custom-button class="send" type="submit" (submit)="onSubmit($event)" colorClass="blue" sizeClass="normal" text="Отправить файлы" fillContainer="true" centerTextAlignment="true"></custom-button>
+
+			<custom-button class="white-button" type="submit" (submit)="onCancel($event)" fillContainer="true" centerTextAlignment="true" sizeClass="normal" buttonColorStyle="#FFFFFF" text="Отмена"></custom-button>
+		</div>
+	</form>
+</popup>

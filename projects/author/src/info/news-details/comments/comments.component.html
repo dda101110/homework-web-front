@@ -1,0 +1,23 @@
+@if( comments ) {
+	<div class="section">
+		<div>
+			<span class="title">Комментарии</span>
+			@if( comments.length > 0 ) {
+				<span class="comment-counter">{{comments.length}}</span>
+			}
+		</div>
+		@for( comment of comments; track comment ) {
+			<comment [model]="comment"></comment>
+		}
+		@if( !newsCommentDisabled ) {
+			<div>
+				<form class="order-form" [formGroup]="form">
+					<div class="title small" [class.no-comment]="comments.length==0">Оставить комментарий</div>
+					<textarea class="text-input-style text-area-style" type="text" textInputFormStyle formControlName="text" required placeholder="Текст комментария..."></textarea>
+					<disappearing-message type="fail" [(message)]="errorMessage"></disappearing-message>
+					<custom-button type="submit" (submit)="onSubmit($event)" [form]="form" colorClass="red" sizeClass="big" text="Отправить" [disabled]="!form.valid"></custom-button>
+				</form>
+			</div>
+		}
+	</div>
+}

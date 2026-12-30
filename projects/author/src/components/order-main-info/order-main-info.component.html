@@ -1,0 +1,56 @@
+
+@if( showOrderNumber ) {
+	<div class="order-info">
+		<div class="order-number">№ {{model.number}} {{model.workTypeName}}</div>
+		<high-loyal-label [model]="model.orderLabel"></high-loyal-label>
+	</div>
+}
+<div class="subject">{{model.subjectName}}@if( model.subjectFreeText ) {
+	<span> ({{model.subjectFreeText}})</span>
+	}<span>:</span></div>
+	@if( !orderId ) {
+		<div class="topic">{{model.topic}}</div>
+	}
+	@if( orderId ) {
+		<a class="topic topic-link" (click)="topicLink($event, model.workType)" href="{{rootUrl}}/orders/{{orderId}}" target="_blank">{{model.topic}}</a>
+	}
+	<div class="requirements">
+		@if( model.pageCount ) {
+			<div class="requirement">
+				<svg-page></svg-page>
+				<span>{{model.pageCount}} стр.</span>
+			</div>
+		}
+		@if( model.originality>0 ) {
+			<div class="requirement">
+				<svg-originality></svg-originality>
+				<span>
+					{{model.originalityDescription}}:
+					{{model.originality}}
+				</span>
+			</div>
+		}
+		<div class="requirement">
+			<svg-font-param></svg-font-param>
+			<span>
+				{{model.fontSize}} / {{model.lineSpacing}}
+			</span>
+		</div>
+	</div>
+
+	@if( hasFiles ) {
+		<div class="task-files">Есть файлы с заданием</div>
+	}
+
+	@if( model.deadlines?.length > 0 ) {
+		<div class="deadlines">
+			@for( deadline of model.deadlines; track deadline ) {
+				<div class="deadline-message {{deadline.css}}" title="{{deadline.adviceTitle}}">
+					{{deadline.header}} <span class="advice">{{deadline.adviceText}}</span>
+				</div>
+			}
+		</div>
+	}
+
+	<template #disserInfoPopupContainer>
+	</template>

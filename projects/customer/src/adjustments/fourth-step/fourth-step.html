@@ -1,0 +1,15 @@
+<form [formGroup]="fourthStepForm" class="adjustments-fourth-form">
+		<div class="adjustments-fourth-form__title">
+				Для подтверждения проблем с оригинальностью прикрепите отчет о проверке
+		</div>
+
+		<textarea class="text-input-style text-area-style" formControlName="originalityDescription" (input)="onTextInput()" id="feedback" placeholder="Напишите здесь..." required></textarea>
+
+		<fileuploader #files [parentFormGroup]="fourthStepForm" multiple="true" inputId="adjustments-fourth-file" maxFileSize="{{1024 * 1024 * 3}}"></fileuploader>
+
+		<div class="adjustments-fourth-form-navigation">
+				<input type="submit" (submit)="submit($event)" [ngClass]="{'active': submitButtonEnabled}" class="adjustments-fourth-form-navigation__button adjustments-fourth-form-navigation__button--forward" value="Продолжить"/>
+				<div (click)="back()" class="adjustments-fourth-form-navigation__button adjustments-fourth-form-navigation__button--back"><svg-arrow colorClass="white"></svg-arrow>Назад</div>
+		</div>
+		<warning-message colorClass="red" message="Обязательно приложите отчет об оригинальности"></warning-message>
+</form>

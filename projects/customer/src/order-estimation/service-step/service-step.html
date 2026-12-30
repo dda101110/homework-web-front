@@ -1,0 +1,9 @@
+<div class="step">
+	<div class="title">Рекомендовали бы вы наш сервис друзьям и знакомым?</div>
+
+	<custom-button type="submit" multiSubmitFor="service" text="Нет, не буду рекомендовать" (submit)="onSubmit($event,1)"></custom-button>
+	<custom-button type="submit" multiSubmitFor="service" text="Маловероятно" (submit)="onSubmit($event,2)"></custom-button>
+	<custom-button type="submit" multiSubmitFor="service" text="Затрудняюсь ответить" (submit)="onSubmit($event,3)"></custom-button>
+	<custom-button type="submit" multiSubmitFor="service" text="При удобном случае" (submit)="onSubmit($event,4)"></custom-button>
+	<custom-button type="submit" multiSubmitFor="service" text="Да, обязательно порекомендую" (submit)="onSubmit($event,5)"></custom-button>	
+</div>

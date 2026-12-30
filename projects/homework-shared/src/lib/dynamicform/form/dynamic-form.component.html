@@ -1,0 +1,33 @@
+<div class="dynamic-form">
+	<form (ngSubmit)="onSubmit()" [formGroup]="form">
+		@for( questionsGroup of ( questions | groupedQuestions ); track questionsGroup ) {
+			<div class="form-row">
+				<div class="group-container">
+					@if( questionsGroup.key != '' ) {
+						<label class="form-row__label">{{questionsGroup.key}}</label>
+					}
+					<div class="questions-container">
+						@for( question of questionsGroup.values; track question ) {
+							<df-question class="question form-{{question.controlType}} {{question.additionalClassForRoot}}" [question]="question" [form]="form"></df-question>
+						}
+					</div>
+				</div>
+			</div>
+		}
+		@if( !autoSubmit ) {
+			<div class="form-row">
+				<div class="form-button">
+					<div class="container">
+						<custom-button type="submit" colorClass="red" sizeClass="big" text="Submit button" disabled="{{!form?.valid}}"></custom-button>
+						<ng-content></ng-content>
+					</div>
+				</div>
+			</div>
+		}
+	</form>
+	@if( payLoad ) {
+		<div class="form-row">
+			<strong>Saved the following values</strong><br>{{payLoad}}
+		</div>
+	}
+</div>

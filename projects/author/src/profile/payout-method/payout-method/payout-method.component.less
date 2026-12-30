@@ -1,0 +1,211 @@
+.section {
+	.title {
+		font-size: 18px;
+		color: #090909;
+		font-weight: bold;
+		font-family: Montserrat;
+		margin-bottom: 16px;
+	}
+
+	.payout-form {
+		.payout-block {
+			border: 2px solid #EBEBEB;
+			border-radius: 8px;
+			padding: 16px;
+
+			.row {
+				width: 100%;
+				box-sizing: border-box;
+				display: inline-block;
+				margin-bottom: 16px;
+
+				.number-container {
+					position: relative;
+
+					.button-container {
+						display: flex;
+						position: absolute;
+						top: 9px;
+						right: 0;
+
+						.save-button {
+							border-radius: 12px;
+							background-color: #2F95FF;
+							color: white;
+							display: inline-block;
+							height: 30px;
+							margin-right: 5px;
+
+							::ng-deep button {
+								padding: 5px;
+								height: 30px;
+							}
+						}
+					}
+				}
+
+				.custom-warning-message {
+					display: flex;
+					flex-direction: row;
+					border-radius: 8px;
+					padding: 12px;
+					background-color: #E3F2FF;
+
+					.text {
+						color: #2F95FF;
+						font-size: 12px;
+						margin-left: 13px;
+						line-height: 20px;
+
+						span {
+							cursor: pointer;
+							text-decoration: underline;
+						}
+					}
+
+					.icon {
+						margin-top: auto;
+						margin-bottom: auto;
+						height: 20px;
+
+						svg {
+							width: 20px;
+							height: 20px;
+
+							path {
+								fill: #2F95FF;
+							}
+						}
+					}
+				}
+			}
+
+			input:disabled{
+				background-color: #ebebe4;
+				color: #999;
+			}
+
+			.label {
+				font-weight: 600;
+				font-size: 13px;
+				margin-bottom: 8px;
+
+				&-required {
+					color: red;
+				}
+			}
+
+			.change-requisites {
+				margin-top: 16px;
+
+				button.change-requisites, ::ng-deep .warning-message {
+					margin-top: 16px;
+				}
+			}
+			
+			
+		}
+
+		.button {
+			margin-top: 24px;
+		}
+	}
+}
+
+button.blue {
+	background-color: #2F95FF;
+	height: 40px;
+	border-radius: 8px;
+	padding: 12px 15px;
+	font-weight: 600;
+	font-size: 13px;
+	line-height: 16px;
+	border: none;
+	color: #FFF;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
+
+
+	&:hover {
+		background-color: #3186F6;
+	}
+}
+
+button.blue:disabled {
+	background-color: #6f767e;
+	cursor: default;
+
+	&:hover {
+		background-color: #6f767e;
+	}
+}
+
+.arrow-after {
+	position: relative;
+	height: 12px;
+	width: 12px;
+	margin-left: 8px;
+
+	&::before {
+		content: '';
+		display: block;
+		border-bottom: 1px solid white;
+		width: 12px;
+		margin-top: 6px;
+	}
+
+	&::after {
+		content: '';
+		display: block;
+		border-bottom: 1px solid white;
+		border-right: 1px solid white;
+		width: 8px;
+		height: 8px;
+		transform: rotate(-45deg);
+		margin-top: -5px;
+		margin-left: 2px;
+	}
+}
+
+ /* Tooltip container */
+ .tooltip {
+	position: relative;
+	display: inline-block;
+	border-bottom: 1px dotted black;
+  }
+  
+  .tooltip .tooltiptext {
+	visibility: hidden;
+	width: 320px;
+	background-color: #555;
+	color: #fff;
+	text-align: center;
+	padding: 5px 0;
+	border-radius: 6px;
+	position: absolute;
+	z-index: 4;
+	bottom: 125%;
+	left: 50%;
+	margin-left: -60px;
+	opacity: 0;
+	transition: opacity 0.3s;
+  }
+  
+  /* Tooltip arrow */
+  .tooltip .tooltiptext::after {
+	content: "";
+	position: absolute;
+	top: 100%;
+	left: 50%;
+	margin-left: -100px;
+	border-width: 5px;
+	border-style: solid;
+	border-color: #555 transparent transparent;
+  }
+  
+  .tooltip:hover .tooltiptext {
+	visibility: visible;
+	opacity: 1;
+  } 

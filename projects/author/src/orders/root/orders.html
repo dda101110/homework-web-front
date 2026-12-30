@@ -1,0 +1,22 @@
+<main>
+	<h1 class="page-title">{{title}}</h1>
+	<filters>
+		@for( state of tabsInfo; track state ) {
+			<filter (filterClick)="changeTab(state)" title="{{getStateDescription(state.orderState)}}" id="{{getId(state.orderState)}}" [toggleOnClick]=false [active]="state.orderState==tabOrderState">
+				<span>{{getStateDescription(state.orderState)}}</span>
+				<span class="counts">
+					@if( state.ordersCount>0 ) {
+						<span class="orders-count">{{state.ordersCount}}</span>
+					}
+					@if( state.unreadMessageCount>0 ) {
+						<span class="unread-message-count">+ {{state.unreadMessageCount}}</span>
+					}
+				</span>
+			</filter>
+		}
+	</filters>
+	@if( moveTopVisible ) {
+		<div class="move-up" (click)="moveTop($event)"></div>
+	}
+	<page-template #pageTemplate [(leftColumnBlocksForDesktop)]="leftColumnBlocksForDesktop" [(rightColumnBlocksForDesktop)]="rightColumnBlocksForDesktop" [(blocksForMobile)]="blocksForMobile"></page-template>
+</main>

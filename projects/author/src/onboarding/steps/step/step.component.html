@@ -1,0 +1,24 @@
+<div class="step" [ngClass]="{'active' : done}">
+	<div class="top">
+		<p class="title">{{title}}</p>
+		<checkbox class="is-done" [checked]="done" [checkedPartially]="false" [binary]="true" [disabled]="true"></checkbox>
+	</div>
+	<div class="bottom">
+		<div>
+			@switch( icon ) {
+				@case( IconType.Search ) {
+					<svg-search-list></svg-search-list>
+				}
+				@case( IconType.Play ) {
+					<svg-play></svg-play>
+				}
+				@case( IconType.Check ) {
+					<svg-check></svg-check>
+				}
+			}
+		</div>
+		<span class="text">{{text}}</span>
+		<div class="dot"></div>
+		<span class="text">{{minutes}} мин</span>
+	</div>
+</div>

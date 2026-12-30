@@ -1,0 +1,44 @@
+<div class="section">
+	<div class="title">
+		Хотите работать автором?
+	</div>
+	<div class="line"></div>
+	<div class="content">
+		<warning-message colorClass="blue" message="Укажите адрес электронной почты  и примите условия сотрудничества."></warning-message>
+
+		<form class="info-form" [formGroup]="form">
+			<div class="label">
+				Укажите адрес электронной почты: <span class="required">*</span>
+			</div>
+			<input type="text" textInputFormStyle formControlName="email" placeholder="pochta@mail.ru" required />
+			@if( needPassword ) {
+				<div class="label">
+					Укажите пароль: <span class="required">*</span>
+				</div>
+			}
+			@if( needPassword ) {
+				<input type="password" textInputFormStyle formControlName="password" required placeholder="Пароль" />
+			}
+		</form>
+
+		<div class="label">
+			Примите условия: <span class="required">*</span>
+		</div>
+
+		<div class="rules" [class.invalid]="acceptErrors">
+			<div class="rule">
+				<checkbox [(ngModel)]="rulesAccepted" [binary]="true" [checkedPartially]="false"></checkbox><div class="checkbox-text">Принимаю <a href="api/get-author-rules-doc">Условия сотрудничества</a></div>
+			</div>
+			<div class="rule">
+				<checkbox [(ngModel)]="offerAccepted" [binary]="true" [checkedPartially]="false"></checkbox><div class="checkbox-text">Принимаю <a class="link" href="./get-offer-hw">Пользовательское соглашение</a></div>
+			</div>
+			<div class="rule">
+				<checkbox [(ngModel)]="privatePolicyAccepted" [binary]="true" [checkedPartially]="false"></checkbox><div class="checkbox-text">Даю согласие на обработку персональных данных согласно <a href="./privacy-policy/" target="_blank">Политике конфиденциальности</a></div>
+			</div>
+		</div>
+
+		<disappearing-message type="fail" [(message)]="errorMessage"></disappearing-message>
+
+		<custom-button type="submit" colorClass="blue" text="Продолжить" (submit)="forward($event)" [disabled]="!form.valid"></custom-button>
+	</div>
+</div>

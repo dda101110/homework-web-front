@@ -1,0 +1,237 @@
+@imagesRoot: '../assets/images/';
+
+.button {
+  border: none;
+  color: #FFF;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+
+  .text {
+    position: relative;
+  }
+
+  &:disabled {
+    background-color: #6F767E;
+  }
+
+  &.center-text-alignment {
+    justify-content: center;
+  }
+
+  &.fill-container {
+    width: 100%;
+  }
+
+  &.big {
+    min-width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    padding: 15px 18px;
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 18px;
+  }
+
+  &.normal {
+    height: 40px;
+    border-radius: 8px;
+    padding: 12px 15px;
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 16px;
+  }
+
+  &.small {
+    height: 32px;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 16px;
+  }
+
+  &.custom-height {
+    height: 100%;
+    border-radius: 12px;
+    padding: 12px 15px;
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 16px;
+    font-family: Inter;
+  }
+
+  &.full-width {
+    width: 100%;
+  }
+
+  &.red {
+    background-color: #F00;
+
+    &:hover {
+      background-color: #F10000
+    }
+  }
+
+  &.blue {
+    background-color: #2F95FF;
+
+    &:hover {
+      background-color: #3186F6;
+    }
+  }
+
+  &.green {
+    background-color: #83BE6E;
+
+    &:hover {
+      background-color: #71B355;
+    }
+  }
+
+  &.white {
+    color: #090909;
+    background-color: #FFF;
+    border: 2px solid #EBEBEB;
+
+    &:hover {
+      border: 2px solid #090909;
+    }
+  }
+
+  &.none {
+    color: #090909;
+    background-color: transparent;
+  }
+
+  &.gray {
+    color: #FFF;
+    background-color: #6F767E;
+  }
+
+  &.purple {
+    background-color: #8850FF;
+
+    &:hover {
+      background-color: #8850FF;
+    }
+  }
+
+  &.claim .text::before {
+    content: '';
+    width: 23px;
+    height: 22px;
+    background-image: url('@{imagesRoot}/warning.svg');
+    display: block;
+    position: absolute;
+    top: -6px;
+    left: -39px;
+  }
+
+  &.telegram {
+    border: 2px solid #2AABEE;
+    color: #090909;
+    background-color: #FFF;
+
+    &:hover {
+      background-color: #229ED933;
+    }
+
+    .text::before {
+      content: '';
+      width: 20px;
+      height: 20px;
+      background-image: url('@{imagesRoot}/telegram-logo.svg');
+      background-size: 20px 20px;
+      display: block;
+      position: absolute;
+      top: -2px;
+      left: -36px;
+    }
+  }
+
+  &.whatsapp {
+    border: 2px solid #60D66A;
+    color: #090909;
+    background-color: #FFF;
+
+    &:hover {
+      background-color: #ECF5E9;
+    }
+
+    .text::before {
+      content: '';
+      width: 20px;
+      height: 20px;
+      background-image: url('@{imagesRoot}/whatsapp-logo.svg');
+      background-size: 20px 20px;
+      display: block;
+      position: absolute;
+      top: -2px;
+      left: -36px;
+    }
+  }
+
+  &.messengers {
+    justify-content: start;
+    padding-left: 52px;
+    position: relative;
+
+    &:after {
+      content: '';
+      border: solid #6F767E;
+      border-width: 0 2px 2px 0;
+      display: inline-block;
+      padding: 3px;
+      transform: rotate(-45deg);
+      -webkit-transform: rotate(-45deg);
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      width: 1px;
+      height: 1px;
+    }
+  }
+
+  &:disabled {
+    background-color: #6F767E;
+
+    &:hover {
+      background-color: #6F767E;
+    }
+  }
+
+  .cross-before, .cross-after {
+    position: relative;
+    height: 12px;
+    width: 12px;
+
+    &:before, &:after {
+      content: '';
+      height: 12px;
+      width: 2px;
+      background-color: #FFF;
+      display: inline-block;
+      margin-bottom: 3px;
+    }
+
+    &:after {
+      transform: rotate(90deg);
+      margin-left: -2px;
+    }
+  }
+
+  .cross-before ~ .text {
+    margin-left: 14px;
+  }
+
+  .text ~ .cross-after {
+    margin-left: 14px;
+  }
+}
+
+::ng-deep .submiting .button {
+    background-color: #6F767E !important;
+    cursor: wait;
+}

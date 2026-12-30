@@ -1,0 +1,265 @@
+@import "./../../shared/framework.less";
+
+.order-card {
+	display: flex;
+	flex-direction: column;
+	padding: 24px;
+	background-color: #FFF;
+	border-radius: 24px;
+	margin-bottom: 16px;
+
+	@media @desktop {
+		flex-direction: row;
+		justify-content: space-between;
+	}
+
+	&:hover {
+		box-shadow: 1px 5px 17px 0 rgb(0 0 0 / 10%);
+	}
+
+	.common-info {
+		display: flex;
+		flex-direction: column;
+
+		@media @desktop {
+			width: 100%;
+			padding-right: 24px;
+		}
+
+		.order-number {
+			font-family: Montserrat;
+			font-style: normal;
+			font-weight: 700;
+			font-size: 18px;
+			line-height: 24px;
+			letter-spacing: 0.01em;
+			margin-bottom: 16px;
+		}
+
+		.messages, .new-messages {
+			font-weight: 600;
+			font-size: 12px;
+			line-height: 16px;
+			display: flex;
+			align-items: center;
+			cursor: pointer;
+
+			::ng-deep svg {
+				padding-right: 9px;
+				padding-top: 3px;
+			}
+		}
+
+		.worktype-createdat-and-messages {
+			display: flex;
+			margin-bottom: 16px;
+			align-items: center;
+
+			.work-type {
+				font-size: 12px;
+				line-height: 16px;
+				display: flex;
+				align-items: center;
+				color: #5B626A;
+				padding: 4px 12px;
+				background-color: #EBEBEB;
+				margin-right: 13px;
+				border-radius: 12px;
+			}
+
+			.created-at {
+				font-size: 12px;
+				line-height: 16px;
+				display: flex;
+				align-items: center;
+				color: #6F767E;
+				margin-right: 19px;
+
+				.calendar {
+					padding-top: 3px;
+					padding-right: 3px;
+
+					::ng-deep svg {
+						height: 16px;
+					}
+				}
+			}
+		}
+
+		.messages {
+			color: #6F767E;
+		}
+
+		.new-messages {
+			color: #F00;
+		}
+
+		.topic-section {
+			margin-bottom: 40px;
+
+			.title {
+				font-size: 12px;
+				line-height: 16px;
+				color: #6F767E;
+				margin-bottom: 4px;
+			}
+
+			.topic {
+				font-weight: 600;
+				font-size: 15px;
+				line-height: 24px;
+			}
+		}
+	}
+
+	.payment-info {
+		display: flex;
+		flex-direction: column;
+
+		@media @desktop {
+			min-width: 324px;
+		}
+
+		.order-state {
+			font-weight: 600;
+			font-size: 13px;
+			line-height: 20px;
+			display: flex;
+			align-items: center;
+			margin-bottom: 16px;
+
+			&::before {
+				content: '';
+				height: 8px;
+				width: 8px;
+				display: inline-block;
+				margin-right: 8px;
+				border-radius: 100%;
+			}
+
+			&--1 {
+				&::before {
+					background-color: #fc0;
+				}
+			}
+
+			&--2 {
+				&::before {
+					background-color: #eb1c23;
+				}
+			}
+
+			&--3 {
+				&::before {
+					background-color: #72c441;
+				}
+			}
+
+			&--4,
+			&--8,
+			&--9,
+			&--10,
+			&--11 {
+				&::before {
+					background-color: #78bf4d;
+				}
+			}
+
+			&--5 {
+				&::before {
+					background-color: #ff6846;
+				}
+			}
+
+			&--6,
+			&--7 {
+				&::before {
+					background-color: #F00;
+				}
+			}
+		}
+
+		.no-price, .paid {
+			font-weight: 400;
+			font-size: 12px;
+			line-height: 16px;
+			margin-bottom: 16px;
+		}
+
+		.prices {
+			display: flex;
+			flex-direction: column;
+			margin-bottom: 16px;
+
+			.price-with-discount {
+				display: flex;
+				align-items: baseline;
+
+				.price {
+					font-weight: 600;
+					font-size: 24px;
+					line-height: 32px;
+					margin-right: 8px;
+				}
+
+				.discount-price {
+					margin-right: 8px;
+					font-weight: 600;
+					font-size: 15px;
+					line-height: 24px;
+					color: #6F767E;
+					text-decoration: line-through;
+				}
+
+				.discount {
+					font-weight: 600;
+					font-size: 15px;
+					line-height: 24px;
+					color: #F00;
+				}
+			}
+
+			.pay-till {
+				font-size: 12px;
+				line-height: 16px;
+			}
+
+			.prepay-info {
+				font-weight: 400;
+				font-size: 12px;
+				line-height: 16px;
+				margin-bottom: 16px;
+			}
+		}
+	}
+
+	.buttons {
+		display: flex;
+		flex-direction: column;
+
+		custom-button {
+			&:not(:last-child) {
+				margin-bottom: 16px;
+			}
+		}
+
+		.chat-with-manager {
+			@media @desktop {
+				display: none;
+			}
+
+			::ng-deep .text-after {
+				margin-left: 8px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				min-width: 17px;
+				height: 16px;
+				padding: 4px;
+				background: #FFC7B8;
+				color: #F00;
+				border-radius: 100%;
+			}
+		}
+	}
+}

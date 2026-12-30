@@ -1,0 +1,23 @@
+<main>
+	@if( !isDesktop && !isIosMobileApp ) {
+		<mobile-slider></mobile-slider>
+	}
+	@if( isDesktop || isIosMobileApp ) {
+		<h1 [ngClass]="{'ios-title':isIosMobileApp}" class="page-title">{{title}}</h1>
+	}
+	@if( !isIosMobileApp ) {
+		<filters>
+			@for( state of tabsInfo; track state ) {
+				<filter (filterClick)="changeTab(state)" title="{{getStateDescription(state.orderStateForCustomer)}}" id="{{getId(state.orderStateForCustomer)}}" [toggleOnClick]=false [active]="state.orderStateForCustomer==tabOrderState">
+					<span>{{getStateDescription(state.orderStateForCustomer)}}</span> @if( state.ordersCount>0 ) {
+					<span class="orders-count">{{state.ordersCount}}</span>
+				}
+			</filter>
+		}
+	</filters>
+}
+@if( moveTopVisible ) {
+	<div class="move-up" (click)="moveTop($event)"></div>
+}
+<page-template #pageTemplate [(leftColumnBlocksForDesktop)]="leftColumnBlocksForDesktop" [(rightColumnBlocksForDesktop)]="rightColumnBlocksForDesktop" [(blocksForMobile)]="blocksForMobile"></page-template>
+</main>

@@ -1,0 +1,444 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "homework-shared": {
+      "projectType": "library",
+      "root": "projects/homework-shared",
+      "sourceRoot": "projects/homework-shared/src",
+      "prefix": "lib",
+      "architect": {
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "projects/homework-shared/src/**/*.component.ts",
+              "projects/homework-shared/src/**/*module.ts",
+              "projects/homework-shared/src/**/*service.ts",
+              "projects/homework-shared/src/**/*.model.ts",
+              "projects/homework-shared/src/**/*.enum.ts",
+              "projects/homework-shared/src/**/*.directive.ts",
+              "projects/homework-shared/src/**/*Ext.ts",
+              "projects/homework-shared/src/**/*.handler.ts"
+            ]
+          }
+        },
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/homework-shared/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/homework-shared/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/homework-shared/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "tsConfig": "projects/homework-shared/tsconfig.spec.json",
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ]
+          }
+        }
+      }
+    },
+    "customer": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "less"
+        }
+      },
+      "root": "projects/customer",
+      "sourceRoot": "projects/customer/src",
+      "prefix": "app",
+      "architect": {
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "projects/customer/src/**/*.component.ts",
+              "projects/customer/src/**/*module.ts",
+              "projects/customer/src/**/*service.ts",
+              "projects/customer/src/**/*.model.ts",
+              "projects/customer/src/**/*.enum.ts",
+              "projects/customer/src/**/*.directive.ts",
+              "projects/customer/src/**/*Ext.ts",
+              "projects/customer/src/**/*.handler.ts"
+            ]
+          }
+        },
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "outputPath": "../Homework.Web.CustomerAccount/Front",
+            "index": "projects/customer/src/index.html",
+            "main": "projects/customer/src/main.ts",
+            "polyfills": [
+              "zone.js"
+            ],
+            "tsConfig": "projects/customer/tsconfig.app.json",
+            "inlineStyleLanguage": "less",
+            "assets": [
+              "projects/customer/src/favicon.ico",
+              "projects/customer/src/assets",
+              "projects/customer/src/OneSignalSDKWorker.js"
+            ],
+            "styles": [
+							"projects/customer/src/shared/reset.less",
+							"projects/customer/src/shared/normalize.less",
+							"projects/customer/src/shared/framework.less",
+							"projects/customer/src/shared/layout.less",
+							"./node_modules/flickity/dist/flickity.min.css",
+							"./node_modules/@angular/material/prebuilt-themes/indigo-pink.css"
+            ],
+
+            "scripts": [
+              "./node_modules/jquery/dist/jquery.min.js",
+              "./node_modules/signalr/jquery.signalR.min.js",
+			  "./node_modules/flickity/dist/flickity.pkgd.min.js"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kb",
+                  "maximumError": "100mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "2kb"
+                }
+              ],
+              "outputHashing": "all",
+              "sourceMap": {
+                "scripts": true,
+                "styles": false,
+                "hidden": false,
+                "vendor": true
+              }
+            },
+            "development": {
+              "buildOptimizer": false,
+              "optimization": false,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "customer:build:production"
+            },
+            "development": {
+              "buildTarget": "customer:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n",
+          "options": {
+            "buildTarget": "customer:build"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/customer/tsconfig.spec.json",
+            "inlineStyleLanguage": "less",
+            "assets": [
+              "projects/customer/src/favicon.ico",
+              "projects/customer/src/assets"
+            ],
+            "styles": [
+              "projects/customer/src/styles.less"
+            ],
+            "scripts": []
+          }
+        }
+      }
+    },
+    "author": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "less"
+        }
+      },
+      "root": "projects/author",
+      "sourceRoot": "projects/author/src",
+      "prefix": "app",
+      "architect": {
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "projects/author/src/**/*.component.ts",
+              "projects/author/src/**/*module.ts",
+              "projects/author/src/**/*service.ts",
+              "projects/author/src/**/*.model.ts",
+              "projects/author/src/**/*.enum.ts",
+              "projects/author/src/**/*.directive.ts",
+              "projects/author/src/**/*Ext.ts",
+              "projects/author/src/**/*.handler.ts"
+            ]
+          }
+        },
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "outputPath": "../Homework.Web.AuthorAccount/Front",
+            "index": "projects/author/src/index.html",
+            "main": "projects/author/src/main.ts",
+            "polyfills": [
+              "zone.js"
+            ],
+            "tsConfig": "projects/author/tsconfig.app.json",
+            "inlineStyleLanguage": "less",
+            "assets": [
+              "projects/author/src/favicon.ico",
+              "projects/author/src/assets",
+              "projects/author/src/dashboard/dashboard-content/dashboard-content.html",
+              "projects/author/src/OneSignalSDKWorker.js"
+            ],
+            "styles": [
+			  "projects/author/src/shared/global.less",
+			  "./node_modules/@videogular/ngx-videogular/fonts/videogular.css"
+            ],
+            "scripts": [
+              "./node_modules/jquery/dist/jquery.min.js",
+              "./node_modules/signalr/jquery.signalR.min.js",
+              "./node_modules/sourcemapped-stacktrace/dist/sourcemapped-stacktrace.js",
+			  "./node_modules/hls.js/dist/hls.min.js"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kb",
+                  "maximumError": "100mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "2kb",                  
+                }
+              ],
+              "outputHashing": "all",
+              "sourceMap": true,
+            },
+            "development": {
+              "buildOptimizer": false,
+              "optimization": false,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "author:build:production"
+            },
+            "development": {
+              "buildTarget": "author:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n",
+          "options": {
+            "buildTarget": "author:build"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/author/tsconfig.spec.json",
+            "inlineStyleLanguage": "less",
+            "assets": [
+              "projects/author/src/favicon.ico",
+              "projects/author/src/assets"
+            ],
+            "styles": [
+              "projects/author/src/styles.less"
+            ],
+            "scripts": []
+          }
+        }
+      }
+    },
+    "test": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "less"
+        }
+      },
+      "root": "projects/test",
+      "sourceRoot": "projects/test/src",
+      "prefix": "app",
+      "architect": {
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "projects/test/src/**/*.component.ts",
+              "projects/test/src/**/*module.ts",
+              "projects/test/src/**/*service.ts",
+              "projects/test/src/**/*.model.ts",
+              "projects/test/src/**/*.enum.ts",
+              "projects/test/src/**/*.directive.ts",
+              "projects/test/src/**/*Ext.ts",
+              "projects/test/src/**/*.handler.ts"
+            ]
+          }
+        },
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "outputPath": "dist/test",
+            "index": "projects/test/src/index.html",
+            "main": "projects/test/src/main.ts",
+            "polyfills": [
+              "zone.js"
+            ],
+            "tsConfig": "projects/test/tsconfig.app.json",
+            "inlineStyleLanguage": "less",
+            "assets": [
+              "projects/test/src/favicon.ico",
+              "projects/test/src/assets"
+            ],
+            "styles": [
+              "projects/test/src/styles.less"
+            ],
+            "scripts": []
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kb",
+                  "maximumError": "1mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "2kb",
+                  "maximumError": "4kb"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "buildOptimizer": false,
+              "optimization": false,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "test:build:production"
+            },
+            "development": {
+              "buildTarget": "test:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n",
+          "options": {
+            "buildTarget": "test:build"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/test/tsconfig.spec.json",
+            "inlineStyleLanguage": "less",
+            "assets": [
+              "projects/test/src/favicon.ico",
+              "projects/test/src/assets"
+            ],
+            "styles": [
+              "projects/test/src/styles.less"
+            ],
+            "scripts": []
+          }
+        }
+      }
+    }
+  },
+  "cli": {
+    "analytics": false
+  },
+  "schematics": {
+    "@schematics/angular:component": {
+      "type": "component"
+    },
+    "@schematics/angular:directive": {
+      "type": "directive"
+    },
+    "@schematics/angular:service": {
+      "type": "service"
+    },
+    "@schematics/angular:guard": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:interceptor": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:module": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:pipe": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:resolver": {
+      "typeSeparator": "."
+    }
+  }
+}

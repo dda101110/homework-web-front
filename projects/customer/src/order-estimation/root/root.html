@@ -1,0 +1,30 @@
+﻿<popup maxWidth="480" header="Оцените работу" [(visible)]="displayPopup" appendTo="body">
+
+	@if( currentStep==1 ) {
+		<work-step [orderRingUpId]="orderRingUpId"></work-step>
+	}
+
+	@if( currentStep==2 ) {
+		<company-step [orderRingUpId]="orderRingUpId"></company-step>
+	}
+
+	@if( currentStep==3 ) {
+		<site-step [orderRingUpId]="orderRingUpId"></site-step>
+	}
+
+	@if( currentStep==4 ) {
+		<employees-step [orderRingUpId]="orderRingUpId"></employees-step>
+	}
+
+	@if( currentStep==5 ) {
+		<service-step [orderRingUpId]="orderRingUpId"></service-step>
+	}
+
+	@if( currentStep==6 ) {
+		<feedback-step [orderRingUpId]="orderRingUpId"></feedback-step>
+	}
+
+	@if( currentStep==7 ) {
+		<finish-step [willRecommend]="willRecommend" [hasMark]="hasMark"></finish-step>
+	}
+</popup>

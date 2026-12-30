@@ -1,0 +1,10 @@
+<popup [maxWidth]="540" header="Перейдите  в телеграм" [(visible)]="displayPopup" appendTo="body">
+	<div class="container">
+		<div>
+			В качестве способа коммуникации с менеджером вы выбрали <span class="telegram">телеграм</span>. Перейдите по ссылке, чтобы авторизоваться в боте, для связи
+			с менеджером.
+		</div>
+
+		<custom-button centerTextAlignment="true" colorClass="telegram messengers" sizeClass="custom-height full-width" class="buttons-container__button" (click)="openTg()" text="Продолжить в Telegram"></custom-button>
+	</div>
+</popup>
